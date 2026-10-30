@@ -2,12 +2,15 @@ import type { ComponentType } from 'react'
 
 import type { BlockOf, PageBlock } from '@/sanity/types'
 
+import { ComparisonTable } from './ComparisonTable'
 import { CtaBanner } from './CtaBanner'
 import { Faq } from './Faq'
 import { FeatureGrid } from './FeatureGrid'
 import { FeatureSplit } from './FeatureSplit'
 import { Hero } from './Hero'
 import { LogoCloud } from './LogoCloud'
+import { PricingCalculator } from './PricingCalculator'
+import { PricingTable } from './PricingTable'
 import { RichTextBlock } from './RichTextBlock'
 import { Stats } from './Stats'
 import { StepList } from './StepList'
@@ -15,7 +18,7 @@ import { Testimonial } from './Testimonial'
 
 type Renderers = { [T in PageBlock['_type']]?: ComponentType<{ block: BlockOf<T> }> }
 
-// Blocks not listed yet (integrations, customer stories, pricing) arrive with their features.
+// Blocks not listed yet (integrations, customer stories) arrive with their features.
 const BLOCKS: Renderers = {
   hero: Hero,
   logoCloud: LogoCloud,
@@ -27,6 +30,9 @@ const BLOCKS: Renderers = {
   richText: RichTextBlock,
   faq: Faq,
   stepList: StepList,
+  pricingTable: PricingTable,
+  pricingCalculator: PricingCalculator,
+  comparisonTable: ComparisonTable,
 }
 
 export function BlockRenderer({ blocks }: { blocks: PageBlock[] | null | undefined }) {

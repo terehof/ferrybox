@@ -3,7 +3,7 @@ import 'server-only'
 import { cacheLife, cacheTag } from 'next/cache'
 
 import { client } from './client'
-import { PAGE_QUERY, PAGE_SLUGS_QUERY, SETTINGS_QUERY } from './queries'
+import { PAGE_QUERY, PAGE_SLUGS_QUERY, PRICING_QUERY, SETTINGS_QUERY } from './queries'
 
 // One cached function per data need. Each is tagged per the revalidation map in
 // docs/02-sitemap-and-rendering.md and kept until a publish revalidates its tags.
@@ -45,4 +45,12 @@ export async function getPageSlugs() {
   cacheTag('sitemap')
   cacheLife('max')
   return client.fetch(PAGE_SLUGS_QUERY)
+}
+
+/** Plans and comparison rows, shared by the three pricing blocks. */
+export async function getPricing() {
+  'use cache'
+  cacheTag('pricing')
+  cacheLife('max')
+  return client.fetch(PRICING_QUERY)
 }

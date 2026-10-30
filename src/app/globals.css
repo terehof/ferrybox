@@ -2,6 +2,9 @@
 @import '../styles/tokens.css';
 
 @custom-variant dark (&:where(.dark, .dark *));
+/* Pricing billing state on <html data-billing> – see src/features/pricing/billing.ts. */
+@custom-variant billing-monthly (&:where([data-billing='monthly'] *));
+@custom-variant billing-ready (&:where([data-billing] *));
 
 @theme inline {
   --color-bg: var(--bg);
@@ -233,5 +236,89 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Native range input (pricing calculator). `--fill` is the filled share of the track. */
+.range {
+  appearance: none;
+  width: 100%;
+  height: 1.75rem;
+  background: transparent;
+  cursor: pointer;
+}
+.range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--accent) var(--fill, 0%),
+    color-mix(in oklab, var(--text) 14%, transparent) var(--fill, 0%)
+  );
+}
+.range::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--text) 14%, transparent);
+}
+.range::-moz-range-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+.range::-webkit-slider-thumb {
+  appearance: none;
+  margin-top: -8px;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
+}
+.range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--bg);
+}
+.range:focus-visible {
+  outline: none;
+}
+.range:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.range:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/*
+ * Comparison table on phones: once the picker island has set data-a / data-b, only
+ * those two plan columns show. Without JS the picker stays hidden and the table scrolls.
+ */
+.compare:not([data-a]) .compare-picker {
+  display: none;
+}
+@media (width < 48rem) {
+  .compare[data-a] table {
+    min-width: 0;
+  }
+  .compare[data-a] [data-col] {
+    display: none;
+  }
+  .compare[data-a='0'] [data-col='0'],
+  .compare[data-b='0'] [data-col='0'],
+  .compare[data-a='1'] [data-col='1'],
+  .compare[data-b='1'] [data-col='1'],
+  .compare[data-a='2'] [data-col='2'],
+  .compare[data-b='2'] [data-col='2'],
+  .compare[data-a='3'] [data-col='3'],
+  .compare[data-b='3'] [data-col='3'],
+  .compare[data-a='4'] [data-col='4'],
+  .compare[data-b='4'] [data-col='4'] {
+    display: table-cell;
   }
 }

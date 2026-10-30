@@ -1755,12 +1755,84 @@ export type PAGE_QUERY_RESULT = {
 // Query: *[  _type == "page" && defined(slug.current) && _id != *[_type == "siteSettings"][0].homePage._ref].slug.current
 export type PAGE_SLUGS_QUERY_RESULT = Array<string>
 
+// Source: src/sanity/queries.ts
+// Variable: PRICING_QUERY
+// Query: {  "plans": *[_type == "pricingPlan"] | order(order asc){    _id, name, "slug": slug.current, tagline, isCustom, priceMonthly, priceAnnual,    minSeats, maxSeats, highlights, badge, cta {_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}  },  "features": *[_type == "pricingFeature"] | order(order asc){    _id, group, label, tooltip,    values[]{_key, "plan": plan._ref, included, text}  }}
+export type PRICING_QUERY_RESULT = {
+  plans: Array<{
+    _id: string
+    name: string
+    slug: string
+    tagline: string | null
+    isCustom: boolean | null
+    priceMonthly: number | null
+    priceAnnual: number | null
+    minSeats: number
+    maxSeats: number | null
+    highlights: Array<string>
+    badge: string | null
+    cta: {
+      _key: null
+      label: string
+      style: 'ghost' | 'primary' | 'secondary' | null
+      link: {
+        type: 'anchor' | 'external' | 'internal' | 'path'
+        path: string | null
+        external: string | null
+        anchor: string | null
+        openInNewTab: boolean | null
+        internal:
+          | {
+              _type: 'changelogEntry'
+              slug: string
+            }
+          | {
+              _type: 'customerStory'
+              slug: string
+            }
+          | {
+              _type: 'integration'
+              slug: string
+            }
+          | {
+              _type: 'page'
+              slug: string
+            }
+          | {
+              _type: 'post'
+              slug: string
+            }
+          | null
+      }
+    }
+  }>
+  features: Array<{
+    _id: string
+    group:
+      | 'Billing'
+      | 'Files & delivery'
+      | 'Portals & branding'
+      | 'Review & approvals'
+      | 'Security & admin'
+      | 'Support'
+    label: string
+    tooltip: string | null
+    values: Array<{
+      _key: string
+      plan: string
+      included: boolean | null
+      text: string | null
+    }>
+  }>
+}
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
     '*[_type == "siteSettings"][0]{\n  title,\n  description,\n  "homeSlug": homePage->slug.current,\n  announcement{enabled, text, link {_key, label, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}},\n  headerNav[]{_key, label, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}},\n  headerCta {_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}},\n  footerColumns[]{_key, title, links[]{_key, label, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}},\n  disclaimer []{\n  ...,\n  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},\n  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}\n},\n  notFound{heading, text, links[]{_key, label, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}},\n  defaultSeo,\n  organization\n}': SETTINGS_QUERY_RESULT
     '*[_type == "page" && slug.current == $slug][0]{\n  _id,\n  title,\n  "slug": slug.current,\n  seo,\n  pageBuilder[]{\n  ...,\n  _type == "hero" => {..., ctas[]{_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}, media{..., image {asset, alt, decorative, caption, hotspot, crop}}},\n  _type == "featureSplit" => {..., cta {_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}, media{..., image {asset, alt, decorative, caption, hotspot, crop}}},\n  _type == "ctaBanner" => {..., ctas[]{_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}},\n  _type == "integrationsShowcase" => {..., link {_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}},\n  _type == "logoCloud" => {\n    ...,\n    "stories": select(\n      source == "manual" => logos[]->{_id, companyName, "slug": slug.current, logo},\n      *[_type == "customerStory"] | order(customerSince asc) {_id, companyName, "slug": slug.current, logo}\n    )\n  },\n  _type == "testimonialBlock" => {\n    ...,\n    testimonial->{\n      quote, personName, personRole, avatar {asset, alt, decorative, caption, hotspot, crop},\n      company->{companyName, "slug": slug.current, logo}\n    }\n  },\n  _type == "faq" => {..., items[]{..., answer []{\n  ...,\n  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},\n  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}\n}}},\n  _type == "richText" => {..., body []{\n  ...,\n  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},\n  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}\n}}\n}\n}': PAGE_QUERY_RESULT
     '*[\n  _type == "page" && defined(slug.current) && _id != *[_type == "siteSettings"][0].homePage._ref\n].slug.current': PAGE_SLUGS_QUERY_RESULT
+    '{\n  "plans": *[_type == "pricingPlan"] | order(order asc){\n    _id, name, "slug": slug.current, tagline, isCustom, priceMonthly, priceAnnual,\n    minSeats, maxSeats, highlights, badge, cta {_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}\n  },\n  "features": *[_type == "pricingFeature"] | order(order asc){\n    _id, group, label, tooltip,\n    values[]{_key, "plan": plan._ref, included, text}\n  }\n}': PRICING_QUERY_RESULT
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

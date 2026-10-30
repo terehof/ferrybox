@@ -30,7 +30,9 @@ type Output = {
   lines: { label: string; amount: number }[]  // explanation rows
   recommendation: 'free' | 'studio' | 'agency' | 'enterprise'
   enforcedMinimum: boolean   // seats were raised to plan minimum
+  billedSeats: number        // seats actually billed, after the minimum
 }
+// All amounts are integer cents; the input also takes `needsSso?: boolean`.
 ```
 
 **Rules** (prices from Sanity, rules in code):
@@ -38,7 +40,7 @@ type Output = {
 - Plan minimums: Studio 3 seats, Agency 10 seats. Below the minimum, you pay for the minimum and the UI says so.
 - Above 150 seats → `recommendation: 'enterprise'`, totals hidden, "Talk to sales" shown.
 - Extra storage: $10 per TB per month (0–20 TB slider), not discounted.
-- Recommendation: ≤ 2 seats → free; needs SSO toggle on → agency; otherwise the cheaper plan that meets the minimum.
+- Recommendation: needs SSO toggle on → agency (Free has no SSO, so this wins over the next rule); ≤ 2 seats → free; otherwise the cheaper plan that meets the minimum.
 - Money is calculated in integer cents and formatted with `Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })`.
 
 **UI:** seats slider (1–200) linked to a number input; plan segmented control (Studio / Agency); "Need SSO?" switch; storage slider; billing follows the toggle. Output card: big monthly total, per-seat effective price, annual total, savings line, collapsible "How we got this number" with `lines`.

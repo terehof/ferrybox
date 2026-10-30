@@ -64,3 +64,14 @@ export const PAGE_QUERY = defineQuery(`*[_type == "page" && slug.current == $slu
 export const PAGE_SLUGS_QUERY = defineQuery(`*[
   _type == "page" && defined(slug.current) && _id != *[_type == "siteSettings"][0].homePage._ref
 ].slug.current`)
+
+export const PRICING_QUERY = defineQuery(`{
+  "plans": *[_type == "pricingPlan"] | order(order asc){
+    _id, name, "slug": slug.current, tagline, isCustom, priceMonthly, priceAnnual,
+    minSeats, maxSeats, highlights, badge, cta ${CTA}
+  },
+  "features": *[_type == "pricingFeature"] | order(order asc){
+    _id, group, label, tooltip,
+    values[]{_key, "plan": plan._ref, included, text}
+  }
+}`)

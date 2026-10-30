@@ -14,6 +14,15 @@ export const publicEnvSchema = z.object({
     .default('http://localhost:3000')
     .transform((url) => url.replace(/\/+$/, '')),
   ALLOW_INDEXING: booleanString,
+  NEXT_PUBLIC_SANITY_PROJECT_ID: z
+    .string({ error: 'NEXT_PUBLIC_SANITY_PROJECT_ID is required – see .env.example' })
+    .regex(/^[a-z0-9]+$/, 'Sanity project IDs are lowercase letters and digits'),
+  NEXT_PUBLIC_SANITY_DATASET: z.string().default('production'),
+  NEXT_PUBLIC_SANITY_API_VERSION: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, 'Use a date, e.g. 2026-10-01')
+    .default('2026-10-01'),
+  NEXT_PUBLIC_SANITY_STUDIO_URL: z.string().default('/studio'),
 })
 
 export type PublicEnv = z.infer<typeof publicEnvSchema>
@@ -31,4 +40,8 @@ export function parsePublicEnv(source: Record<string, string | undefined>): Publ
 export const env = parsePublicEnv({
   NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
   ALLOW_INDEXING: process.env.ALLOW_INDEXING,
+  NEXT_PUBLIC_SANITY_PROJECT_ID: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID,
+  NEXT_PUBLIC_SANITY_DATASET: process.env.NEXT_PUBLIC_SANITY_DATASET,
+  NEXT_PUBLIC_SANITY_API_VERSION: process.env.NEXT_PUBLIC_SANITY_API_VERSION,
+  NEXT_PUBLIC_SANITY_STUDIO_URL: process.env.NEXT_PUBLIC_SANITY_STUDIO_URL,
 })

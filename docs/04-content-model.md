@@ -18,6 +18,9 @@ Conventions:
 | `cta` | `label` (string), `link` (`link`), `style` (`primary` \| `secondary` \| `ghost`) | label 2–30 chars, required |
 | `accessibleImage` | `asset`, `hotspot`, `alt` (string), `decorative` (boolean), `caption` (string) | `alt` required unless `decorative`; alt ≤ 140 |
 | `portableText` | Blocks: normal, h2, h3, h4, blockquote; lists: bullet, number; marks: strong, em, code, `link` annotation; custom: `accessibleImage`, `callout` (`tone`: tip \| note \| warning, `body`), `codeBlock` (`language`, `code`, `filename`) | No h1 (the page title is the h1). Warn if a heading level is skipped (custom validation) |
+| `portableTextSimple` | Normal text, lists, marks and links – no headings, images or custom blocks | For FAQ answers, callouts and the footer disclaimer |
+| `blockMedia` | `kind` (`image` \| `productMock`), `image` (`accessibleImage`), `productMock` (enum) | The field matching `kind` is required |
+| `navItem` | `label`, `link` | label ≤ 30, both required |
 | `stat` | `value` (string, e.g. "4.1 days"), `label` (string), `footnote` (string) | value ≤ 12 chars, label ≤ 60 |
 
 ## Documents
@@ -29,11 +32,11 @@ Singletons are enforced in the Studio structure (fixed document IDs, no create/d
 **`siteSettings`** (id `siteSettings`)
 - `title` (string, required), `description` (text, required), `homePage` (reference → `page`, required)
 - `announcement` (object: `enabled`, `text`, `link`)
-- `headerNav` (array of `link` with `label`, max 7), `headerCta` (`cta`)
-- `footerColumns` (array of {`title`, `links`: array of `link` with `label`}, max 4)
+- `headerNav` (array of `navItem` = `label` + `link`, max 7), `headerCta` (`cta`)
+- `footerColumns` (array of {`title`, `links`: array of `navItem`}, max 4)
 - `defaultSeo` (`seo`), `organization` (object: `name`, `logo`, `sameAs` urls) – for JSON-LD
 - `notFound` (object: `heading`, `text`, `links`)
-- `disclaimer` (portableText, short) – rendered in the footer
+- `disclaimer` (`portableTextSimple`) – rendered in the footer
 
 **`listingSettings`** (id `listingSettings`) – copy for template routes
 - One object field per listing: `integrations`, `customers`, `blog`, `changelog`, `bookDemo`. Each: `heading`, `intro`, `seo`, plus listing-specific extras (e.g. `bookDemo.bullets`, `bookDemo.testimonial` reference, `bookDemo.successText`; `integrations.emptyStateText`, `integrations.bottomCta`).
@@ -94,8 +97,8 @@ Singletons are enforced in the Studio structure (fixed document IDs, no create/d
 
 **`pricingFeature`** – rows of the comparison table
 - `group` (string list: Portals & branding, Review & approvals, Files & delivery, Billing, Security & admin, Support), `label`, `tooltip` (string, optional), `order`
-- `values` (array of {`plan`: reference → `pricingPlan`, `value`: `boolean` \| `string`}) – custom validation: one entry per plan, no duplicates
-- Rendered: true → check icon with `aria-label="Included"`, false → dash with `aria-label="Not included"`, string → text
+- `values` (array of {`plan`: reference → `pricingPlan`, `included`: boolean, `text`: string, optional}) – custom validation: one entry per plan, no duplicates. Sanity can't store a boolean-or-string field, so the text is a separate optional field
+- Rendered: `text` set → text; otherwise included → check icon with `aria-label="Included"`, not included → dash with `aria-label="Not included"`
 
 **`testimonial`** – `quote` (≤ 280), `personName`, `personRole`, `company` (reference → `customerStory`, optional), `avatar`
 
@@ -109,18 +112,18 @@ All blocks share an optional `anchorId` (string, for `#links`) and `theme` (`def
 
 | Block | Fields | Notes |
 |---|---|---|
-| `hero` | `variant` (`centered` \| `split`), `eyebrow`, `heading` (required, ≤ 80), `subheading` (≤ 220), `ctas` (array of `cta`, max 2), `note` (string), `media` (one of: `accessibleImage` \| `productMock` enum `portal`/`review`/`approvals`/`invoice`) | h1 always; only one hero per page (page-level validation) |
+| `hero` | `variant` (`centered` \| `split`), `eyebrow`, `heading` (required, ≤ 80), `subheading` (≤ 220), `ctas` (array of `cta`, max 2), `note` (string), `media` (`blockMedia`: `kind` image \| productMock, then `image` or `productMock` enum `portal`/`review`/`approvals`/`invoice`) | h1 always; only one hero per page (page-level validation) |
 | `logoCloud` | `heading`, `source` (`allCustomers` \| `manual`), `logos` (array of references → `customerStory`, when manual), `compact` (boolean) | |
 | `featureSplit` | `eyebrow`, `heading`, `text`, `bullets` (array of string, max 5), `media` (same as hero), `reverse` (boolean), `cta` | |
 | `featureGrid` | `heading`, `intro`, `columns` (2 \| 3 \| 4), `items` (array of {`icon` (enum from the icon set), `title`, `text`}, 2–12) | |
 | `stats` | `heading`, `items` (array of `stat`, 2–4), `footnote` | |
-| `testimonial` | `testimonial` (reference → `testimonial`) | |
+| `testimonialBlock` | `testimonial` (reference → `testimonial`) | Named `testimonialBlock` because the `testimonial` document type already uses the name |
 | `integrationsShowcase` | `heading`, `text`, `link` (`cta`), `limit` (number, default 12) | Auto-selects `featured` integrations |
 | `customerStoriesGrid` | `heading`, `mode` (`featured` \| `manual`), `stories` (refs, max 3) | |
 | `pricingTable` | `heading`, `defaultBilling` (`annual` \| `monthly`) | Reads all `pricingPlan` docs |
 | `pricingCalculator` | `heading`, `text` | Reads plans; logic in code |
 | `comparisonTable` | `heading` | Reads all `pricingFeature` docs |
-| `faq` | `heading`, `items` (array of {`question`, `answer` (portableText, no headings)}, 2–12) | Emits FAQPage JSON-LD |
+| `faq` | `heading`, `items` (array of {`question`, `answer` (`portableTextSimple`)}, 2–12) | Emits FAQPage JSON-LD |
 | `stepList` | `heading`, `steps` (array of {`title`, `text`}, 2–6) | Numbered, `<ol>` |
 | `richText` | `body` (`portableText`), `width` (`narrow` \| `wide`) | |
 | `ctaBanner` | `heading`, `text`, `ctas` (max 2) | |

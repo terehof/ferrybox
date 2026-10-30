@@ -64,7 +64,7 @@ export function AgencyMark() {
 
 const AVATAR_TONES = {
   signal: 'bg-signal-500/20 text-accent',
-  seaglass: 'bg-seaglass-500/20 text-success',
+  seaglass: 'bg-seaglass-500/12 text-success',
   ink: 'bg-fg/10 text-fg',
 } as const
 
@@ -91,10 +91,10 @@ export function Avatar({
 }
 
 const STATUS = {
-  approved: 'bg-success/12 text-success',
-  review: 'bg-fg/6 text-fg-muted',
+  approved: 'bg-success/8 text-success',
+  review: 'bg-fg/4 text-fg-muted',
   changes: 'bg-accent/10 text-accent',
-  paid: 'bg-success/12 text-success',
+  paid: 'bg-success/8 text-success',
 } as const
 
 export function Status({

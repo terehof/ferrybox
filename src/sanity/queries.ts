@@ -1,0 +1,66 @@
+import { defineQuery } from 'next-sanity'
+
+// Shared projections. Links are dereferenced to { _type, slug } so `resolveHref` can build the URL.
+const INTERNAL = `"internal": internal->{_type, "slug": slug.current}`
+const LINK = `{type, path, external, anchor, openInNewTab, ${INTERNAL}}`
+const CTA = `{_key, label, style, link ${LINK}}`
+const NAV = `{_key, label, link ${LINK}}`
+const IMAGE = `{asset, alt, decorative, caption, hotspot, crop}`
+const MARK_DEFS = `markDefs[]{..., ${INTERNAL}}`
+const PORTABLE_TEXT = `[]{
+  ...,
+  ${MARK_DEFS},
+  _type == "callout" => {..., body[]{..., ${MARK_DEFS}}}
+}`
+const STORY_LOGO = `{_id, companyName, "slug": slug.current, logo}`
+
+const PAGE_BUILDER = `pageBuilder[]{
+  ...,
+  _type == "hero" => {..., ctas[]${CTA}, media{..., image ${IMAGE}}},
+  _type == "featureSplit" => {..., cta ${CTA}, media{..., image ${IMAGE}}},
+  _type == "ctaBanner" => {..., ctas[]${CTA}},
+  _type == "integrationsShowcase" => {..., link ${CTA}},
+  _type == "logoCloud" => {
+    ...,
+    "stories": select(
+      source == "manual" => logos[]->${STORY_LOGO},
+      *[_type == "customerStory"] | order(customerSince asc) ${STORY_LOGO}
+    )
+  },
+  _type == "testimonialBlock" => {
+    ...,
+    testimonial->{
+      quote, personName, personRole, avatar ${IMAGE},
+      company->{companyName, "slug": slug.current, logo}
+    }
+  },
+  _type == "faq" => {..., items[]{..., answer ${PORTABLE_TEXT}}},
+  _type == "richText" => {..., body ${PORTABLE_TEXT}}
+}`
+
+export const SETTINGS_QUERY = defineQuery(`*[_type == "siteSettings"][0]{
+  title,
+  description,
+  "homeSlug": homePage->slug.current,
+  announcement{enabled, text, link ${NAV}},
+  headerNav[]${NAV},
+  headerCta ${CTA},
+  footerColumns[]{_key, title, links[]${NAV}},
+  disclaimer ${PORTABLE_TEXT},
+  notFound{heading, text, links[]${NAV}},
+  defaultSeo,
+  organization
+}`)
+
+export const PAGE_QUERY = defineQuery(`*[_type == "page" && slug.current == $slug][0]{
+  _id,
+  title,
+  "slug": slug.current,
+  seo,
+  ${PAGE_BUILDER}
+}`)
+
+/** Every page-builder page except the home page, which is served at `/`. */
+export const PAGE_SLUGS_QUERY = defineQuery(`*[
+  _type == "page" && defined(slug.current) && _id != *[_type == "siteSettings"][0].homePage._ref
+].slug.current`)

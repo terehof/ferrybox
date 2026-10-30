@@ -966,3 +966,804 @@ export type AllSanitySchemaTypes =
   | SanityAssetSourceData
   | SanityImageAsset
   | Geopoint
+
+// Source: src/sanity/queries.ts
+// Variable: SETTINGS_QUERY
+// Query: *[_type == "siteSettings"][0]{  title,  description,  "homeSlug": homePage->slug.current,  announcement{enabled, text, link {_key, label, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}},  headerNav[]{_key, label, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}},  headerCta {_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}},  footerColumns[]{_key, title, links[]{_key, label, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}},  disclaimer []{  ...,  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}},  notFound{heading, text, links[]{_key, label, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}},  defaultSeo,  organization}
+export type SETTINGS_QUERY_RESULT = {
+  title: string
+  description: string
+  homeSlug: string
+  announcement: {
+    enabled: boolean | null
+    text: string | null
+    link: {
+      _key: null
+      label: string
+      link: {
+        type: 'anchor' | 'external' | 'internal' | 'path'
+        path: string | null
+        external: string | null
+        anchor: string | null
+        openInNewTab: boolean | null
+        internal:
+          | {
+              _type: 'changelogEntry'
+              slug: string
+            }
+          | {
+              _type: 'customerStory'
+              slug: string
+            }
+          | {
+              _type: 'integration'
+              slug: string
+            }
+          | {
+              _type: 'page'
+              slug: string
+            }
+          | {
+              _type: 'post'
+              slug: string
+            }
+          | null
+      }
+    } | null
+  } | null
+  headerNav: Array<{
+    _key: string
+    label: string
+    link: {
+      type: 'anchor' | 'external' | 'internal' | 'path'
+      path: string | null
+      external: string | null
+      anchor: string | null
+      openInNewTab: boolean | null
+      internal:
+        | {
+            _type: 'changelogEntry'
+            slug: string
+          }
+        | {
+            _type: 'customerStory'
+            slug: string
+          }
+        | {
+            _type: 'integration'
+            slug: string
+          }
+        | {
+            _type: 'page'
+            slug: string
+          }
+        | {
+            _type: 'post'
+            slug: string
+          }
+        | null
+    }
+  }> | null
+  headerCta: {
+    _key: null
+    label: string
+    style: 'ghost' | 'primary' | 'secondary' | null
+    link: {
+      type: 'anchor' | 'external' | 'internal' | 'path'
+      path: string | null
+      external: string | null
+      anchor: string | null
+      openInNewTab: boolean | null
+      internal:
+        | {
+            _type: 'changelogEntry'
+            slug: string
+          }
+        | {
+            _type: 'customerStory'
+            slug: string
+          }
+        | {
+            _type: 'integration'
+            slug: string
+          }
+        | {
+            _type: 'page'
+            slug: string
+          }
+        | {
+            _type: 'post'
+            slug: string
+          }
+        | null
+    }
+  } | null
+  footerColumns: Array<{
+    _key: string
+    title: string
+    links: Array<{
+      _key: string
+      label: string
+      link: {
+        type: 'anchor' | 'external' | 'internal' | 'path'
+        path: string | null
+        external: string | null
+        anchor: string | null
+        openInNewTab: boolean | null
+        internal:
+          | {
+              _type: 'changelogEntry'
+              slug: string
+            }
+          | {
+              _type: 'customerStory'
+              slug: string
+            }
+          | {
+              _type: 'integration'
+              slug: string
+            }
+          | {
+              _type: 'page'
+              slug: string
+            }
+          | {
+              _type: 'post'
+              slug: string
+            }
+          | null
+      }
+    }>
+  }> | null
+  disclaimer: Array<{
+    children?: Array<{
+      marks?: Array<string>
+      text?: string
+      _type: 'span'
+      _key: string
+    }>
+    style?: 'normal'
+    listItem?: 'bullet' | 'number'
+    markDefs: Array<{
+      _key: string
+      _type: 'link'
+      type: 'anchor' | 'external' | 'internal' | 'path'
+      internal:
+        | {
+            _type: 'changelogEntry'
+            slug: string
+          }
+        | {
+            _type: 'customerStory'
+            slug: string
+          }
+        | {
+            _type: 'integration'
+            slug: string
+          }
+        | {
+            _type: 'page'
+            slug: string
+          }
+        | {
+            _type: 'post'
+            slug: string
+          }
+        | null
+      path?: string
+      external?: string
+      anchor?: string
+      openInNewTab?: boolean
+    }> | null
+    level?: number
+    _type: 'block'
+    _key: string
+  }>
+  notFound: {
+    heading: string
+    text: string | null
+    links: Array<{
+      _key: string
+      label: string
+      link: {
+        type: 'anchor' | 'external' | 'internal' | 'path'
+        path: string | null
+        external: string | null
+        anchor: string | null
+        openInNewTab: boolean | null
+        internal:
+          | {
+              _type: 'changelogEntry'
+              slug: string
+            }
+          | {
+              _type: 'customerStory'
+              slug: string
+            }
+          | {
+              _type: 'integration'
+              slug: string
+            }
+          | {
+              _type: 'page'
+              slug: string
+            }
+          | {
+              _type: 'post'
+              slug: string
+            }
+          | null
+      }
+    }> | null
+  } | null
+  defaultSeo: Seo | null
+  organization: {
+    name: string
+    logo?: {
+      asset?: SanityImageAssetReference
+      media?: unknown
+      hotspot?: SanityImageHotspot
+      crop?: SanityImageCrop
+      _type: 'image'
+    }
+    sameAs?: Array<string>
+  } | null
+} | null
+
+// Source: src/sanity/queries.ts
+// Variable: PAGE_QUERY
+// Query: *[_type == "page" && slug.current == $slug][0]{  _id,  title,  "slug": slug.current,  seo,  pageBuilder[]{  ...,  _type == "hero" => {..., ctas[]{_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}, media{..., image {asset, alt, decorative, caption, hotspot, crop}}},  _type == "featureSplit" => {..., cta {_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}, media{..., image {asset, alt, decorative, caption, hotspot, crop}}},  _type == "ctaBanner" => {..., ctas[]{_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}},  _type == "integrationsShowcase" => {..., link {_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}},  _type == "logoCloud" => {    ...,    "stories": select(      source == "manual" => logos[]->{_id, companyName, "slug": slug.current, logo},      *[_type == "customerStory"] | order(customerSince asc) {_id, companyName, "slug": slug.current, logo}    )  },  _type == "testimonialBlock" => {    ...,    testimonial->{      quote, personName, personRole, avatar {asset, alt, decorative, caption, hotspot, crop},      company->{companyName, "slug": slug.current, logo}    }  },  _type == "faq" => {..., items[]{..., answer []{  ...,  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}}}},  _type == "richText" => {..., body []{  ...,  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}}}}}
+export type PAGE_QUERY_RESULT = {
+  _id: string
+  title: string
+  slug: string
+  seo: Seo | null
+  pageBuilder: Array<
+    | {
+        _key: string
+        _type: 'comparisonTable'
+        heading?: string
+        anchorId?: string
+        theme?: 'dark' | 'default' | 'muted'
+      }
+    | {
+        _key: string
+        _type: 'ctaBanner'
+        heading: string
+        text?: string
+        ctas: Array<{
+          _key: string
+          label: string
+          style: 'ghost' | 'primary' | 'secondary' | null
+          link: {
+            type: 'anchor' | 'external' | 'internal' | 'path'
+            path: string | null
+            external: string | null
+            anchor: string | null
+            openInNewTab: boolean | null
+            internal:
+              | {
+                  _type: 'changelogEntry'
+                  slug: string
+                }
+              | {
+                  _type: 'customerStory'
+                  slug: string
+                }
+              | {
+                  _type: 'integration'
+                  slug: string
+                }
+              | {
+                  _type: 'page'
+                  slug: string
+                }
+              | {
+                  _type: 'post'
+                  slug: string
+                }
+              | null
+          }
+        }> | null
+        anchorId?: string
+        theme?: 'dark' | 'default' | 'muted'
+      }
+    | {
+        _key: string
+        _type: 'customerStoriesGrid'
+        heading?: string
+        mode?: 'featured' | 'manual'
+        stories?: Array<
+          {
+            _key: string
+          } & CustomerStoryReference
+        >
+        anchorId?: string
+        theme?: 'dark' | 'default' | 'muted'
+      }
+    | {
+        _key: string
+        _type: 'faq'
+        heading?: string
+        items: Array<{
+          question: string
+          answer: Array<{
+            children?: Array<{
+              marks?: Array<string>
+              text?: string
+              _type: 'span'
+              _key: string
+            }>
+            style?: 'normal'
+            listItem?: 'bullet' | 'number'
+            markDefs: Array<{
+              _key: string
+              _type: 'link'
+              type: 'anchor' | 'external' | 'internal' | 'path'
+              internal:
+                | {
+                    _type: 'changelogEntry'
+                    slug: string
+                  }
+                | {
+                    _type: 'customerStory'
+                    slug: string
+                  }
+                | {
+                    _type: 'integration'
+                    slug: string
+                  }
+                | {
+                    _type: 'page'
+                    slug: string
+                  }
+                | {
+                    _type: 'post'
+                    slug: string
+                  }
+                | null
+              path?: string
+              external?: string
+              anchor?: string
+              openInNewTab?: boolean
+            }> | null
+            level?: number
+            _type: 'block'
+            _key: string
+          }>
+          _type: 'faqItem'
+          _key: string
+        }>
+        anchorId?: string
+        theme?: 'dark' | 'default' | 'muted'
+      }
+    | {
+        _key: string
+        _type: 'featureGrid'
+        heading?: string
+        intro?: string
+        columns?: 2 | 3 | 4
+        items: Array<{
+          icon:
+            | 'bell'
+            | 'check-circle'
+            | 'clock'
+            | 'credit-card'
+            | 'folder'
+            | 'globe'
+            | 'layers'
+            | 'link'
+            | 'lock'
+            | 'message-square'
+            | 'shield'
+            | 'timeline'
+            | 'users'
+            | 'zap'
+          title: string
+          text: string
+          _type: 'featureItem'
+          _key: string
+        }>
+        anchorId?: string
+        theme?: 'dark' | 'default' | 'muted'
+      }
+    | {
+        _key: string
+        _type: 'featureSplit'
+        eyebrow?: string
+        heading: string
+        text?: string
+        bullets?: Array<string>
+        media: {
+          _type: 'blockMedia'
+          kind: 'image' | 'productMock'
+          productMock?: 'approvals' | 'invoice' | 'portal' | 'review'
+          image: {
+            asset: SanityImageAssetReference | null
+            alt: string | null
+            decorative: boolean | null
+            caption: string | null
+            hotspot: SanityImageHotspot | null
+            crop: SanityImageCrop | null
+          } | null
+        }
+        reverse?: boolean
+        cta: {
+          _key: null
+          label: string
+          style: 'ghost' | 'primary' | 'secondary' | null
+          link: {
+            type: 'anchor' | 'external' | 'internal' | 'path'
+            path: string | null
+            external: string | null
+            anchor: string | null
+            openInNewTab: boolean | null
+            internal:
+              | {
+                  _type: 'changelogEntry'
+                  slug: string
+                }
+              | {
+                  _type: 'customerStory'
+                  slug: string
+                }
+              | {
+                  _type: 'integration'
+                  slug: string
+                }
+              | {
+                  _type: 'page'
+                  slug: string
+                }
+              | {
+                  _type: 'post'
+                  slug: string
+                }
+              | null
+          }
+        } | null
+        anchorId?: string
+        theme?: 'dark' | 'default' | 'muted'
+      }
+    | {
+        _key: string
+        _type: 'hero'
+        variant?: 'centered' | 'split'
+        eyebrow?: string
+        heading: string
+        subheading?: string
+        ctas: Array<{
+          _key: string
+          label: string
+          style: 'ghost' | 'primary' | 'secondary' | null
+          link: {
+            type: 'anchor' | 'external' | 'internal' | 'path'
+            path: string | null
+            external: string | null
+            anchor: string | null
+            openInNewTab: boolean | null
+            internal:
+              | {
+                  _type: 'changelogEntry'
+                  slug: string
+                }
+              | {
+                  _type: 'customerStory'
+                  slug: string
+                }
+              | {
+                  _type: 'integration'
+                  slug: string
+                }
+              | {
+                  _type: 'page'
+                  slug: string
+                }
+              | {
+                  _type: 'post'
+                  slug: string
+                }
+              | null
+          }
+        }> | null
+        note?: string
+        media: {
+          _type: 'blockMedia'
+          kind: 'image' | 'productMock'
+          productMock?: 'approvals' | 'invoice' | 'portal' | 'review'
+          image: {
+            asset: SanityImageAssetReference | null
+            alt: string | null
+            decorative: boolean | null
+            caption: string | null
+            hotspot: SanityImageHotspot | null
+            crop: SanityImageCrop | null
+          } | null
+        } | null
+        anchorId?: string
+        theme?: 'dark' | 'default' | 'muted'
+      }
+    | {
+        _key: string
+        _type: 'integrationsShowcase'
+        heading?: string
+        text?: string
+        link: {
+          _key: null
+          label: string
+          style: 'ghost' | 'primary' | 'secondary' | null
+          link: {
+            type: 'anchor' | 'external' | 'internal' | 'path'
+            path: string | null
+            external: string | null
+            anchor: string | null
+            openInNewTab: boolean | null
+            internal:
+              | {
+                  _type: 'changelogEntry'
+                  slug: string
+                }
+              | {
+                  _type: 'customerStory'
+                  slug: string
+                }
+              | {
+                  _type: 'integration'
+                  slug: string
+                }
+              | {
+                  _type: 'page'
+                  slug: string
+                }
+              | {
+                  _type: 'post'
+                  slug: string
+                }
+              | null
+          }
+        } | null
+        limit?: number
+        anchorId?: string
+        theme?: 'dark' | 'default' | 'muted'
+      }
+    | {
+        _key: string
+        _type: 'logoCloud'
+        heading?: string
+        source?: 'allCustomers' | 'manual'
+        logos?: Array<
+          {
+            _key: string
+          } & CustomerStoryReference
+        >
+        compact?: boolean
+        anchorId?: string
+        theme?: 'dark' | 'default' | 'muted'
+        stories: Array<{
+          _id: string
+          companyName: string
+          slug: string
+          logo: {
+            asset?: SanityImageAssetReference
+            media?: unknown
+            hotspot?: SanityImageHotspot
+            crop?: SanityImageCrop
+            _type: 'image'
+          }
+        }> | null
+      }
+    | {
+        _key: string
+        _type: 'pricingCalculator'
+        heading?: string
+        text?: string
+        anchorId?: string
+        theme?: 'dark' | 'default' | 'muted'
+      }
+    | {
+        _key: string
+        _type: 'pricingTable'
+        heading?: string
+        defaultBilling?: 'annual' | 'monthly'
+        anchorId?: string
+        theme?: 'dark' | 'default' | 'muted'
+      }
+    | {
+        _key: string
+        _type: 'richText'
+        body: Array<
+          | {
+              _key: string
+              _type: 'accessibleImage'
+              asset?: SanityImageAssetReference
+              media?: unknown
+              hotspot?: SanityImageHotspot
+              crop?: SanityImageCrop
+              alt?: string
+              decorative?: boolean
+              caption?: string
+              markDefs: null
+            }
+          | {
+              children?: Array<{
+                marks?: Array<string>
+                text?: string
+                _type: 'span'
+                _key: string
+              }>
+              style?: 'blockquote' | 'h2' | 'h3' | 'h4' | 'normal'
+              listItem?: 'bullet' | 'number'
+              markDefs: Array<{
+                _key: string
+                _type: 'link'
+                type: 'anchor' | 'external' | 'internal' | 'path'
+                internal:
+                  | {
+                      _type: 'changelogEntry'
+                      slug: string
+                    }
+                  | {
+                      _type: 'customerStory'
+                      slug: string
+                    }
+                  | {
+                      _type: 'integration'
+                      slug: string
+                    }
+                  | {
+                      _type: 'page'
+                      slug: string
+                    }
+                  | {
+                      _type: 'post'
+                      slug: string
+                    }
+                  | null
+                path?: string
+                external?: string
+                anchor?: string
+                openInNewTab?: boolean
+              }> | null
+              level?: number
+              _type: 'block'
+              _key: string
+            }
+          | {
+              _key: string
+              _type: 'callout'
+              tone: 'note' | 'tip' | 'warning'
+              body: Array<{
+                children?: Array<{
+                  marks?: Array<string>
+                  text?: string
+                  _type: 'span'
+                  _key: string
+                }>
+                style?: 'normal'
+                listItem?: 'bullet' | 'number'
+                markDefs: Array<{
+                  _key: string
+                  _type: 'link'
+                  type: 'anchor' | 'external' | 'internal' | 'path'
+                  internal:
+                    | {
+                        _type: 'changelogEntry'
+                        slug: string
+                      }
+                    | {
+                        _type: 'customerStory'
+                        slug: string
+                      }
+                    | {
+                        _type: 'integration'
+                        slug: string
+                      }
+                    | {
+                        _type: 'page'
+                        slug: string
+                      }
+                    | {
+                        _type: 'post'
+                        slug: string
+                      }
+                    | null
+                  path?: string
+                  external?: string
+                  anchor?: string
+                  openInNewTab?: boolean
+                }> | null
+                level?: number
+                _type: 'block'
+                _key: string
+              }>
+              markDefs: null
+            }
+          | {
+              _key: string
+              _type: 'codeBlock'
+              language?: 'bash' | 'css' | 'groq' | 'html' | 'js' | 'json' | 'ts' | 'tsx'
+              filename?: string
+              code: string
+              markDefs: null
+            }
+        >
+        width?: 'narrow' | 'wide'
+        anchorId?: string
+        theme?: 'dark' | 'default' | 'muted'
+      }
+    | {
+        _key: string
+        _type: 'stats'
+        heading?: string
+        items: Array<
+          {
+            _key: string
+          } & Stat
+        >
+        footnote?: string
+        anchorId?: string
+        theme?: 'dark' | 'default' | 'muted'
+      }
+    | {
+        _key: string
+        _type: 'stepList'
+        heading?: string
+        steps: Array<{
+          title: string
+          text?: string
+          _type: 'step'
+          _key: string
+        }>
+        anchorId?: string
+        theme?: 'dark' | 'default' | 'muted'
+      }
+    | {
+        _key: string
+        _type: 'testimonialBlock'
+        testimonial: {
+          quote: string
+          personName: string
+          personRole: string
+          avatar: {
+            asset: SanityImageAssetReference | null
+            alt: string | null
+            decorative: boolean | null
+            caption: string | null
+            hotspot: SanityImageHotspot | null
+            crop: SanityImageCrop | null
+          } | null
+          company: {
+            companyName: string
+            slug: string
+            logo: {
+              asset?: SanityImageAssetReference
+              media?: unknown
+              hotspot?: SanityImageHotspot
+              crop?: SanityImageCrop
+              _type: 'image'
+            }
+          } | null
+        }
+        anchorId?: string
+        theme?: 'dark' | 'default' | 'muted'
+      }
+  >
+} | null
+
+// Source: src/sanity/queries.ts
+// Variable: PAGE_SLUGS_QUERY
+// Query: *[  _type == "page" && defined(slug.current) && _id != *[_type == "siteSettings"][0].homePage._ref].slug.current
+export type PAGE_SLUGS_QUERY_RESULT = Array<string>
+
+// Query TypeMap
+declare global {
+  interface SanityQueries {
+    '*[_type == "siteSettings"][0]{\n  title,\n  description,\n  "homeSlug": homePage->slug.current,\n  announcement{enabled, text, link {_key, label, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}},\n  headerNav[]{_key, label, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}},\n  headerCta {_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}},\n  footerColumns[]{_key, title, links[]{_key, label, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}},\n  disclaimer []{\n  ...,\n  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},\n  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}\n},\n  notFound{heading, text, links[]{_key, label, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}},\n  defaultSeo,\n  organization\n}': SETTINGS_QUERY_RESULT
+    '*[_type == "page" && slug.current == $slug][0]{\n  _id,\n  title,\n  "slug": slug.current,\n  seo,\n  pageBuilder[]{\n  ...,\n  _type == "hero" => {..., ctas[]{_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}, media{..., image {asset, alt, decorative, caption, hotspot, crop}}},\n  _type == "featureSplit" => {..., cta {_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}, media{..., image {asset, alt, decorative, caption, hotspot, crop}}},\n  _type == "ctaBanner" => {..., ctas[]{_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}},\n  _type == "integrationsShowcase" => {..., link {_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}},\n  _type == "logoCloud" => {\n    ...,\n    "stories": select(\n      source == "manual" => logos[]->{_id, companyName, "slug": slug.current, logo},\n      *[_type == "customerStory"] | order(customerSince asc) {_id, companyName, "slug": slug.current, logo}\n    )\n  },\n  _type == "testimonialBlock" => {\n    ...,\n    testimonial->{\n      quote, personName, personRole, avatar {asset, alt, decorative, caption, hotspot, crop},\n      company->{companyName, "slug": slug.current, logo}\n    }\n  },\n  _type == "faq" => {..., items[]{..., answer []{\n  ...,\n  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},\n  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}\n}}},\n  _type == "richText" => {..., body []{\n  ...,\n  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},\n  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}\n}}\n}\n}': PAGE_QUERY_RESULT
+    '*[\n  _type == "page" && defined(slug.current) && _id != *[_type == "siteSettings"][0].homePage._ref\n].slug.current': PAGE_SLUGS_QUERY_RESULT
+  }
+}
+// Lets @sanity/client releases that predate the global registry read it too
+declare module '@sanity/client' {
+  interface SanityQueries extends globalThis.SanityQueries {}
+}

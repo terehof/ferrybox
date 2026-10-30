@@ -72,8 +72,11 @@ The webhook handler receives `{ _type, slug, _id }` (GROQ projection configured 
 | `customerStory` | `customer:<slug>`, `customers`, `page:home` (logo cloud / featured story), `sitemap` |
 | `changelogEntry` | `changelog`, `sitemap` |
 | `pricingPlan`, `pricingFeature` | `pricing` |
+| `testimonial` | `testimonials` |
 | `redirect` | triggers a Vercel **Deploy Hook** (redirects are compiled into `next.config.ts` at build – see 07) |
 
 Slug changes: the webhook projection includes the previous slug (`before().slug.current`) so both old and new tags are revalidated.
+
+Page-builder pages also carry the tags of the documents their blocks read (`getPage` adds `customers` for a logo cloud, `testimonials` for a testimonial, `integrations`, `pricing`), so a changed quote or plan updates every page that shows it.
 
 Rule of thumb for adding a new query: every cached data function must call `cacheTag()` with at least one tag from this table. A unit test asserts that every document type in the schema has an entry in the revalidation map.

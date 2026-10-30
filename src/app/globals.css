@@ -57,7 +57,59 @@
   }
 }
 
+/* Sticky header: transparent at the top, solid after 8px of scroll. Without scroll-driven
+   animation support (or with reduced motion) it simply stays solid. */
+.site-header {
+  background-color: var(--bg);
+  border-color: var(--border);
+}
+
+@supports (animation-timeline: scroll()) {
+  .site-header {
+    animation: header-solid linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 8px;
+  }
+}
+
+@keyframes header-solid {
+  from {
+    background-color: transparent;
+    border-color: transparent;
+  }
+}
+
+/* Mobile nav sheet */
+.mobile-nav-overlay[data-state='open'] {
+  animation: fade-in 200ms var(--ease-out);
+}
+.mobile-nav-overlay[data-state='closed'] {
+  animation: fade-in 150ms var(--ease-out) reverse;
+}
+.mobile-nav-sheet[data-state='open'] {
+  animation: sheet-in 250ms var(--ease-out);
+}
+.mobile-nav-sheet[data-state='closed'] {
+  animation: sheet-in 150ms var(--ease-out) reverse;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .site-header {
+    animation: none !important;
+  }
+
   *,
   *::before,
   *::after {

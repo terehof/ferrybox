@@ -14,7 +14,7 @@ Conventions:
 | Object | Fields | Validation |
 |---|---|---|
 | `seo` | `title` (string), `description` (text, 2 rows), `ogImage` (image), `noIndex` (boolean) | title ≤ 60 (warning), description 70–160 (warning). Falls back to document title/excerpt when empty |
-| `link` | `type` (`internal` \| `external` \| `anchor`), `internal` (reference to `page`, `post`, `customerStory`, `integration`, `changelogEntry`), `external` (url), `anchor` (string), `openInNewTab` (boolean) | Exactly the field matching `type` is required; external must be `https:` or `mailto:` |
+| `link` | `type` (`internal` \| `path` \| `external` \| `anchor`), `internal` (reference to `page`, `post`, `customerStory`, `integration`, `changelogEntry`), `path` (string starting with `/` – for routes without a document: listings, `/book-a-demo?plan=…`, `/pricing#free`), `external` (url), `anchor` (string), `openInNewTab` (boolean) | Exactly the field matching `type` is required; external must be `https:` or `mailto:` |
 | `cta` | `label` (string), `link` (`link`), `style` (`primary` \| `secondary` \| `ghost`) | label 2–30 chars, required |
 | `accessibleImage` | `asset`, `hotspot`, `alt` (string), `decorative` (boolean), `caption` (string) | `alt` required unless `decorative`; alt ≤ 140 |
 | `portableText` | Blocks: normal, h2, h3, h4, blockquote; lists: bullet, number; marks: strong, em, code, `link` annotation; custom: `accessibleImage`, `callout` (`tone`: tip \| note \| warning, `body`), `codeBlock` (`language`, `code`, `filename`) | No h1 (the page title is the h1). Warn if a heading level is skipped (custom validation) |
@@ -159,4 +159,4 @@ Plugins: `structureTool`, `presentationTool` (preview URL `/`, `previewMode.enab
 
 ## Seed
 
-`scripts/seed.ts` (run with `tsx`) creates all documents from [seed-content.md](seed-content.md) using `@sanity/client` with a write token, uploads images from `/brand`, and is idempotent (deterministic `_id`s like `integration.slack`, `createOrReplace`). The seed is how the reviewer reproduces the site: `pnpm seed` after setting env vars.
+`scripts/seed.ts` (run with `tsx`) creates all documents from [seed-content.md](seed-content.md) using `@sanity/client` with a write token, uploads images from `/brand`, and is idempotent (deterministic `_id`s like `integration-slack` – dashes, because IDs with a dot are private in Sanity – and `createOrReplace`). Copy lives in `scripts/seed/content/` (long posts as Markdown in `content/posts/`), converted to Portable Text by a small Markdown-subset parser. `pnpm seed --dry-run` builds everything without writing. Integration logos come from the `simple-icons` package; brands it no longer ships (Slack, Microsoft Teams, Adobe Creative Cloud, Canva, Monday.com, Harvest, Pipedrive, Salesforce) get a single-colour monogram in the same style. The seed is how the reviewer reproduces the site: `pnpm seed` after setting env vars.

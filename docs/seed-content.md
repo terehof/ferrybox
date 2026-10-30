@@ -1,6 +1,6 @@
 # Seed content
 
-Everything `scripts/seed.ts` needs. Deterministic IDs in brackets. Dates are relative to a launch in November 2026 – keep them in the past.
+Everything `scripts/seed.ts` needs. Deterministic IDs in brackets – written here with a dot, stored with a dash (`plan-free`, `integration-slack`): Sanity treats IDs containing a dot as private, so a public dataset wouldn't serve them. Dates are relative to a launch in November 2026 – keep them in the past.
 
 ## Pricing plans
 

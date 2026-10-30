@@ -549,13 +549,14 @@ export type ChangelogEntryReference = {
 
 export type Link = {
   _type: 'link'
-  type: 'internal' | 'external' | 'anchor'
+  type: 'internal' | 'path' | 'external' | 'anchor'
   internal?:
     | PageReference
     | PostReference
     | CustomerStoryReference
     | IntegrationReference
     | ChangelogEntryReference
+  path?: string
   external?: string
   anchor?: string
   openInNewTab?: boolean

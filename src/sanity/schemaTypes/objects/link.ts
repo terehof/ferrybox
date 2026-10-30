@@ -12,7 +12,10 @@ export const LINKABLE_TYPES = [
   'changelogEntry',
 ] as const
 
-type LinkType = 'internal' | 'external' | 'anchor'
+type LinkType = 'internal' | 'path' | 'external' | 'anchor'
+
+// Site routes that aren't documents: listings (/blog), /book-a-demo?plan=…, /pricing#free.
+const SITE_PATH = /^\/(?!\/)[^\s]*$/
 
 const requiredFor = (type: LinkType) => (value: unknown, context: { parent?: unknown }) => {
   const parent = context.parent as { type?: LinkType } | undefined
@@ -32,6 +35,7 @@ export const link = defineType({
       options: {
         list: [
           { title: 'Page on this site', value: 'internal' },
+          { title: 'Path on this site', value: 'path' },
           { title: 'External URL', value: 'external' },
           { title: 'Section on this page', value: 'anchor' },
         ],
@@ -47,6 +51,14 @@ export const link = defineType({
       to: LINKABLE_TYPES.map((type) => ({ type })),
       hidden: hiddenUnless('type', 'internal'),
       validation: (rule) => rule.custom(requiredFor('internal')),
+    }),
+    defineField({
+      name: 'path',
+      type: 'string',
+      description: 'For routes without a document, e.g. /blog or /book-a-demo?plan=enterprise',
+      hidden: hiddenUnless('type', 'path'),
+      validation: (rule) =>
+        rule.custom(requiredFor('path')).regex(SITE_PATH, { name: 'path starting with /' }),
     }),
     defineField({
       name: 'external',
@@ -79,12 +91,19 @@ export const link = defineType({
       title: 'internal.title',
       name: 'internal.name',
       external: 'external',
+      path: 'path',
       anchor: 'anchor',
     },
     prepare: (selection: Record<string, string | undefined>) => {
-      const { type, title, name, external, anchor } = selection
+      const { type, title, name, path, external, anchor } = selection
       const label =
-        type === 'external' ? external : type === 'anchor' ? `#${anchor ?? ''}` : (title ?? name)
+        type === 'external'
+          ? external
+          : type === 'path'
+            ? path
+            : type === 'anchor'
+              ? `#${anchor ?? ''}`
+              : (title ?? name)
       return { title: label ?? 'Empty link', subtitle: type ?? '' }
     },
   },

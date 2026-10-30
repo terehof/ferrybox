@@ -84,15 +84,15 @@ Ferrybox sounds like a senior project manager who has seen every way a project c
 | `slate-200` | `#D9DEE5` | Borders on light |
 | `paper-50` | `#F7F5F0` | Light background (warm off-white) |
 | `white` | `#FFFFFF` | Cards on light |
-| `signal-500` | `#FF5A1F` | Primary CTA background, highlights, mark accent |
-| `signal-600` | `#E04812` | CTA hover background only (3.8:1 on paper – never for text) |
+| `signal-400` | `#FF7A45` | CTA hover background only (`ink-900` text 6.7:1). A darker hover can't work: `ink-900` on `#E04812` is 4.2:1 |
+| `signal-500` | `#FF5A1F` | Primary CTA background, highlights, mark accent; focus ring on dark |
 | `signal-700` | `#B83A0E` | Orange **text and links** on light (5.3:1 on paper) |
 | `seaglass-500` | `#2BB3A3` | Accent: success, "approved" states, illustrations; text on dark (7.1:1) |
 | `seaglass-700` | `#18736A` | Seaglass text on light (5.2:1 on paper) |
 
 **Contrast rules (checked):** primary buttons are `signal-500` background with `ink-900` text (5.6:1). Never white text on orange. On dark, `signal-500` text is fine (5.9:1). Body text on paper uses `ink-900`; secondary uses `slate-500`. All text must pass WCAG AA; verify with the design tokens test (see 09).
 
-Semantic tokens (CSS custom properties, swapped in dark mode): `--bg`, `--surface`, `--text`, `--text-muted`, `--border`, `--accent`, `--cta-bg`, `--cta-text`, `--focus-ring` (signal-500, 2px offset).
+Semantic tokens (CSS custom properties, swapped in dark mode): `--bg`, `--surface`, `--text`, `--text-muted`, `--border`, `--accent`, `--cta-bg`, `--cta-text`, `--focus-ring` (2px, 2px offset; `signal-700` on light because `signal-500` is only 2.9:1 on paper, `signal-500` on dark).
 
 ### Typography
 

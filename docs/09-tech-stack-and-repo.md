@@ -10,7 +10,7 @@
 | CMS | **Sanity** (Free plan), Studio v4+ embedded at `/studio` | `next-sanity` (client, `defineEnableDraftMode`, `VisualEditing`, webhook `parseBody`), `@sanity/image-url`, `@portabletext/react` |
 | Content types | **Sanity TypeGen** (`sanity schema extract` + `sanity typegen generate`) | Queries written with `defineQuery`; generated `sanity.types.ts` is committed |
 | Styling | **Tailwind CSS v4** | Design tokens as CSS variables in `src/styles/tokens.css`, mapped in `@theme`; `clsx` + `tailwind-merge` via a `cn()` helper |
-| Primitives | Radix UI (`@radix-ui/react-dialog`; `react-tooltip` only on pricing, for the comparison table) | Only where a11y is non-trivial. The header "Log in" note is a small custom tooltip – Radix Tooltip pulls in floating-ui (~10 KB gz) for one fixed note |
+| Primitives | Radix UI (`@radix-ui/react-dialog`; `react-tooltip` only on pricing, for the comparison table) | Only where a11y is non-trivial. The header "Log in" note is a small custom tooltip |
 | Icons | `lucide-react` | Per-icon imports |
 | Theme | `next-themes` | Class strategy |
 | URL state | `nuqs` | Integrations filter and calculator URL sync |

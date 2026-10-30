@@ -43,7 +43,7 @@ Three working days for the MVP, one feature per PR where it's meaningful. Each d
 | 17 | `/api/revalidate` + `tagsForDocument` (tested) + Sanity webhook; deploy hook for redirects | Publishing a change updates production in < 1 min, verified in Vercel logs |
 | 18 | Book a demo: schema + tests, multi-step UI, Server Action, Turnstile, Resend templates | Form ACs in 06; real email received |
 | 19 | SEO: `buildMetadata`, OG images per template, JSON-LD, sitemap, robots, redirects from Sanity, noindex on previews | SEO launch checklist in 07 |
-| 20 | Performance pass: bundle analyzer, image loader, font preloads, PSI on all templates; fix anything over budget | Budget table in 08 met, numbers in README |
+| 20 | Performance pass: image loader, font preloads, PSI on the main templates; fix anything that's clearly slow | Core Web Vitals good, PSI numbers in README |
 | 21 | Playwright smoke tests: home renders, pricing calculator math, integrations filter via URL, demo form validation, 404 status | Green locally and in CI |
 | 22 | README for reviewers + record the Loom | See below |
 
@@ -55,7 +55,7 @@ Three working days for the MVP, one feature per PR where it's meaningful. Each d
 2. Screenshot strip (home, pricing, Studio with Presentation tool).
 3. **Architecture at a glance:** a diagram (Mermaid) of Sanity → webhook → `revalidateTag` → CDN; draft mode path.
 4. **Rendering strategy table** (short version of 02).
-5. **Performance:** PSI table per template, bundle sizes, link to 08.
+5. **Performance:** PSI table for the main templates, link to 08.
 6. **What to look at in the code** – 6–8 links to the most interesting files (`fetch.ts`, `revalidation.ts`, `calculate.ts`, `BlockRenderer.tsx`, the Server Action, `IntegrationsFilter`, `sanity.config.ts`).
 7. Running locally: env vars, `pnpm i`, `pnpm seed`, `pnpm dev`.
 8. Link to `docs/`.
@@ -74,14 +74,14 @@ Three working days for the MVP, one feature per PR where it's meaningful. Each d
 - [ ] Every route in 02 (MVP section) is live and renders seed content – no placeholders, no Lorem Ipsum
 - [ ] All acceptance criteria in 05 and 06 pass
 - [ ] SEO launch checklist in 07 complete
-- [ ] Performance targets in 08 met on every template, recorded in README
+- [ ] Core Web Vitals good on the main templates, PSI numbers in README
 - [ ] CI green; commit history shows the build in small, meaningful commits
 - [ ] README and Loom done
 
 ## Phase 2 backlog (in rough priority order)
 
 1. **Careers** with mock ATS (time-based cache), job pages, application form with CV upload via Resend attachment
-2. **Lighthouse CI** on PR previews with budget assertions
+2. **Lighthouse CI** on PR previews
 3. Blog **author pages** and **blog RSS**
 4. **Blog search** (client-side index or GROQ text search)
 5. Upstash rate limiting on the demo form

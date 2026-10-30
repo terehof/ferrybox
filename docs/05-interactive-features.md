@@ -48,7 +48,7 @@ type Output = {
 - AC3 Typing "0", "-5", "abc" or "1000" in the seat input clamps to 1–200 on blur; never shows NaN.
 - AC4 Inputs are labelled, reachable by Tab, sliders operable with arrow keys and Page Up/Down.
 - AC5 State is mirrored to the URL (`?seats=40&plan=agency`) with `replaceState`, debounced; loading such a URL restores it.
-- AC6 Island JS ≤ 12 KB gzipped (no slider library – native `<input type="range">` styled with CSS).
+- AC6 No slider library – native `<input type="range">` styled with CSS.
 
 ## 3. Pricing: comparison table
 
@@ -74,7 +74,7 @@ type Output = {
 
 ## 5. Blog: table of contents
 
-**Boundary:** TOC is generated on the server from h2/h3 blocks of the Portable Text (`slugify(text)` ids, de-duplicated with `-2`, `-3`). Active-section highlighting is a client island using one `IntersectionObserver` (≤ 2 KB).
+**Boundary:** TOC is generated on the server from h2/h3 blocks of the Portable Text (`slugify(text)` ids, de-duplicated with `-2`, `-3`). Active-section highlighting is a client island using one `IntersectionObserver`.
 
 - AC1 Every h2/h3 in the body has an id and a hover-visible "#" anchor link (copy link on click, with a "Link copied" toast announced politely).
 - AC2 TOC links scroll smoothly (`scroll-behavior: smooth`, disabled under reduced motion) and land below the sticky header (`scroll-margin-top`).

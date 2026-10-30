@@ -54,7 +54,7 @@ One zod schema `demoRequestSchema` lives in `src/features/demo-form/schema.ts` a
 - AC3 An integration test for the action with Resend and Turnstile mocked: success, validation error, honeypot, too-fast, Turnstile failure.
 - AC4 Keyboard-only and screen-reader pass (VoiceOver quick check) through all steps.
 - AC5 Turnstile uses the dummy test keys in development and preview (`1x00000000000000000000AA` / `1x0000000000000000000000000000000AA`), real keys only in production.
-- AC6 The page's LCP and TBT stay within budget – Turnstile does not load before step 3.
+- AC6 Turnstile does not load before step 3.
 
 ## Resend setup
 

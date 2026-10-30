@@ -1,6 +1,6 @@
 # Ferrybox – project docs
 
-Ferrybox is a **fictional** B2B SaaS company. This repository is its marketing site, built as a portfolio piece to demonstrate production-grade Next.js App Router + Sanity work: a block-based page builder, draft preview with visual editing, tag-based cache revalidation, strict TypeScript, full SEO and a hard performance budget.
+Ferrybox is a **fictional** B2B SaaS company. This repository is its marketing site, built as a portfolio piece to demonstrate production-grade Next.js App Router + Sanity work: a block-based page builder, draft preview with visual editing, tag-based cache revalidation, strict TypeScript, full SEO and good Core Web Vitals.
 
 The specs below are the single source of truth for the build. A dev session should be able to build the MVP from them without further questions. If something is ambiguous, the order of precedence is: this README > the specific spec > the build plan.
 
@@ -13,7 +13,7 @@ The specs below are the single source of truth for the build. A dev session shou
 | 05 | [Interactive features](05-interactive-features.md) | Pricing toggle and calculator, integrations filter, TOC, etc. with acceptance criteria |
 | 06 | [Forms and integrations](06-forms-and-integrations.md) | Book-a-demo flow, Resend, Turnstile, webhooks, draft mode |
 | 07 | [SEO](07-seo.md) | Metadata, OG images, structured data, sitemap, redirects, indexing |
-| 08 | [Performance budget](08-performance-budget.md) | Targets, JS budget, images, fonts, third parties, how it's measured |
+| 08 | [Performance](08-performance.md) | Goals, images, fonts, caching, third parties |
 | 09 | [Tech stack and repo](09-tech-stack-and-repo.md) | Libraries, versions, folder structure, conventions, env vars |
 | 10 | [Build plan](10-build-plan.md) | 3-day MVP schedule, phase 2, Loom script, definition of done |
 | – | [Seed content](seed-content.md) | Integrations, customers, plans, changelog, blog posts, authors |

@@ -54,7 +54,7 @@ export const siteSettings: SeedDocument = {
     },
   ],
   disclaimer: md(
-    `**Ferrybox is a fictional company.** This site is a portfolio project by Sergey Terehov – [see how it's built](${REPO_URL}).`,
+    `**Ferrybox is a fictional company.** This site is a portfolio project by [Sergey Terehov](https://sergeyterehov.com) – [see how it's built](${REPO_URL}).`,
   ),
   notFound: {
     heading: 'This page missed the boat.',

@@ -43,7 +43,7 @@ export function ReviewMock({ eager }: MockProps) {
           <p className="text-[11px] text-fg-muted">Spring launch · due Fri</p>
         </div>
         <div className="flex shrink-0 items-center gap-2">
-          <span className="flex rounded-full bg-fg/6 p-0.5 text-[11px]">
+          <span className="flex rounded-full bg-fg/4 p-0.5 text-[11px]">
             <span className="px-2 py-0.5 text-fg-muted">v2</span>
             <span className="rounded-full bg-surface px-2 py-0.5 font-medium shadow-sm">v3</span>
           </span>

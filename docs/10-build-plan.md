@@ -5,7 +5,7 @@ Three working days for the MVP, one feature per PR where it's meaningful. Each d
 ## Before day 1 (30 min, the author)
 
 - [ ] Create the Sanity project (Free), dataset `production`; tokens: Viewer (read), Editor (seed only)
-- [ ] Create the GitHub repo `ferrybox` (public) and the Vercel project linked to it; set the subdomain
+- [ ] Create the GitHub repo `ferrybox` (private; can be made public later) and the Vercel project linked to it; set the subdomain
 - [ ] Resend: add and verify the sending subdomain; API key
 - [ ] Cloudflare Turnstile: widget for the subdomain + localhost; keys
 - [ ] Generate the remaining images from [`brand/images/PROMPTS.md`](../brand/images/PROMPTS.md) (or let the build use placeholders from the brand palette until they exist – never Lorem Ipsum or grey boxes in production)

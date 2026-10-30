@@ -139,7 +139,7 @@ DEMO_FROM=Ferrybox Demo <demo@mail.example.com>
 DEMO_ALLOW_FREE_EMAIL=true
 NEXT_PUBLIC_TURNSTILE_SITE_KEY=
 TURNSTILE_SECRET_KEY=
-ALLOW_INDEXING=true
+ALLOW_INDEXING=false
 ```
 
 ## Conventions

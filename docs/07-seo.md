@@ -2,8 +2,8 @@
 
 ## Indexing policy
 
-- **Production** (`VERCEL_ENV === 'production'`): indexable. The site is honest about being fictional (footer disclaimer on every page, About page section), so indexing is fine and lets reviewers see real Search Console-ready output. Override with `ALLOW_INDEXING=false` if the author changes their mind.
-- **Preview and development deployments:** `robots.txt` disallows everything **and** every response carries `X-Robots-Tag: noindex` (set in `next.config.ts` `headers()` based on env). Vercel preview URLs must never get indexed.
+- **Every environment, production included, is not indexed by default.** It's a portfolio piece about a fictional product, so search traffic has no value. `robots.txt` disallows everything **and** every response carries `X-Robots-Tag: noindex, nofollow` (set in `next.config.ts` `headers()`).
+- **`ALLOW_INDEXING=true`** (production only) lifts both. Everything else in this doc – metadata, JSON-LD, sitemap – is still built, so the output stays Search Console-ready if the author ever turns it on.
 - `/studio` and `/api/*`: disallowed in robots, `noindex` meta on the Studio page.
 
 ## Metadata
@@ -20,7 +20,7 @@ All via the Metadata API – no manual `<head>` tags.
   - `title`: `seo.title` → document title
   - `description`: `seo.description` → excerpt / shortDescription / summary → `siteSettings.description`
   - `alternates.canonical`: the clean path (no query string, no trailing slash)
-  - `robots`: `{ index: false }` when `seo.noIndex` or non-production
+  - `robots`: `{ index: false }` when `seo.noIndex` or indexing is off (see above)
   - `openGraph.images`: `seo.ogImage` (Sanity CDN, 1200×630 crop) → generated `opengraph-image`
   - `openGraph.type: 'article'` + `publishedTime`, `modifiedTime`, `authors` for posts and stories
 - Metadata fetches reuse the same cached data function as the page (deduplicated, same tags).
@@ -98,6 +98,6 @@ Validated with Google's Rich Results Test before launch (screenshot into the REA
 - [ ] Search Console property for the subdomain, sitemap submitted
 - [ ] Rich Results Test passes for pricing, a post, a story
 - [ ] OG previews checked (opengraph.xyz or LinkedIn Post Inspector) for home, a post, a story
-- [ ] Preview deployment returns `X-Robots-Tag: noindex`
+- [ ] Production and preview deployments return `X-Robots-Tag: noindex, nofollow` (unless `ALLOW_INDEXING=true`)
 - [ ] 404 returns status 404, redirects return 308
 - [ ] No stega characters in production HTML

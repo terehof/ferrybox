@@ -4,6 +4,12 @@ import { notFound } from 'next/navigation'
 import { BlockRenderer } from '@/components/blocks/BlockRenderer'
 import { getPage, getPageSlugs, getSettings } from '@/sanity/fetch'
 
+// Allowed to block on navigation: the slug has to be resolved before the response starts,
+// or unknown paths would get a 200 with a noindex tag instead of a real 404 (reading
+// `params` inside <Suspense> streams notFound() after the status is sent). The lookup is
+// a cached read of prerendered pages, so the wait is a single round trip.
+export const instant = false
+
 // Page-builder pages: product, pricing, about, security, legal/*. Slugs not known at build
 // render on first request and are cached from then on.
 export async function generateStaticParams() {

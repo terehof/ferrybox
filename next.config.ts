@@ -4,10 +4,11 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   typedRoutes: true,
-  // Portfolio site: nothing gets indexed unless ALLOW_INDEXING=true is set explicitly.
+  // Only the production deployment may be indexed, and only with ALLOW_INDEXING=true.
+  // Preview and local builds always send noindex.
   headers: () =>
     Promise.resolve(
-      process.env.ALLOW_INDEXING === 'true'
+      process.env.ALLOW_INDEXING === 'true' && process.env.VERCEL_ENV === 'production'
         ? []
         : [{ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }],
     ),

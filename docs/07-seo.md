@@ -2,8 +2,8 @@
 
 ## Indexing policy
 
-- **Every environment, production included, is not indexed by default.** It's a portfolio piece about a fictional product, so search traffic has no value. `robots.txt` disallows everything **and** every response carries `X-Robots-Tag: noindex, nofollow` (set in `next.config.ts` `headers()`).
-- **`ALLOW_INDEXING=true`** (production only) lifts both. Everything else in this doc – metadata, JSON-LD, sitemap – is still built, so the output stays Search Console-ready if the author ever turns it on.
+- **Production** (`VERCEL_ENV === 'production'` **and** `ALLOW_INDEXING=true`): indexable. The site is honest about being fictional (footer disclaimer on every page, About page section), and a noindexed site loses Lighthouse SEO points for no gain. `ALLOW_INDEXING=true` is set on Vercel for Production.
+- **Everything else** (previews, local builds, or production without the flag): `robots.txt` disallows everything **and** every response carries `X-Robots-Tag: noindex, nofollow` (set in `next.config.ts` `headers()`). Vercel preview URLs must never get indexed.
 - `/studio` and `/api/*`: disallowed in robots, `noindex` meta on the Studio page.
 
 ## Metadata
@@ -98,6 +98,6 @@ Validated with Google's Rich Results Test before launch (screenshot into the REA
 - [ ] Search Console property for the subdomain, sitemap submitted
 - [ ] Rich Results Test passes for pricing, a post, a story
 - [ ] OG previews checked (opengraph.xyz or LinkedIn Post Inspector) for home, a post, a story
-- [ ] Production and preview deployments return `X-Robots-Tag: noindex, nofollow` (unless `ALLOW_INDEXING=true`)
+- [ ] Preview deployments return `X-Robots-Tag: noindex, nofollow`; production does not
 - [ ] 404 returns status 404, redirects return 308
 - [ ] No stega characters in production HTML

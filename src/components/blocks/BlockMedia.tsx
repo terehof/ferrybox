@@ -1,4 +1,4 @@
-import { ProductMock } from '@/components/mocks/ProductMock'
+import { isProductMock, ProductMock } from '@/components/mocks/ProductMock'
 import { SanityImage } from '@/components/ui/SanityImage'
 import type { ImageValue } from '@/sanity/image'
 
@@ -27,8 +27,8 @@ export function BlockMedia({
       />
     )
   }
-  if (media?.productMock) {
-    return <ProductMock name={media.productMock as 'portal'} />
+  if (media?.productMock && isProductMock(media.productMock)) {
+    return <ProductMock name={media.productMock} />
   }
   return null
 }

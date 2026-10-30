@@ -10,7 +10,7 @@ import { BlockSection } from './BlockSection'
 export function FeatureSplit({ block }: { block: BlockOf<'featureSplit'> }) {
   return (
     <BlockSection block={block}>
-      <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+      <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <div className={cn('flex flex-col items-start gap-5', block.reverse && 'lg:order-2')}>
           {block.eyebrow && (
             <p className="text-small font-semibold tracking-wide text-accent uppercase">

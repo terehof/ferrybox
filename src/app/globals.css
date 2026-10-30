@@ -105,6 +105,117 @@
   }
 }
 
+/*
+ * Product mocks. `content-visibility: auto` lets the browser skip rendering (and the hero loop)
+ * while a mock is off-screen. The loop runs only for people who haven't asked for less motion;
+ * everyone else sees its end state: pin, comment and "Approved" – the static defaults below.
+ */
+.product-mock {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
+}
+
+.mock-status-before {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mock-pin {
+    animation: mock-pin 9s var(--ease-out) infinite;
+  }
+  .mock-comment {
+    animation: mock-comment 9s var(--ease-out) infinite;
+  }
+  .mock-status-before {
+    animation: mock-status-before 9s var(--ease-out) infinite;
+  }
+  .mock-status-after {
+    animation: mock-status-after 9s var(--ease-out) infinite;
+  }
+  .mock-check {
+    animation: mock-check 9s var(--ease-out) infinite;
+  }
+}
+
+/* 0–1.8s nothing, pin drops in, comment follows, then the approval lands and it all resets. */
+@keyframes mock-pin {
+  0%,
+  20% {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.6);
+  }
+  26%,
+  90% {
+    opacity: 1;
+    transform: none;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes mock-comment {
+  0%,
+  30% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  36%,
+  90% {
+    opacity: 1;
+    transform: none;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes mock-status-before {
+  0%,
+  58% {
+    opacity: 1;
+  }
+  62%,
+  96% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes mock-status-after {
+  0%,
+  58% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  62%,
+  96% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes mock-check {
+  0%,
+  60% {
+    transform: scale(0);
+  }
+  66% {
+    transform: scale(1.3);
+  }
+  70%,
+  100% {
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .site-header {
     animation: none !important;

@@ -9,7 +9,12 @@ export function Hero({ block }: { block: BlockOf<'hero'> }) {
   const split = block.variant !== 'centered' && Boolean(block.media)
   return (
     <BlockSection block={block} className="pt-12 lg:pt-20">
-      <div className={cn('grid items-center gap-12', split && 'lg:grid-cols-[1fr_1.1fr]')}>
+      <div
+        className={cn(
+          'grid grid-cols-1 items-center gap-12',
+          split && 'lg:grid-cols-[0.9fr_1.1fr]',
+        )}
+      >
         <div
           className={cn(
             'flex flex-col gap-6',

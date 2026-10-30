@@ -1,6 +1,6 @@
 import { Check, FileText, Folder, LayoutGrid, MessageSquare, Receipt } from 'lucide-react'
 
-import { AgencyMark, Artwork, Avatar, MockFrame, Status } from './MockFrame'
+import { AgencyMark, Artwork, Avatar, MockFrame, Status, type MockProps } from './MockFrame'
 
 const NAV = [
   { label: 'Overview', Icon: LayoutGrid, active: true },
@@ -18,9 +18,9 @@ const MILESTONES = [
 ]
 
 /** The client's view of a project: the hero mock. Its pin, comment and approval loop (see globals.css). */
-export function PortalMock() {
+export function PortalMock({ eager }: MockProps) {
   return (
-    <MockFrame url="clients.northfold.co/lumen/spring-launch">
+    <MockFrame url="clients.northfold.co/lumen/spring-launch" eager={eager}>
       <div className="grid @lg:grid-cols-[150px_1fr]">
         <aside className="hidden border-r border-border bg-surface p-4 @lg:block">
           <AgencyMark />

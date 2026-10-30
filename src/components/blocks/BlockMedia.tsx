@@ -28,7 +28,7 @@ export function BlockMedia({
     )
   }
   if (media?.productMock && isProductMock(media.productMock)) {
-    return <ProductMock name={media.productMock} />
+    return <ProductMock name={media.productMock} eager={priority} />
   }
   return null
 }

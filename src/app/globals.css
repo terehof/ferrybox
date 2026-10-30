@@ -107,12 +107,17 @@
 
 /*
  * Product mocks. `content-visibility: auto` lets the browser skip rendering (and the hero loop)
- * while a mock is off-screen. The loop runs only for people who haven't asked for less motion;
+ * while a mock is off-screen. Above-the-fold mocks opt out (`data-eager`): there the placeholder
+ * height would only cause a layout shift. The loop runs only for people who haven't asked for less motion;
  * everyone else sees its end state: pin, comment and "Approved" – the static defaults below.
  */
 .product-mock {
   content-visibility: auto;
   contain-intrinsic-size: auto 420px;
+}
+
+.product-mock[data-eager] {
+  content-visibility: visible;
 }
 
 .mock-status-before {

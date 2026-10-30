@@ -8,18 +8,26 @@ import { cn } from '@/lib/cn'
  * next to them carries the message. Sizes inside are in px on purpose – a mock is a picture of
  * a UI at a fixed zoom, and the container query hides the sidebar when it gets narrow.
  */
+export interface MockProps {
+  eager?: boolean | undefined
+}
+
 export function MockFrame({
   url,
   children,
   className,
+  eager = false,
 }: {
   url: string
   children: ReactNode
   className?: string
+  /** Rendered above the fold: skip `content-visibility: auto`. */
+  eager?: boolean | undefined
 }) {
   return (
     <div
       aria-hidden
+      data-eager={eager || undefined}
       className={cn(
         'product-mock @container w-full overflow-hidden rounded-media border border-border bg-bg text-[13px] leading-snug text-fg shadow-float select-none',
         className,

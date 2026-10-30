@@ -1,6 +1,6 @@
 import { Building2, Check, CreditCard, RefreshCw } from 'lucide-react'
 
-import { AgencyMark, MockFrame, Status } from './MockFrame'
+import { AgencyMark, MockFrame, Status, type MockProps } from './MockFrame'
 
 const LINES = [
   { item: 'Homepage design', detail: 'Approved Tue 4:12 pm', amount: '$4,800.00' },
@@ -9,9 +9,9 @@ const LINES = [
 ]
 
 /** The invoice next to the work it pays for, with payment and accounting sync. */
-export function InvoiceMock() {
+export function InvoiceMock({ eager }: MockProps) {
   return (
-    <MockFrame url="clients.northfold.co/lumen/invoices/0142">
+    <MockFrame url="clients.northfold.co/lumen/invoices/0142" eager={eager}>
       <div className="space-y-4 p-4 @lg:p-5">
         <div className="flex items-start justify-between gap-3">
           <div>

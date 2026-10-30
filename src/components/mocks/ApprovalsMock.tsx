@@ -1,6 +1,6 @@
 import { Bell, Check, Eye, FileCheck2, Send } from 'lucide-react'
 
-import { Artwork, Avatar, MockFrame, Status } from './MockFrame'
+import { Artwork, Avatar, MockFrame, Status, type MockProps } from './MockFrame'
 
 const HISTORY = [
   { Icon: Send, text: 'Marta shared v3', time: 'Fri 9:05' },
@@ -10,9 +10,9 @@ const HISTORY = [
 ]
 
 /** One decision, recorded: the approval card and its audit trail. */
-export function ApprovalsMock() {
+export function ApprovalsMock({ eager }: MockProps) {
   return (
-    <MockFrame url="clients.northfold.co/lumen/approvals">
+    <MockFrame url="clients.northfold.co/lumen/approvals" eager={eager}>
       <div className="grid gap-4 p-4 @lg:grid-cols-[1fr_1.1fr] @lg:p-5">
         <div className="space-y-3 rounded-[12px] border border-border bg-surface p-3">
           <Artwork />

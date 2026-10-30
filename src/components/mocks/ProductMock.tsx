@@ -17,7 +17,13 @@ export function isProductMock(name: string): name is ProductMockName {
 }
 
 /** HTML/CSS product screens: crisp at any size, themed by the semantic tokens, no image requests. */
-export function ProductMock({ name }: { name: ProductMockName }) {
+export function ProductMock({
+  name,
+  eager,
+}: {
+  name: ProductMockName
+  eager?: boolean | undefined
+}) {
   const Mock = MOCKS[name]
-  return <Mock />
+  return <Mock eager={eager} />
 }

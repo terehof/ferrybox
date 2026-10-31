@@ -17,6 +17,8 @@ const pairs: [string, string, number][] = [
   ['accent', 'surface', 4.5],
   ['success', 'bg', 4.5],
   ['success', 'surface', 4.5],
+  ['danger', 'bg', 4.5],
+  ['danger', 'surface', 4.5],
   ['cta-text', 'cta-bg', 4.5],
   ['cta-text', 'cta-bg-hover', 4.5],
   ['focus-ring', 'bg', 3],

@@ -22,6 +22,9 @@
   --color-signal-700: #b83a0e;
   --color-seaglass-500: #2bb3a3;
   --color-seaglass-700: #18736a;
+  /* Form errors only. */
+  --color-red-300: #ff9e8f;
+  --color-red-700: #b42318;
 
   /* Fluid type scale, 360px → 1280px viewport. */
   --text-h1: clamp(2.5rem, 1.913rem + 2.609vw, 4rem);
@@ -64,6 +67,7 @@
   --border: var(--color-slate-200);
   --accent: var(--color-signal-700);
   --success: var(--color-seaglass-700);
+  --danger: var(--color-red-700);
   --cta-bg: var(--color-signal-500);
   --cta-bg-hover: var(--color-signal-400);
   --cta-text: var(--color-ink-900);
@@ -81,6 +85,7 @@
   --border: var(--color-ink-700);
   --accent: var(--color-signal-500);
   --success: var(--color-seaglass-500);
+  --danger: var(--color-red-300);
   --cta-bg: var(--color-signal-500);
   --cta-bg-hover: var(--color-signal-400);
   --cta-text: var(--color-ink-900);

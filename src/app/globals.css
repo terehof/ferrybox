@@ -5,6 +5,8 @@
 /* Pricing billing state on <html data-billing> – see src/features/pricing/billing.ts. */
 @custom-variant billing-monthly (&:where([data-billing='monthly'] *));
 @custom-variant billing-ready (&:where([data-billing] *));
+/* Only when JavaScript runs: the demo form shows one step at a time, without it one long form. */
+@custom-variant js (@media (scripting: enabled));
 
 @theme inline {
   --color-bg: var(--bg);
@@ -14,6 +16,7 @@
   --color-border: var(--border);
   --color-accent: var(--accent);
   --color-success: var(--success);
+  --color-danger: var(--danger);
   --color-cta: var(--cta-bg);
   --color-cta-hover: var(--cta-bg-hover);
   --color-cta-fg: var(--cta-text);

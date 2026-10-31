@@ -12,6 +12,7 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
+    "check:stega": "tsx scripts/check-stega.ts",
     "typegen": "sanity schema extract --path schema.json --enforce-required-fields --force && sanity typegen generate",
     "seed": "tsx scripts/seed.ts"
   },

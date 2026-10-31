@@ -48,24 +48,25 @@ export async function getSettings() {
 }
 
 /** Blocks that read other documents add those documents' tags to the page. */
-const BLOCK_TAGS: Partial<Record<string, string>> = {
-  logoCloud: 'customers',
-  customerStoriesGrid: 'customers',
-  testimonialBlock: 'testimonials',
-  integrationsShowcase: 'integrations',
-  pricingTable: 'pricing',
-  pricingCalculator: 'pricing',
-  comparisonTable: 'pricing',
+const BLOCK_TAGS: Partial<Record<string, string[]>> = {
+  logoCloud: ['customers'],
+  customerStoriesGrid: ['customers'],
+  // The quote's company is a customer story.
+  testimonialBlock: ['testimonials', 'customers'],
+  integrationsShowcase: ['integrations'],
+  pricingTable: ['pricing'],
+  pricingCalculator: ['pricing'],
+  comparisonTable: ['pricing'],
 }
 
+/** `pages` lets a slug change elsewhere refresh every page's dereferenced links. */
 export async function getPage(slug: string) {
   'use cache'
-  cacheTag(`page:${slug}`)
+  cacheTag(`page:${slug}`, 'pages')
   cacheLife('max')
   const page = await (await sanity()).fetch(PAGE_QUERY, { slug })
-  const tags = new Set(page?.pageBuilder.map((block) => BLOCK_TAGS[block._type]))
-  tags.delete(undefined)
-  if (tags.size) cacheTag(...(tags as Set<string>))
+  const tags = new Set(page?.pageBuilder.flatMap((block) => BLOCK_TAGS[block._type] ?? []))
+  if (tags.size) cacheTag(...tags)
   return page
 }
 

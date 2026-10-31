@@ -195,3 +195,30 @@ export const BLOG_CATEGORY_SLUGS_QUERY =
   "slug": slug.current,
   "count": count(*[_type == "post" && references(^._id)])
 }`)
+
+const CHANGELOG_ENTRY = `{
+  _id, title, "slug": slug.current, date, types, summary,
+  image ${IMAGE},
+  body ${PORTABLE_TEXT}
+}`
+const CHANGELOG_ORDER = `order(date desc, _createdAt desc)`
+
+/** Every entry, newest first – the listing page and the RSS feed share it. */
+export const CHANGELOG_QUERY = defineQuery(`{
+  "entries": *[_type == "changelogEntry" && defined(slug.current)] | ${CHANGELOG_ORDER} ${CHANGELOG_ENTRY},
+  "copy": *[_type == "listingSettings"][0].changelog{heading, intro, seo}
+}`)
+
+/** One entry plus its neighbours: `newer` is the next release, `older` the previous one. */
+export const CHANGELOG_ENTRY_QUERY =
+  defineQuery(`*[_type == "changelogEntry" && slug.current == $slug][0]{
+  ...${CHANGELOG_ENTRY},
+  "newer": *[_type == "changelogEntry" && defined(slug.current) && date > ^.date]
+    | order(date asc)[0]{title, "slug": slug.current},
+  "older": *[_type == "changelogEntry" && defined(slug.current) && date < ^.date]
+    | order(date desc)[0]{title, "slug": slug.current}
+}`)
+
+export const CHANGELOG_SLUGS_QUERY = defineQuery(
+  `*[_type == "changelogEntry" && defined(slug.current)].slug.current`,
+)

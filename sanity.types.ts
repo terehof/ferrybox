@@ -2779,6 +2779,298 @@ export type BLOG_CATEGORY_SLUGS_QUERY_RESULT = Array<{
   count: number
 }>
 
+// Source: src/sanity/queries.ts
+// Variable: CHANGELOG_QUERY
+// Query: {  "entries": *[_type == "changelogEntry" && defined(slug.current)] | order(date desc, _createdAt desc) {  _id, title, "slug": slug.current, date, types, summary,  image {asset, alt, decorative, caption, hotspot, crop},  body []{  ...,  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}}},  "copy": *[_type == "listingSettings"][0].changelog{heading, intro, seo}}
+export type CHANGELOG_QUERY_RESULT = {
+  entries: Array<{
+    _id: string
+    title: string
+    slug: string
+    date: string
+    types: Array<string>
+    summary: string
+    image: {
+      asset: SanityImageAssetReference | null
+      alt: string | null
+      decorative: boolean | null
+      caption: string | null
+      hotspot: SanityImageHotspot | null
+      crop: SanityImageCrop | null
+    } | null
+    body: Array<
+      | {
+          _key: string
+          _type: 'accessibleImage'
+          asset?: SanityImageAssetReference
+          media?: unknown
+          hotspot?: SanityImageHotspot
+          crop?: SanityImageCrop
+          alt?: string
+          decorative?: boolean
+          caption?: string
+          markDefs: null
+        }
+      | {
+          children?: Array<{
+            marks?: Array<string>
+            text?: string
+            _type: 'span'
+            _key: string
+          }>
+          style?: 'blockquote' | 'h2' | 'h3' | 'h4' | 'normal'
+          listItem?: 'bullet' | 'number'
+          markDefs: Array<{
+            _key: string
+            _type: 'link'
+            type: 'anchor' | 'external' | 'internal' | 'path'
+            internal:
+              | {
+                  _type: 'changelogEntry'
+                  slug: string
+                }
+              | {
+                  _type: 'customerStory'
+                  slug: string
+                }
+              | {
+                  _type: 'integration'
+                  slug: string
+                }
+              | {
+                  _type: 'page'
+                  slug: string
+                }
+              | {
+                  _type: 'post'
+                  slug: string
+                }
+              | null
+            path?: string
+            external?: string
+            anchor?: string
+            openInNewTab?: boolean
+          }> | null
+          level?: number
+          _type: 'block'
+          _key: string
+        }
+      | {
+          _key: string
+          _type: 'callout'
+          tone: 'note' | 'tip' | 'warning'
+          body: Array<{
+            children?: Array<{
+              marks?: Array<string>
+              text?: string
+              _type: 'span'
+              _key: string
+            }>
+            style?: 'normal'
+            listItem?: 'bullet' | 'number'
+            markDefs: Array<{
+              _key: string
+              _type: 'link'
+              type: 'anchor' | 'external' | 'internal' | 'path'
+              internal:
+                | {
+                    _type: 'changelogEntry'
+                    slug: string
+                  }
+                | {
+                    _type: 'customerStory'
+                    slug: string
+                  }
+                | {
+                    _type: 'integration'
+                    slug: string
+                  }
+                | {
+                    _type: 'page'
+                    slug: string
+                  }
+                | {
+                    _type: 'post'
+                    slug: string
+                  }
+                | null
+              path?: string
+              external?: string
+              anchor?: string
+              openInNewTab?: boolean
+            }> | null
+            level?: number
+            _type: 'block'
+            _key: string
+          }>
+          markDefs: null
+        }
+      | {
+          _key: string
+          _type: 'codeBlock'
+          language?: 'bash' | 'css' | 'groq' | 'html' | 'js' | 'json' | 'ts' | 'tsx'
+          filename?: string
+          code: string
+          markDefs: null
+        }
+    >
+  }>
+  copy: {
+    heading: string
+    intro: string | null
+    seo: Seo | null
+  } | null
+}
+
+// Source: src/sanity/queries.ts
+// Variable: CHANGELOG_ENTRY_QUERY
+// Query: *[_type == "changelogEntry" && slug.current == $slug][0]{  ...{  _id, title, "slug": slug.current, date, types, summary,  image {asset, alt, decorative, caption, hotspot, crop},  body []{  ...,  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}}},  "newer": *[_type == "changelogEntry" && defined(slug.current) && date > ^.date]    | order(date asc)[0]{title, "slug": slug.current},  "older": *[_type == "changelogEntry" && defined(slug.current) && date < ^.date]    | order(date desc)[0]{title, "slug": slug.current}}
+export type CHANGELOG_ENTRY_QUERY_RESULT = {
+  _id: string
+  title: string
+  slug: string
+  date: string
+  types: Array<string>
+  summary: string
+  image: {
+    asset: SanityImageAssetReference | null
+    alt: string | null
+    decorative: boolean | null
+    caption: string | null
+    hotspot: SanityImageHotspot | null
+    crop: SanityImageCrop | null
+  } | null
+  body: Array<
+    | {
+        _key: string
+        _type: 'accessibleImage'
+        asset?: SanityImageAssetReference
+        media?: unknown
+        hotspot?: SanityImageHotspot
+        crop?: SanityImageCrop
+        alt?: string
+        decorative?: boolean
+        caption?: string
+        markDefs: null
+      }
+    | {
+        children?: Array<{
+          marks?: Array<string>
+          text?: string
+          _type: 'span'
+          _key: string
+        }>
+        style?: 'blockquote' | 'h2' | 'h3' | 'h4' | 'normal'
+        listItem?: 'bullet' | 'number'
+        markDefs: Array<{
+          _key: string
+          _type: 'link'
+          type: 'anchor' | 'external' | 'internal' | 'path'
+          internal:
+            | {
+                _type: 'changelogEntry'
+                slug: string
+              }
+            | {
+                _type: 'customerStory'
+                slug: string
+              }
+            | {
+                _type: 'integration'
+                slug: string
+              }
+            | {
+                _type: 'page'
+                slug: string
+              }
+            | {
+                _type: 'post'
+                slug: string
+              }
+            | null
+          path?: string
+          external?: string
+          anchor?: string
+          openInNewTab?: boolean
+        }> | null
+        level?: number
+        _type: 'block'
+        _key: string
+      }
+    | {
+        _key: string
+        _type: 'callout'
+        tone: 'note' | 'tip' | 'warning'
+        body: Array<{
+          children?: Array<{
+            marks?: Array<string>
+            text?: string
+            _type: 'span'
+            _key: string
+          }>
+          style?: 'normal'
+          listItem?: 'bullet' | 'number'
+          markDefs: Array<{
+            _key: string
+            _type: 'link'
+            type: 'anchor' | 'external' | 'internal' | 'path'
+            internal:
+              | {
+                  _type: 'changelogEntry'
+                  slug: string
+                }
+              | {
+                  _type: 'customerStory'
+                  slug: string
+                }
+              | {
+                  _type: 'integration'
+                  slug: string
+                }
+              | {
+                  _type: 'page'
+                  slug: string
+                }
+              | {
+                  _type: 'post'
+                  slug: string
+                }
+              | null
+            path?: string
+            external?: string
+            anchor?: string
+            openInNewTab?: boolean
+          }> | null
+          level?: number
+          _type: 'block'
+          _key: string
+        }>
+        markDefs: null
+      }
+    | {
+        _key: string
+        _type: 'codeBlock'
+        language?: 'bash' | 'css' | 'groq' | 'html' | 'js' | 'json' | 'ts' | 'tsx'
+        filename?: string
+        code: string
+        markDefs: null
+      }
+  >
+  newer: {
+    title: string
+    slug: string
+  } | null
+  older: {
+    title: string
+    slug: string
+  } | null
+} | null
+
+// Source: src/sanity/queries.ts
+// Variable: CHANGELOG_SLUGS_QUERY
+// Query: *[_type == "changelogEntry" && defined(slug.current)].slug.current
+export type CHANGELOG_SLUGS_QUERY_RESULT = Array<string>
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
@@ -2797,6 +3089,9 @@ declare global {
     '*[_type == "post" && slug.current == $slug][0]{\n  ...{\n  _id, title, "slug": slug.current, excerpt, publishedAt,\n  coverImage {asset, alt, decorative, caption, hotspot, crop},\n  "readingTime": round(length(pt::text(body)) / 5 / 220),\n  "author": author->{name, avatar {asset, alt, decorative, caption, hotspot, crop}},\n  "categories": categories[]->{title, "slug": slug.current}\n},\n  seo,\n  "author": author->{name, role, bio, avatar {asset, alt, decorative, caption, hotspot, crop}},\n  body []{\n  ...,\n  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},\n  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}\n},\n  "picked": relatedPosts[]->{\n  _id, title, "slug": slug.current, excerpt, publishedAt,\n  coverImage {asset, alt, decorative, caption, hotspot, crop},\n  "readingTime": round(length(pt::text(body)) / 5 / 220),\n  "author": author->{name, avatar {asset, alt, decorative, caption, hotspot, crop}},\n  "categories": categories[]->{title, "slug": slug.current}\n},\n  "sameCategory": *[\n    _type == "post" && _id != ^._id && references(^.categories[]._ref)\n  ] | order(publishedAt desc)[0...3] {\n  _id, title, "slug": slug.current, excerpt, publishedAt,\n  coverImage {asset, alt, decorative, caption, hotspot, crop},\n  "readingTime": round(length(pt::text(body)) / 5 / 220),\n  "author": author->{name, avatar {asset, alt, decorative, caption, hotspot, crop}},\n  "categories": categories[]->{title, "slug": slug.current}\n},\n  "newest": *[_type == "post" && _id != ^._id] | order(publishedAt desc)[0...3] {\n  _id, title, "slug": slug.current, excerpt, publishedAt,\n  coverImage {asset, alt, decorative, caption, hotspot, crop},\n  "readingTime": round(length(pt::text(body)) / 5 / 220),\n  "author": author->{name, avatar {asset, alt, decorative, caption, hotspot, crop}},\n  "categories": categories[]->{title, "slug": slug.current}\n}\n}': POST_QUERY_RESULT
     '*[_type == "post" && defined(slug.current)].slug.current': POST_SLUGS_QUERY_RESULT
     '*[_type == "category" && defined(slug.current)]{\n  "slug": slug.current,\n  "count": count(*[_type == "post" && references(^._id)])\n}': BLOG_CATEGORY_SLUGS_QUERY_RESULT
+    '{\n  "entries": *[_type == "changelogEntry" && defined(slug.current)] | order(date desc, _createdAt desc) {\n  _id, title, "slug": slug.current, date, types, summary,\n  image {asset, alt, decorative, caption, hotspot, crop},\n  body []{\n  ...,\n  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},\n  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}\n}\n},\n  "copy": *[_type == "listingSettings"][0].changelog{heading, intro, seo}\n}': CHANGELOG_QUERY_RESULT
+    '*[_type == "changelogEntry" && slug.current == $slug][0]{\n  ...{\n  _id, title, "slug": slug.current, date, types, summary,\n  image {asset, alt, decorative, caption, hotspot, crop},\n  body []{\n  ...,\n  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},\n  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}\n}\n},\n  "newer": *[_type == "changelogEntry" && defined(slug.current) && date > ^.date]\n    | order(date asc)[0]{title, "slug": slug.current},\n  "older": *[_type == "changelogEntry" && defined(slug.current) && date < ^.date]\n    | order(date desc)[0]{title, "slug": slug.current}\n}': CHANGELOG_ENTRY_QUERY_RESULT
+    '*[_type == "changelogEntry" && defined(slug.current)].slug.current': CHANGELOG_SLUGS_QUERY_RESULT
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

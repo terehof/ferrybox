@@ -1,5 +1,7 @@
 import type {
   BLOG_INDEX_QUERY_RESULT,
+  CHANGELOG_ENTRY_QUERY_RESULT,
+  CHANGELOG_QUERY_RESULT,
   CUSTOMER_STORIES_QUERY_RESULT,
   CUSTOMER_STORY_QUERY_RESULT,
   INTEGRATION_QUERY_RESULT,
@@ -24,3 +26,5 @@ export type CustomerStory = NonNullable<CUSTOMER_STORY_QUERY_RESULT>
 export type PostCard = BLOG_INDEX_QUERY_RESULT['posts'][number]
 export type BlogCategory = BLOG_INDEX_QUERY_RESULT['categories'][number]
 export type Post = NonNullable<POST_QUERY_RESULT>
+export type ChangelogEntry = CHANGELOG_QUERY_RESULT['entries'][number]
+export type ChangelogPermalink = NonNullable<CHANGELOG_ENTRY_QUERY_RESULT>

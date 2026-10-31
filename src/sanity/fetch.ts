@@ -5,6 +5,9 @@ import { cacheLife, cacheTag } from 'next/cache'
 import { client } from './client'
 import {
   BLOG_CATEGORY_QUERY,
+  CHANGELOG_ENTRY_QUERY,
+  CHANGELOG_QUERY,
+  CHANGELOG_SLUGS_QUERY,
   BLOG_CATEGORY_SLUGS_QUERY,
   BLOG_INDEX_QUERY,
   CUSTOMER_STORIES_QUERY,
@@ -153,4 +156,27 @@ export async function getPostSlugs() {
   cacheTag('posts', 'sitemap')
   cacheLife('max')
   return client.fetch(POST_SLUGS_QUERY)
+}
+
+/** Every changelog entry with its body, newest first, plus the listing copy. Also feeds the RSS. */
+export async function getChangelog() {
+  'use cache'
+  cacheTag('changelog', 'listings')
+  cacheLife('max')
+  return client.fetch(CHANGELOG_QUERY)
+}
+
+/** One entry plus its neighbours. Any entry change can move the neighbours, so one tag covers it. */
+export async function getChangelogEntry(slug: string) {
+  'use cache'
+  cacheTag('changelog')
+  cacheLife('max')
+  return client.fetch(CHANGELOG_ENTRY_QUERY, { slug })
+}
+
+export async function getChangelogSlugs() {
+  'use cache'
+  cacheTag('changelog', 'sitemap')
+  cacheLife('max')
+  return client.fetch(CHANGELOG_SLUGS_QUERY)
 }

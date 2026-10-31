@@ -1,9 +1,11 @@
 import type {
+  BLOG_INDEX_QUERY_RESULT,
   CUSTOMER_STORIES_QUERY_RESULT,
   CUSTOMER_STORY_QUERY_RESULT,
   INTEGRATION_QUERY_RESULT,
   INTEGRATIONS_QUERY_RESULT,
   PAGE_QUERY_RESULT,
+  POST_QUERY_RESULT,
   PRICING_QUERY_RESULT,
   SETTINGS_QUERY_RESULT,
 } from '../../sanity.types'
@@ -19,3 +21,6 @@ export type IntegrationCategory = INTEGRATIONS_QUERY_RESULT['categories'][number
 export type Integration = NonNullable<INTEGRATION_QUERY_RESULT>
 export type StoryCard = CUSTOMER_STORIES_QUERY_RESULT['stories'][number]
 export type CustomerStory = NonNullable<CUSTOMER_STORY_QUERY_RESULT>
+export type PostCard = BLOG_INDEX_QUERY_RESULT['posts'][number]
+export type BlogCategory = BLOG_INDEX_QUERY_RESULT['categories'][number]
+export type Post = NonNullable<POST_QUERY_RESULT>

@@ -2392,6 +2392,393 @@ export type CUSTOMER_STORY_QUERY_RESULT = {
 // Query: *[_type == "customerStory" && defined(slug.current)].slug.current
 export type CUSTOMER_STORY_SLUGS_QUERY_RESULT = Array<string>
 
+// Source: src/sanity/queries.ts
+// Variable: BLOG_INDEX_QUERY
+// Query: {  "categories": *[_type == "category"] | order(order asc){  _id, title, "slug": slug.current, description},  "featured": *[_type == "post" && featured] | order(publishedAt desc)[0] {  _id, title, "slug": slug.current, excerpt, publishedAt,  coverImage {asset, alt, decorative, caption, hotspot, crop},  "readingTime": round(length(pt::text(body)) / 5 / 220),  "author": author->{name, avatar {asset, alt, decorative, caption, hotspot, crop}},  "categories": categories[]->{title, "slug": slug.current}},  "posts": *[    _type == "post" && _id != *[_type == "post" && featured] | order(publishedAt desc)[0]._id  ] | order(publishedAt desc) {  _id, title, "slug": slug.current, excerpt, publishedAt,  coverImage {asset, alt, decorative, caption, hotspot, crop},  "readingTime": round(length(pt::text(body)) / 5 / 220),  "author": author->{name, avatar {asset, alt, decorative, caption, hotspot, crop}},  "categories": categories[]->{title, "slug": slug.current}},  "copy": *[_type == "listingSettings"][0].blog{heading, intro, seo}}
+export type BLOG_INDEX_QUERY_RESULT = {
+  categories: Array<{
+    _id: string
+    title: string
+    slug: string
+    description: string
+  }>
+  featured: {
+    _id: string
+    title: string
+    slug: string
+    excerpt: string
+    publishedAt: string
+    coverImage: {
+      asset: SanityImageAssetReference | null
+      alt: string | null
+      decorative: boolean | null
+      caption: string | null
+      hotspot: SanityImageHotspot | null
+      crop: SanityImageCrop | null
+    }
+    readingTime: number
+    author: {
+      name: string
+      avatar: {
+        asset: SanityImageAssetReference | null
+        alt: string | null
+        decorative: boolean | null
+        caption: string | null
+        hotspot: SanityImageHotspot | null
+        crop: SanityImageCrop | null
+      } | null
+    }
+    categories: Array<{
+      title: string
+      slug: string
+    }>
+  } | null
+  posts: Array<{
+    _id: string
+    title: string
+    slug: string
+    excerpt: string
+    publishedAt: string
+    coverImage: {
+      asset: SanityImageAssetReference | null
+      alt: string | null
+      decorative: boolean | null
+      caption: string | null
+      hotspot: SanityImageHotspot | null
+      crop: SanityImageCrop | null
+    }
+    readingTime: number
+    author: {
+      name: string
+      avatar: {
+        asset: SanityImageAssetReference | null
+        alt: string | null
+        decorative: boolean | null
+        caption: string | null
+        hotspot: SanityImageHotspot | null
+        crop: SanityImageCrop | null
+      } | null
+    }
+    categories: Array<{
+      title: string
+      slug: string
+    }>
+  }>
+  copy: {
+    heading: string
+    intro: string | null
+    seo: Seo | null
+  } | null
+}
+
+// Source: src/sanity/queries.ts
+// Variable: BLOG_CATEGORY_QUERY
+// Query: {  "categories": *[_type == "category"] | order(order asc){  _id, title, "slug": slug.current, description},  "category": *[_type == "category" && slug.current == $slug][0]{title, "slug": slug.current, description},  "posts": *[    _type == "post" && $slug in categories[]->slug.current  ] | order(publishedAt desc) {  _id, title, "slug": slug.current, excerpt, publishedAt,  coverImage {asset, alt, decorative, caption, hotspot, crop},  "readingTime": round(length(pt::text(body)) / 5 / 220),  "author": author->{name, avatar {asset, alt, decorative, caption, hotspot, crop}},  "categories": categories[]->{title, "slug": slug.current}}}
+export type BLOG_CATEGORY_QUERY_RESULT = {
+  categories: Array<{
+    _id: string
+    title: string
+    slug: string
+    description: string
+  }>
+  category: {
+    title: string
+    slug: string
+    description: string
+  } | null
+  posts: Array<{
+    _id: string
+    title: string
+    slug: string
+    excerpt: string
+    publishedAt: string
+    coverImage: {
+      asset: SanityImageAssetReference | null
+      alt: string | null
+      decorative: boolean | null
+      caption: string | null
+      hotspot: SanityImageHotspot | null
+      crop: SanityImageCrop | null
+    }
+    readingTime: number
+    author: {
+      name: string
+      avatar: {
+        asset: SanityImageAssetReference | null
+        alt: string | null
+        decorative: boolean | null
+        caption: string | null
+        hotspot: SanityImageHotspot | null
+        crop: SanityImageCrop | null
+      } | null
+    }
+    categories: Array<{
+      title: string
+      slug: string
+    }>
+  }>
+}
+
+// Source: src/sanity/queries.ts
+// Variable: POST_QUERY
+// Query: *[_type == "post" && slug.current == $slug][0]{  ...{  _id, title, "slug": slug.current, excerpt, publishedAt,  coverImage {asset, alt, decorative, caption, hotspot, crop},  "readingTime": round(length(pt::text(body)) / 5 / 220),  "author": author->{name, avatar {asset, alt, decorative, caption, hotspot, crop}},  "categories": categories[]->{title, "slug": slug.current}},  seo,  "author": author->{name, role, bio, avatar {asset, alt, decorative, caption, hotspot, crop}},  body []{  ...,  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}},  "picked": relatedPosts[]->{  _id, title, "slug": slug.current, excerpt, publishedAt,  coverImage {asset, alt, decorative, caption, hotspot, crop},  "readingTime": round(length(pt::text(body)) / 5 / 220),  "author": author->{name, avatar {asset, alt, decorative, caption, hotspot, crop}},  "categories": categories[]->{title, "slug": slug.current}},  "sameCategory": *[    _type == "post" && _id != ^._id && references(^.categories[]._ref)  ] | order(publishedAt desc)[0...3] {  _id, title, "slug": slug.current, excerpt, publishedAt,  coverImage {asset, alt, decorative, caption, hotspot, crop},  "readingTime": round(length(pt::text(body)) / 5 / 220),  "author": author->{name, avatar {asset, alt, decorative, caption, hotspot, crop}},  "categories": categories[]->{title, "slug": slug.current}},  "newest": *[_type == "post" && _id != ^._id] | order(publishedAt desc)[0...3] {  _id, title, "slug": slug.current, excerpt, publishedAt,  coverImage {asset, alt, decorative, caption, hotspot, crop},  "readingTime": round(length(pt::text(body)) / 5 / 220),  "author": author->{name, avatar {asset, alt, decorative, caption, hotspot, crop}},  "categories": categories[]->{title, "slug": slug.current}}}
+export type POST_QUERY_RESULT = {
+  _id: string
+  title: string
+  slug: string
+  excerpt: string
+  publishedAt: string
+  coverImage: {
+    asset: SanityImageAssetReference | null
+    alt: string | null
+    decorative: boolean | null
+    caption: string | null
+    hotspot: SanityImageHotspot | null
+    crop: SanityImageCrop | null
+  }
+  readingTime: number
+  author: {
+    name: string
+    role: string
+    bio: string | null
+    avatar: {
+      asset: SanityImageAssetReference | null
+      alt: string | null
+      decorative: boolean | null
+      caption: string | null
+      hotspot: SanityImageHotspot | null
+      crop: SanityImageCrop | null
+    } | null
+  }
+  categories: Array<{
+    title: string
+    slug: string
+  }>
+  seo: Seo | null
+  body: Array<
+    | {
+        _key: string
+        _type: 'accessibleImage'
+        asset?: SanityImageAssetReference
+        media?: unknown
+        hotspot?: SanityImageHotspot
+        crop?: SanityImageCrop
+        alt?: string
+        decorative?: boolean
+        caption?: string
+        markDefs: null
+      }
+    | {
+        children?: Array<{
+          marks?: Array<string>
+          text?: string
+          _type: 'span'
+          _key: string
+        }>
+        style?: 'blockquote' | 'h2' | 'h3' | 'h4' | 'normal'
+        listItem?: 'bullet' | 'number'
+        markDefs: Array<{
+          _key: string
+          _type: 'link'
+          type: 'anchor' | 'external' | 'internal' | 'path'
+          internal:
+            | {
+                _type: 'changelogEntry'
+                slug: string
+              }
+            | {
+                _type: 'customerStory'
+                slug: string
+              }
+            | {
+                _type: 'integration'
+                slug: string
+              }
+            | {
+                _type: 'page'
+                slug: string
+              }
+            | {
+                _type: 'post'
+                slug: string
+              }
+            | null
+          path?: string
+          external?: string
+          anchor?: string
+          openInNewTab?: boolean
+        }> | null
+        level?: number
+        _type: 'block'
+        _key: string
+      }
+    | {
+        _key: string
+        _type: 'callout'
+        tone: 'note' | 'tip' | 'warning'
+        body: Array<{
+          children?: Array<{
+            marks?: Array<string>
+            text?: string
+            _type: 'span'
+            _key: string
+          }>
+          style?: 'normal'
+          listItem?: 'bullet' | 'number'
+          markDefs: Array<{
+            _key: string
+            _type: 'link'
+            type: 'anchor' | 'external' | 'internal' | 'path'
+            internal:
+              | {
+                  _type: 'changelogEntry'
+                  slug: string
+                }
+              | {
+                  _type: 'customerStory'
+                  slug: string
+                }
+              | {
+                  _type: 'integration'
+                  slug: string
+                }
+              | {
+                  _type: 'page'
+                  slug: string
+                }
+              | {
+                  _type: 'post'
+                  slug: string
+                }
+              | null
+            path?: string
+            external?: string
+            anchor?: string
+            openInNewTab?: boolean
+          }> | null
+          level?: number
+          _type: 'block'
+          _key: string
+        }>
+        markDefs: null
+      }
+    | {
+        _key: string
+        _type: 'codeBlock'
+        language?: 'bash' | 'css' | 'groq' | 'html' | 'js' | 'json' | 'ts' | 'tsx'
+        filename?: string
+        code: string
+        markDefs: null
+      }
+  >
+  picked: Array<{
+    _id: string
+    title: string
+    slug: string
+    excerpt: string
+    publishedAt: string
+    coverImage: {
+      asset: SanityImageAssetReference | null
+      alt: string | null
+      decorative: boolean | null
+      caption: string | null
+      hotspot: SanityImageHotspot | null
+      crop: SanityImageCrop | null
+    }
+    readingTime: number
+    author: {
+      name: string
+      avatar: {
+        asset: SanityImageAssetReference | null
+        alt: string | null
+        decorative: boolean | null
+        caption: string | null
+        hotspot: SanityImageHotspot | null
+        crop: SanityImageCrop | null
+      } | null
+    }
+    categories: Array<{
+      title: string
+      slug: string
+    }>
+  }> | null
+  sameCategory: Array<{
+    _id: string
+    title: string
+    slug: string
+    excerpt: string
+    publishedAt: string
+    coverImage: {
+      asset: SanityImageAssetReference | null
+      alt: string | null
+      decorative: boolean | null
+      caption: string | null
+      hotspot: SanityImageHotspot | null
+      crop: SanityImageCrop | null
+    }
+    readingTime: number
+    author: {
+      name: string
+      avatar: {
+        asset: SanityImageAssetReference | null
+        alt: string | null
+        decorative: boolean | null
+        caption: string | null
+        hotspot: SanityImageHotspot | null
+        crop: SanityImageCrop | null
+      } | null
+    }
+    categories: Array<{
+      title: string
+      slug: string
+    }>
+  }>
+  newest: Array<{
+    _id: string
+    title: string
+    slug: string
+    excerpt: string
+    publishedAt: string
+    coverImage: {
+      asset: SanityImageAssetReference | null
+      alt: string | null
+      decorative: boolean | null
+      caption: string | null
+      hotspot: SanityImageHotspot | null
+      crop: SanityImageCrop | null
+    }
+    readingTime: number
+    author: {
+      name: string
+      avatar: {
+        asset: SanityImageAssetReference | null
+        alt: string | null
+        decorative: boolean | null
+        caption: string | null
+        hotspot: SanityImageHotspot | null
+        crop: SanityImageCrop | null
+      } | null
+    }
+    categories: Array<{
+      title: string
+      slug: string
+    }>
+  }>
+} | null
+
+// Source: src/sanity/queries.ts
+// Variable: POST_SLUGS_QUERY
+// Query: *[_type == "post" && defined(slug.current)].slug.current
+export type POST_SLUGS_QUERY_RESULT = Array<string>
+
+// Source: src/sanity/queries.ts
+// Variable: BLOG_CATEGORY_SLUGS_QUERY
+// Query: *[_type == "category" && defined(slug.current)]{  "slug": slug.current,  "count": count(*[_type == "post" && references(^._id)])}
+export type BLOG_CATEGORY_SLUGS_QUERY_RESULT = Array<{
+  slug: string
+  count: number
+}>
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
@@ -2405,6 +2792,11 @@ declare global {
     '{\n  "stories": *[_type == "customerStory"] | order(featured desc, customerSince desc) {\n  _id, title, companyName, "slug": slug.current, logo, industry, teamSize,\n  coverImage {asset, alt, decorative, caption, hotspot, crop}, headlineStat{value, label}\n},\n  "copy": *[_type == "listingSettings"][0].customers{heading, intro, seo}\n}': CUSTOMER_STORIES_QUERY_RESULT
     '*[_type == "customerStory" && slug.current == $slug][0]{\n  ...{\n  _id, title, companyName, "slug": slug.current, logo, industry, teamSize,\n  coverImage {asset, alt, decorative, caption, hotspot, crop}, headlineStat{value, label}\n},\n  location, customerSince, stats, seo,\n  "plan": plan->{name, "slug": slug.current},\n  "integrations": integrationsUsed[]->{_id, name, "slug": slug.current},\n  quote{text, personName, personRole, personAvatar {asset, alt, decorative, caption, hotspot, crop}},\n  body []{\n  ...,\n  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},\n  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}\n},\n  "more": *[_type == "customerStory" && _id != ^._id] | order(featured desc, customerSince desc)[0...2] {\n  _id, title, companyName, "slug": slug.current, logo, industry, teamSize,\n  coverImage {asset, alt, decorative, caption, hotspot, crop}, headlineStat{value, label}\n}\n}': CUSTOMER_STORY_QUERY_RESULT
     '*[_type == "customerStory" && defined(slug.current)].slug.current': CUSTOMER_STORY_SLUGS_QUERY_RESULT
+    '{\n  "categories": *[_type == "category"] | order(order asc){\n  _id, title, "slug": slug.current, description\n},\n  "featured": *[_type == "post" && featured] | order(publishedAt desc)[0] {\n  _id, title, "slug": slug.current, excerpt, publishedAt,\n  coverImage {asset, alt, decorative, caption, hotspot, crop},\n  "readingTime": round(length(pt::text(body)) / 5 / 220),\n  "author": author->{name, avatar {asset, alt, decorative, caption, hotspot, crop}},\n  "categories": categories[]->{title, "slug": slug.current}\n},\n  "posts": *[\n    _type == "post" && _id != *[_type == "post" && featured] | order(publishedAt desc)[0]._id\n  ] | order(publishedAt desc) {\n  _id, title, "slug": slug.current, excerpt, publishedAt,\n  coverImage {asset, alt, decorative, caption, hotspot, crop},\n  "readingTime": round(length(pt::text(body)) / 5 / 220),\n  "author": author->{name, avatar {asset, alt, decorative, caption, hotspot, crop}},\n  "categories": categories[]->{title, "slug": slug.current}\n},\n  "copy": *[_type == "listingSettings"][0].blog{heading, intro, seo}\n}': BLOG_INDEX_QUERY_RESULT
+    '{\n  "categories": *[_type == "category"] | order(order asc){\n  _id, title, "slug": slug.current, description\n},\n  "category": *[_type == "category" && slug.current == $slug][0]{title, "slug": slug.current, description},\n  "posts": *[\n    _type == "post" && $slug in categories[]->slug.current\n  ] | order(publishedAt desc) {\n  _id, title, "slug": slug.current, excerpt, publishedAt,\n  coverImage {asset, alt, decorative, caption, hotspot, crop},\n  "readingTime": round(length(pt::text(body)) / 5 / 220),\n  "author": author->{name, avatar {asset, alt, decorative, caption, hotspot, crop}},\n  "categories": categories[]->{title, "slug": slug.current}\n}\n}': BLOG_CATEGORY_QUERY_RESULT
+    '*[_type == "post" && slug.current == $slug][0]{\n  ...{\n  _id, title, "slug": slug.current, excerpt, publishedAt,\n  coverImage {asset, alt, decorative, caption, hotspot, crop},\n  "readingTime": round(length(pt::text(body)) / 5 / 220),\n  "author": author->{name, avatar {asset, alt, decorative, caption, hotspot, crop}},\n  "categories": categories[]->{title, "slug": slug.current}\n},\n  seo,\n  "author": author->{name, role, bio, avatar {asset, alt, decorative, caption, hotspot, crop}},\n  body []{\n  ...,\n  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},\n  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}\n},\n  "picked": relatedPosts[]->{\n  _id, title, "slug": slug.current, excerpt, publishedAt,\n  coverImage {asset, alt, decorative, caption, hotspot, crop},\n  "readingTime": round(length(pt::text(body)) / 5 / 220),\n  "author": author->{name, avatar {asset, alt, decorative, caption, hotspot, crop}},\n  "categories": categories[]->{title, "slug": slug.current}\n},\n  "sameCategory": *[\n    _type == "post" && _id != ^._id && references(^.categories[]._ref)\n  ] | order(publishedAt desc)[0...3] {\n  _id, title, "slug": slug.current, excerpt, publishedAt,\n  coverImage {asset, alt, decorative, caption, hotspot, crop},\n  "readingTime": round(length(pt::text(body)) / 5 / 220),\n  "author": author->{name, avatar {asset, alt, decorative, caption, hotspot, crop}},\n  "categories": categories[]->{title, "slug": slug.current}\n},\n  "newest": *[_type == "post" && _id != ^._id] | order(publishedAt desc)[0...3] {\n  _id, title, "slug": slug.current, excerpt, publishedAt,\n  coverImage {asset, alt, decorative, caption, hotspot, crop},\n  "readingTime": round(length(pt::text(body)) / 5 / 220),\n  "author": author->{name, avatar {asset, alt, decorative, caption, hotspot, crop}},\n  "categories": categories[]->{title, "slug": slug.current}\n}\n}': POST_QUERY_RESULT
+    '*[_type == "post" && defined(slug.current)].slug.current': POST_SLUGS_QUERY_RESULT
+    '*[_type == "category" && defined(slug.current)]{\n  "slug": slug.current,\n  "count": count(*[_type == "post" && references(^._id)])\n}': BLOG_CATEGORY_SLUGS_QUERY_RESULT
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

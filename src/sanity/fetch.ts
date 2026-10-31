@@ -4,6 +4,9 @@ import { cacheLife, cacheTag } from 'next/cache'
 
 import { client } from './client'
 import {
+  BLOG_CATEGORY_QUERY,
+  BLOG_CATEGORY_SLUGS_QUERY,
+  BLOG_INDEX_QUERY,
   CUSTOMER_STORIES_QUERY,
   CUSTOMER_STORY_QUERY,
   CUSTOMER_STORY_SLUGS_QUERY,
@@ -12,6 +15,8 @@ import {
   INTEGRATIONS_QUERY,
   PAGE_QUERY,
   PAGE_SLUGS_QUERY,
+  POST_QUERY,
+  POST_SLUGS_QUERY,
   PRICING_QUERY,
   SETTINGS_QUERY,
 } from './queries'
@@ -110,4 +115,42 @@ export async function getCustomerStorySlugs() {
   cacheTag('customers', 'sitemap')
   cacheLife('max')
   return client.fetch(CUSTOMER_STORY_SLUGS_QUERY)
+}
+
+/** The blog index: categories for the chips, the featured post and every other post as cards. */
+export async function getBlogIndex() {
+  'use cache'
+  cacheTag('posts', 'listings')
+  cacheLife('max')
+  return client.fetch(BLOG_INDEX_QUERY)
+}
+
+/** One category's posts. Category edits revalidate `posts` too, per the revalidation map. */
+export async function getBlogCategory(slug: string) {
+  'use cache'
+  cacheTag('posts', `category:${slug}`)
+  cacheLife('max')
+  return client.fetch(BLOG_CATEGORY_QUERY, { slug })
+}
+
+export async function getBlogCategorySlugs() {
+  'use cache'
+  cacheTag('posts', 'sitemap')
+  cacheLife('max')
+  return client.fetch(BLOG_CATEGORY_SLUGS_QUERY)
+}
+
+/** One post plus related-post candidates, so it also listens to `posts`. */
+export async function getPost(slug: string) {
+  'use cache'
+  cacheTag(`post:${slug}`, 'posts')
+  cacheLife('max')
+  return client.fetch(POST_QUERY, { slug })
+}
+
+export async function getPostSlugs() {
+  'use cache'
+  cacheTag('posts', 'sitemap')
+  cacheLife('max')
+  return client.fetch(POST_SLUGS_QUERY)
 }

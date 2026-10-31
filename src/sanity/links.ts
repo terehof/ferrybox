@@ -13,6 +13,7 @@ export interface LinkValue {
 export const ROUTES = {
   page: (slug: string) => (slug === 'home' ? '/' : `/${slug}`),
   post: (slug: string) => `/blog/${slug}`,
+  category: (slug: string) => `/blog/category/${slug}`,
   customerStory: (slug: string) => `/customers/${slug}`,
   integration: (slug: string) => `/integrations/${slug}`,
   changelogEntry: (slug: string) => `/changelog/${slug}`,

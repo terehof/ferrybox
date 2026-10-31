@@ -141,3 +141,57 @@ export const CUSTOMER_STORY_QUERY =
 export const CUSTOMER_STORY_SLUGS_QUERY = defineQuery(
   `*[_type == "customerStory" && defined(slug.current)].slug.current`,
 )
+
+const POST_CARD = `{
+  _id, title, "slug": slug.current, excerpt, publishedAt,
+  coverImage ${IMAGE},
+  "readingTime": round(length(pt::text(body)) / 5 / 220),
+  "author": author->{name, avatar ${IMAGE}},
+  "categories": categories[]->{title, "slug": slug.current}
+}`
+const POST_ORDER = `order(publishedAt desc)`
+const BLOG_CATEGORIES = `"categories": *[_type == "category"] | order(order asc){
+  _id, title, "slug": slug.current, description
+}`
+
+/** The index: the latest featured post on top, every other post in the paginated grid. */
+export const BLOG_INDEX_QUERY = defineQuery(`{
+  ${BLOG_CATEGORIES},
+  "featured": *[_type == "post" && featured] | ${POST_ORDER}[0] ${POST_CARD},
+  "posts": *[
+    _type == "post" && _id != *[_type == "post" && featured] | ${POST_ORDER}[0]._id
+  ] | ${POST_ORDER} ${POST_CARD},
+  "copy": *[_type == "listingSettings"][0].blog{heading, intro, seo}
+}`)
+
+export const BLOG_CATEGORY_QUERY = defineQuery(`{
+  ${BLOG_CATEGORIES},
+  "category": *[_type == "category" && slug.current == $slug][0]{title, "slug": slug.current, description},
+  "posts": *[
+    _type == "post" && $slug in categories[]->slug.current
+  ] | ${POST_ORDER} ${POST_CARD}
+}`)
+
+/** Related posts: the editor's picks, else posts sharing a category, topped up with the newest. */
+export const POST_QUERY = defineQuery(`*[_type == "post" && slug.current == $slug][0]{
+  ...${POST_CARD},
+  seo,
+  "author": author->{name, role, bio, avatar ${IMAGE}},
+  body ${PORTABLE_TEXT},
+  "picked": relatedPosts[]->${POST_CARD},
+  "sameCategory": *[
+    _type == "post" && _id != ^._id && references(^.categories[]._ref)
+  ] | ${POST_ORDER}[0...3] ${POST_CARD},
+  "newest": *[_type == "post" && _id != ^._id] | ${POST_ORDER}[0...3] ${POST_CARD}
+}`)
+
+export const POST_SLUGS_QUERY = defineQuery(
+  `*[_type == "post" && defined(slug.current)].slug.current`,
+)
+
+/** Every category with its post count, for the category pages' static params. */
+export const BLOG_CATEGORY_SLUGS_QUERY =
+  defineQuery(`*[_type == "category" && defined(slug.current)]{
+  "slug": slug.current,
+  "count": count(*[_type == "post" && references(^._id)])
+}`)

@@ -8,6 +8,10 @@ const booleanString = z
   .default('false')
   .transform((value) => value === 'true')
 
+/** Cloudflare's dummy keys: the widget always passes and siteverify accepts its dummy token. */
+export const TURNSTILE_TEST_SITE_KEY = '1x00000000000000000000AA'
+export const TURNSTILE_TEST_SECRET_KEY = '1x0000000000000000000000000000000AA'
+
 export const publicEnvSchema = z.object({
   NEXT_PUBLIC_SITE_URL: z
     .url()
@@ -23,6 +27,11 @@ export const publicEnvSchema = z.object({
     .regex(/^\d{4}-\d{2}-\d{2}$/, 'Use a date, e.g. 2026-10-01')
     .default('2026-10-01'),
   NEXT_PUBLIC_SANITY_STUDIO_URL: z.string().default('/studio'),
+  /** Unset → Cloudflare's always-pass test key, which the production secret rejects. */
+  NEXT_PUBLIC_TURNSTILE_SITE_KEY: z
+    .string()
+    .optional()
+    .transform((value) => (value === undefined || value === '' ? TURNSTILE_TEST_SITE_KEY : value)),
 })
 
 export type PublicEnv = z.infer<typeof publicEnvSchema>
@@ -44,4 +53,5 @@ export const env = parsePublicEnv({
   NEXT_PUBLIC_SANITY_DATASET: process.env.NEXT_PUBLIC_SANITY_DATASET,
   NEXT_PUBLIC_SANITY_API_VERSION: process.env.NEXT_PUBLIC_SANITY_API_VERSION,
   NEXT_PUBLIC_SANITY_STUDIO_URL: process.env.NEXT_PUBLIC_SANITY_STUDIO_URL,
+  NEXT_PUBLIC_TURNSTILE_SITE_KEY: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,
 })

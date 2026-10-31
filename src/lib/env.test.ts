@@ -13,7 +13,13 @@ describe('parsePublicEnv', () => {
       NEXT_PUBLIC_SANITY_DATASET: 'production',
       NEXT_PUBLIC_SANITY_API_VERSION: '2026-10-01',
       NEXT_PUBLIC_SANITY_STUDIO_URL: '/studio',
+      NEXT_PUBLIC_TURNSTILE_SITE_KEY: '1x00000000000000000000AA',
     })
+  })
+
+  it('uses the Turnstile site key when set', () => {
+    const env = parsePublicEnv({ ...required, NEXT_PUBLIC_TURNSTILE_SITE_KEY: '0x4AAAA' })
+    expect(env.NEXT_PUBLIC_TURNSTILE_SITE_KEY).toBe('0x4AAAA')
   })
 
   it('requires a Sanity project ID', () => {

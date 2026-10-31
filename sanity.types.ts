@@ -2172,6 +2172,34 @@ export type CUSTOMER_STORIES_QUERY_RESULT = {
 }
 
 // Source: src/sanity/queries.ts
+// Variable: BOOK_DEMO_QUERY
+// Query: *[_type == "listingSettings"][0].bookDemo{  heading, intro, bullets, successText, seo,  testimonial->{    quote, personName, personRole, avatar {asset, alt, decorative, caption, hotspot, crop},    company->{companyName, "slug": slug.current}  }}
+export type BOOK_DEMO_QUERY_RESULT = {
+  heading: string
+  intro: string | null
+  bullets: Array<string> | null
+  successText: string | null
+  seo: Seo | null
+  testimonial: {
+    quote: string
+    personName: string
+    personRole: string
+    avatar: {
+      asset: SanityImageAssetReference | null
+      alt: string | null
+      decorative: boolean | null
+      caption: string | null
+      hotspot: SanityImageHotspot | null
+      crop: SanityImageCrop | null
+    } | null
+    company: {
+      companyName: string
+      slug: string
+    } | null
+  } | null
+} | null
+
+// Source: src/sanity/queries.ts
 // Variable: CUSTOMER_STORY_QUERY
 // Query: *[_type == "customerStory" && slug.current == $slug][0]{  ...{  _id, title, companyName, "slug": slug.current, logo, industry, teamSize,  coverImage {asset, alt, decorative, caption, hotspot, crop}, headlineStat{value, label}},  location, customerSince, stats, seo,  "plan": plan->{name, "slug": slug.current},  "integrations": integrationsUsed[]->{_id, name, "slug": slug.current},  quote{text, personName, personRole, personAvatar {asset, alt, decorative, caption, hotspot, crop}},  body []{  ...,  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}},  "more": *[_type == "customerStory" && _id != ^._id] | order(featured desc, customerSince desc)[0...2] {  _id, title, companyName, "slug": slug.current, logo, industry, teamSize,  coverImage {asset, alt, decorative, caption, hotspot, crop}, headlineStat{value, label}}}
 export type CUSTOMER_STORY_QUERY_RESULT = {
@@ -3082,6 +3110,7 @@ declare global {
     '*[_type == "integration" && slug.current == $slug][0]{\n  ...{\n  _id, name, "slug": slug.current, shortDescription, status, logo,\n  "category": category->{title, "slug": slug.current},\n  "plan": minPlan->{name, "slug": slug.current}\n},\n  brandColor, setupType, capabilities, setupSteps, seo,\n  overview []{\n  ...,\n  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},\n  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}\n},\n  "related": *[\n    _type == "integration" && category._ref == ^.category._ref && _id != ^._id\n  ] | order(featured desc, name asc)[0...3] {\n  _id, name, "slug": slug.current, shortDescription, status, logo,\n  "category": category->{title, "slug": slug.current},\n  "plan": minPlan->{name, "slug": slug.current}\n}\n}': INTEGRATION_QUERY_RESULT
     '*[_type == "integration" && defined(slug.current)].slug.current': INTEGRATION_SLUGS_QUERY_RESULT
     '{\n  "stories": *[_type == "customerStory"] | order(featured desc, customerSince desc) {\n  _id, title, companyName, "slug": slug.current, logo, industry, teamSize,\n  coverImage {asset, alt, decorative, caption, hotspot, crop}, headlineStat{value, label}\n},\n  "copy": *[_type == "listingSettings"][0].customers{heading, intro, seo}\n}': CUSTOMER_STORIES_QUERY_RESULT
+    '*[_type == "listingSettings"][0].bookDemo{\n  heading, intro, bullets, successText, seo,\n  testimonial->{\n    quote, personName, personRole, avatar {asset, alt, decorative, caption, hotspot, crop},\n    company->{companyName, "slug": slug.current}\n  }\n}': BOOK_DEMO_QUERY_RESULT
     '*[_type == "customerStory" && slug.current == $slug][0]{\n  ...{\n  _id, title, companyName, "slug": slug.current, logo, industry, teamSize,\n  coverImage {asset, alt, decorative, caption, hotspot, crop}, headlineStat{value, label}\n},\n  location, customerSince, stats, seo,\n  "plan": plan->{name, "slug": slug.current},\n  "integrations": integrationsUsed[]->{_id, name, "slug": slug.current},\n  quote{text, personName, personRole, personAvatar {asset, alt, decorative, caption, hotspot, crop}},\n  body []{\n  ...,\n  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},\n  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}\n},\n  "more": *[_type == "customerStory" && _id != ^._id] | order(featured desc, customerSince desc)[0...2] {\n  _id, title, companyName, "slug": slug.current, logo, industry, teamSize,\n  coverImage {asset, alt, decorative, caption, hotspot, crop}, headlineStat{value, label}\n}\n}': CUSTOMER_STORY_QUERY_RESULT
     '*[_type == "customerStory" && defined(slug.current)].slug.current': CUSTOMER_STORY_SLUGS_QUERY_RESULT
     '{\n  "categories": *[_type == "category"] | order(order asc){\n  _id, title, "slug": slug.current, description\n},\n  "featured": *[_type == "post" && featured] | order(publishedAt desc)[0] {\n  _id, title, "slug": slug.current, excerpt, publishedAt,\n  coverImage {asset, alt, decorative, caption, hotspot, crop},\n  "readingTime": round(length(pt::text(body)) / 5 / 220),\n  "author": author->{name, avatar {asset, alt, decorative, caption, hotspot, crop}},\n  "categories": categories[]->{title, "slug": slug.current}\n},\n  "posts": *[\n    _type == "post" && _id != *[_type == "post" && featured] | order(publishedAt desc)[0]._id\n  ] | order(publishedAt desc) {\n  _id, title, "slug": slug.current, excerpt, publishedAt,\n  coverImage {asset, alt, decorative, caption, hotspot, crop},\n  "readingTime": round(length(pt::text(body)) / 5 / 220),\n  "author": author->{name, avatar {asset, alt, decorative, caption, hotspot, crop}},\n  "categories": categories[]->{title, "slug": slug.current}\n},\n  "copy": *[_type == "listingSettings"][0].blog{heading, intro, seo}\n}': BLOG_INDEX_QUERY_RESULT

@@ -5,6 +5,7 @@ import { draftMode } from 'next/headers'
 
 import { client, getDraftClient } from './client'
 import {
+  BOOK_DEMO_QUERY,
   BLOG_CATEGORY_QUERY,
   CHANGELOG_ENTRY_QUERY,
   CHANGELOG_QUERY,
@@ -106,6 +107,14 @@ export async function getIntegrationSlugs() {
   cacheTag('integrations', 'sitemap')
   cacheLife('max')
   return (await sanity()).fetch(INTEGRATION_SLUGS_QUERY)
+}
+
+/** Book a demo copy and its quote (the quote's company is a customer story). */
+export async function getBookDemo() {
+  'use cache'
+  cacheTag('listings', 'testimonials', 'customers')
+  cacheLife('max')
+  return (await sanity()).fetch(BOOK_DEMO_QUERY)
 }
 
 /** Every story for the index (featured first, newest next) and the listing copy. */

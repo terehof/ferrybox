@@ -127,6 +127,14 @@ export const CUSTOMER_STORIES_QUERY = defineQuery(`{
   "copy": *[_type == "listingSettings"][0].customers{heading, intro, seo}
 }`)
 
+export const BOOK_DEMO_QUERY = defineQuery(`*[_type == "listingSettings"][0].bookDemo{
+  heading, intro, bullets, successText, seo,
+  testimonial->{
+    quote, personName, personRole, avatar ${IMAGE},
+    company->{companyName, "slug": slug.current}
+  }
+}`)
+
 export const CUSTOMER_STORY_QUERY =
   defineQuery(`*[_type == "customerStory" && slug.current == $slug][0]{
   ...${STORY_CARD},

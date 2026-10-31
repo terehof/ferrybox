@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 
+import { DraftModeTools } from '@/features/draft-mode/DraftModeTools'
 import { getSettings } from '@/sanity/fetch'
 import { toNavLinks } from '@/sanity/navigation'
 
@@ -28,6 +29,7 @@ export async function SiteShell({ children }: { children: ReactNode }) {
         }))}
         disclaimer={settings.disclaimer}
       />
+      <DraftModeTools />
     </>
   )
 }

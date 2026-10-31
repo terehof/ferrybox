@@ -4,6 +4,7 @@ import type { BlockOf, PageBlock } from '@/sanity/types'
 
 import { ComparisonTable } from './ComparisonTable'
 import { CtaBanner } from './CtaBanner'
+import { CustomerStoriesGrid } from './CustomerStoriesGrid'
 import { Faq } from './Faq'
 import { FeatureGrid } from './FeatureGrid'
 import { FeatureSplit } from './FeatureSplit'
@@ -19,7 +20,6 @@ import { Testimonial } from './Testimonial'
 
 type Renderers = { [T in PageBlock['_type']]?: ComponentType<{ block: BlockOf<T> }> }
 
-// Blocks not listed yet (customer stories) arrive with their features.
 const BLOCKS: Renderers = {
   hero: Hero,
   logoCloud: LogoCloud,
@@ -28,6 +28,7 @@ const BLOCKS: Renderers = {
   stats: Stats,
   testimonialBlock: Testimonial,
   integrationsShowcase: IntegrationsShowcase,
+  customerStoriesGrid: CustomerStoriesGrid,
   ctaBanner: CtaBanner,
   richText: RichTextBlock,
   faq: Faq,

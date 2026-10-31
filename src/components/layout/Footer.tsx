@@ -49,11 +49,7 @@ export function Footer({ columns, disclaimer }: FooterProps) {
       <div className="border-t border-border">
         <Container className="flex flex-col gap-4 py-6 text-small text-fg-muted md:flex-row md:items-center">
           <p className="shrink-0">© 2026 Ferrybox</p>
-          <RichText
-            value={disclaimer}
-            simple
-            className="md:flex-1 [&_strong]:font-medium [&_strong]:text-fg"
-          />
+          <RichText value={disclaimer} simple className="md:flex-1" />
           <ThemeToggle className="self-start md:self-auto" />
         </Container>
       </div>

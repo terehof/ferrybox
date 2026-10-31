@@ -1,8 +1,6 @@
 import { cta, nav, ref, upload, type SeedDocument } from '../helpers'
 import { md } from '../portable-text'
 
-const REPO_URL = 'https://github.com/terehof/ferrybox'
-
 export const siteSettings: SeedDocument = {
   _id: 'siteSettings',
   _type: 'siteSettings',
@@ -54,7 +52,7 @@ export const siteSettings: SeedDocument = {
     },
   ],
   disclaimer: md(
-    `**Ferrybox is a fictional company.** This site is a portfolio project by [Sergey Terehov](https://sergeyterehov.com) – [see how it's built](${REPO_URL}).`,
+    'Ferrybox is a fictional company. Made by [Sergey Terehov](https://sergeyterehov.com).',
   ),
   notFound: {
     heading: 'This page missed the boat.',

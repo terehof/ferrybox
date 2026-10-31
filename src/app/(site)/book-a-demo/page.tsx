@@ -6,6 +6,7 @@ import { Section } from '@/components/ui/Section'
 import { DemoForm } from '@/features/demo-form/DemoForm'
 import { env } from '@/lib/env'
 import { serverEnv } from '@/lib/env.server'
+import { buildMetadata } from '@/features/seo/metadata'
 import { getBookDemo } from '@/sanity/fetch'
 
 const FALLBACK_SUCCESS =
@@ -13,13 +14,13 @@ const FALLBACK_SUCCESS =
 
 export async function generateMetadata(): Promise<Metadata> {
   const copy = await getBookDemo()
-  const description = copy?.seo?.description ?? copy?.intro
-  return {
-    title: copy?.seo?.title ?? `${copy?.heading ?? 'Book a demo'} – Ferrybox`,
-    ...(description && { description }),
-    // ?plan= only pre-fills the form.
-    alternates: { canonical: '/book-a-demo' },
-  }
+  // ?plan= only pre-fills the form.
+  return buildMetadata({
+    title: copy?.heading ?? 'Book a demo',
+    description: copy?.intro,
+    seo: copy?.seo,
+    path: '/book-a-demo',
+  })
 }
 
 // Static shell: the copy is cached under `listings`, the form is a client island and the

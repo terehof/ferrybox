@@ -2,15 +2,17 @@ import type { Metadata } from 'next'
 
 import { Section } from '@/components/ui/Section'
 import { StoryCard } from '@/features/customers/StoryCard'
+import { buildMetadata } from '@/features/seo/metadata'
 import { getCustomerStories } from '@/sanity/fetch'
 
 export async function generateMetadata(): Promise<Metadata> {
   const { copy } = await getCustomerStories()
-  const description = copy?.seo?.description ?? copy?.intro
-  return {
-    title: copy?.seo?.title ?? `${copy?.heading ?? 'Customer stories'} – Ferrybox`,
-    ...(description && { description }),
-  }
+  return buildMetadata({
+    title: copy?.heading ?? 'Customer stories',
+    description: copy?.intro,
+    seo: copy?.seo,
+    path: '/customers',
+  })
 }
 
 export default async function CustomersPage() {

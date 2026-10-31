@@ -1,16 +1,17 @@
 import type { Metadata } from 'next'
 
 import { BLOG_PATH, BlogListing } from '@/features/blog/BlogListing'
+import { buildMetadata } from '@/features/seo/metadata'
 import { getBlogIndex } from '@/sanity/fetch'
 
 export async function generateMetadata(): Promise<Metadata> {
   const { copy } = await getBlogIndex()
-  const description = copy?.seo?.description ?? copy?.intro
-  return {
-    title: copy?.seo?.title ?? `${copy?.heading ?? 'Blog'} – Ferrybox`,
-    ...(description && { description }),
-    alternates: { canonical: BLOG_PATH },
-  }
+  return buildMetadata({
+    title: copy?.heading ?? 'Blog',
+    description: copy?.intro,
+    seo: copy?.seo,
+    path: BLOG_PATH,
+  })
 }
 
 export default async function BlogPage() {

@@ -16,6 +16,9 @@ import { pickRelated } from '@/features/blog/related'
 import { Toc } from '@/features/blog/TableOfContents'
 import { TocHighlighter } from '@/features/blog/TocHighlighter'
 import { buildToc, headingIds, TOC_MIN_HEADINGS } from '@/features/blog/toc'
+import { buildMetadata } from '@/features/seo/metadata'
+import { JsonLd } from '@/features/seo/JsonLd'
+import { blogPostingJsonLd, breadcrumbJsonLd } from '@/features/seo/schema'
 import { getPost, getPostSlugs } from '@/sanity/fetch'
 import { ROUTES } from '@/sanity/links'
 
@@ -31,16 +34,18 @@ export async function generateMetadata({ params }: PageProps<'/blog/[slug]'>): P
   const { slug } = await params
   const post = await getPost(slug)
   if (!post) return notFoundMetadata
-  return {
-    title: post.seo?.title ?? `${post.title} – Ferrybox`,
-    description: post.seo?.description ?? post.excerpt,
-    alternates: { canonical: ROUTES.post(slug) },
-    openGraph: {
-      type: 'article',
+  return buildMetadata({
+    title: post.title,
+    description: post.excerpt,
+    seo: post.seo,
+    path: ROUTES.post(slug),
+    article: {
       publishedTime: post.publishedAt,
+      modifiedTime: post._updatedAt,
       authors: [post.author.name],
     },
-  }
+    ownImage: true,
+  })
 }
 
 export default async function PostPage({ params }: PageProps<'/blog/[slug]'>) {
@@ -54,8 +59,20 @@ export default async function PostPage({ params }: PageProps<'/blog/[slug]'>) {
   const category = post.categories[0]
   const { author } = post
 
+  const path = ROUTES.post(slug)
+
   return (
     <>
+      <JsonLd
+        data={[
+          blogPostingJsonLd(post, path),
+          breadcrumbJsonLd([
+            { name: 'Blog', path: BLOG_PATH },
+            ...(category ? [{ name: category.title, path: ROUTES.category(category.slug) }] : []),
+            { name: post.title },
+          ]),
+        ]}
+      />
       <Section className="pt-8 lg:pt-12" data-smooth-scroll>
         <header className="flex max-w-4xl flex-col gap-6">
           {category && (

@@ -8,7 +8,7 @@ import { StatusMessage } from './StatusMessage'
 
 // Not-found pages export this, and so do the slug routes' generateMetadata for a missing
 // document: the 404 can be served from a render whose metadata came from the page.
-export const notFoundMetadata: Metadata = { title: 'Page not found – Ferrybox' }
+export const notFoundMetadata: Metadata = { title: 'Page not found' }
 
 /** 404 copy and links from siteSettings.notFound. */
 export async function NotFoundMessage() {

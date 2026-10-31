@@ -138,7 +138,7 @@ export const BOOK_DEMO_QUERY = defineQuery(`*[_type == "listingSettings"][0].boo
 export const CUSTOMER_STORY_QUERY =
   defineQuery(`*[_type == "customerStory" && slug.current == $slug][0]{
   ...${STORY_CARD},
-  location, customerSince, stats, seo,
+  _createdAt, _updatedAt, location, customerSince, stats, seo,
   "plan": plan->{name, "slug": slug.current},
   "integrations": integrationsUsed[]->{_id, name, "slug": slug.current},
   quote{text, personName, personRole, personAvatar ${IMAGE}},
@@ -183,7 +183,7 @@ export const BLOG_CATEGORY_QUERY = defineQuery(`{
 /** Related posts: the editor's picks, else posts sharing a category, topped up with the newest. */
 export const POST_QUERY = defineQuery(`*[_type == "post" && slug.current == $slug][0]{
   ...${POST_CARD},
-  seo,
+  _updatedAt, seo,
   "author": author->{name, role, bio, avatar ${IMAGE}},
   body ${PORTABLE_TEXT},
   "picked": relatedPosts[]->${POST_CARD},
@@ -221,6 +221,7 @@ export const CHANGELOG_QUERY = defineQuery(`{
 export const CHANGELOG_ENTRY_QUERY =
   defineQuery(`*[_type == "changelogEntry" && slug.current == $slug][0]{
   ...${CHANGELOG_ENTRY},
+  _updatedAt,
   "newer": *[_type == "changelogEntry" && defined(slug.current) && date > ^.date]
     | order(date asc)[0]{title, "slug": slug.current},
   "older": *[_type == "changelogEntry" && defined(slug.current) && date < ^.date]
@@ -230,3 +231,18 @@ export const CHANGELOG_ENTRY_QUERY =
 export const CHANGELOG_SLUGS_QUERY = defineQuery(
   `*[_type == "changelogEntry" && defined(slug.current)].slug.current`,
 )
+
+const SITEMAP_DOC = `{"slug": slug.current, _updatedAt}`
+const INDEXABLE = `defined(slug.current) && seo.noIndex != true`
+
+/** Every published URL with its last change, for app/sitemap.ts. */
+export const SITEMAP_QUERY = defineQuery(`{
+  "homeSlug": *[_type == "siteSettings"][0].homePage->slug.current,
+  "listingsUpdatedAt": *[_type == "listingSettings"][0]._updatedAt,
+  "pages": *[_type == "page" && ${INDEXABLE}] ${SITEMAP_DOC},
+  "posts": *[_type == "post" && ${INDEXABLE}] ${SITEMAP_DOC},
+  "categories": *[_type == "category" && defined(slug.current)] ${SITEMAP_DOC},
+  "stories": *[_type == "customerStory" && ${INDEXABLE}] ${SITEMAP_DOC},
+  "integrations": *[_type == "integration" && ${INDEXABLE}] ${SITEMAP_DOC},
+  "changelog": *[_type == "changelogEntry" && defined(slug.current)] ${SITEMAP_DOC}
+}`)

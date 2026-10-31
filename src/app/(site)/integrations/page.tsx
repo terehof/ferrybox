@@ -5,6 +5,7 @@ import { Section } from '@/components/ui/Section'
 import { IntegrationCard, searchText } from '@/features/integrations/IntegrationCard'
 import { IntegrationsFilter } from '@/features/integrations/IntegrationsFilter'
 import { filterScript } from '@/features/integrations/filter'
+import { buildMetadata } from '@/features/seo/metadata'
 import { getIntegrations } from '@/sanity/fetch'
 import { resolveHref } from '@/sanity/links'
 
@@ -12,13 +13,13 @@ const PATH = '/integrations'
 
 export async function generateMetadata(): Promise<Metadata> {
   const { copy } = await getIntegrations()
-  const description = copy?.seo?.description ?? copy?.intro
-  return {
-    title: copy?.seo?.title ?? `${copy?.heading ?? 'Integrations'} – Ferrybox`,
-    ...(description && { description }),
-    // Filters live in the query string of one static page, so every variant points here.
-    alternates: { canonical: PATH },
-  }
+  // Filters live in the query string of one static page, so every variant points here.
+  return buildMetadata({
+    title: copy?.heading ?? 'Integrations',
+    description: copy?.intro,
+    seo: copy?.seo,
+    path: PATH,
+  })
 }
 
 export default async function IntegrationsPage() {

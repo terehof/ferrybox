@@ -52,6 +52,7 @@
     "prettier": "^3.9.10",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "react-email": "^6.11.6",
+    "schema-dts": "^2.1.0",
     "simple-icons": "^16.36.0",
     "tailwindcss": "^4",
     "tsx": "^4.23.15",

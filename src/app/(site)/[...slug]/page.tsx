@@ -4,6 +4,9 @@ import { notFound } from 'next/navigation'
 import { notFoundMetadata } from '@/components/layout/NotFoundMessage'
 
 import { BlockRenderer } from '@/components/blocks/BlockRenderer'
+import { buildMetadata } from '@/features/seo/metadata'
+import { PageJsonLd } from '@/features/seo/PageJsonLd'
+import { ROUTES } from '@/sanity/links'
 import { getPage, getPageSlugs, getSettings } from '@/sanity/fetch'
 
 // Allowed to block on navigation: the slug has to be resolved before the response starts,
@@ -31,14 +34,23 @@ async function loadPage(params: PageProps<'/[...slug]'>['params']) {
 export async function generateMetadata({ params }: PageProps<'/[...slug]'>): Promise<Metadata> {
   const page = await loadPage(params)
   if (!page) return notFoundMetadata
-  return {
-    title: page.seo?.title ?? `${page.title} – Ferrybox`,
-    ...(page.seo?.description && { description: page.seo.description }),
-  }
+  const hero = page.pageBuilder.find((block) => block._type === 'hero')
+  return buildMetadata({
+    title: page.title,
+    description: hero?.subheading,
+    seo: page.seo,
+    path: ROUTES.page(page.slug),
+    image: `/og/page/${page.slug}`,
+  })
 }
 
 export default async function Page({ params }: PageProps<'/[...slug]'>) {
   const page = await loadPage(params)
   if (!page) notFound()
-  return <BlockRenderer blocks={page.pageBuilder} />
+  return (
+    <>
+      <PageJsonLd blocks={page.pageBuilder} description={page.seo?.description} />
+      <BlockRenderer blocks={page.pageBuilder} />
+    </>
+  )
 }

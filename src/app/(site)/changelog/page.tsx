@@ -6,21 +6,20 @@ import { Section } from '@/components/ui/Section'
 import { ChangelogEntry } from '@/features/changelog/ChangelogEntry'
 import { groupByMonth } from '@/features/changelog/group'
 import { CHANGELOG_PATH, RSS_PATH } from '@/features/changelog/types'
+import { buildMetadata } from '@/features/seo/metadata'
 import { getChangelog } from '@/sanity/fetch'
 
 const FALLBACK_HEADING = 'Changelog'
 
 export async function generateMetadata(): Promise<Metadata> {
   const { copy } = await getChangelog()
-  const description = copy?.seo?.description ?? copy?.intro
-  return {
-    title: copy?.seo?.title ?? `${copy?.heading ?? FALLBACK_HEADING} – Ferrybox`,
-    ...(description && { description }),
-    alternates: {
-      canonical: CHANGELOG_PATH,
-      types: { 'application/rss+xml': [{ url: RSS_PATH, title: 'Ferrybox changelog' }] },
-    },
-  }
+  return buildMetadata({
+    title: copy?.heading ?? FALLBACK_HEADING,
+    description: copy?.intro,
+    seo: copy?.seo,
+    path: CHANGELOG_PATH,
+    types: { 'application/rss+xml': [{ url: RSS_PATH, title: 'Ferrybox changelog' }] },
+  })
 }
 
 export default async function ChangelogPage() {

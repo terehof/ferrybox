@@ -5,6 +5,7 @@ import { notFoundMetadata } from '@/components/layout/NotFoundMessage'
 
 import { BLOG_PATH, BlogListing } from '@/features/blog/BlogListing'
 import { extraPages, pageHref, parsePage } from '@/features/blog/pagination'
+import { buildMetadata } from '@/features/seo/metadata'
 import { getBlogIndex } from '@/sanity/fetch'
 
 // Out-of-range pages must be a real 404, so the page number is checked before streaming
@@ -30,10 +31,11 @@ export async function generateMetadata({
   const data = await load(params)
   if (!data) return notFoundMetadata
   const heading = data.blog.copy?.heading ?? 'Blog'
-  return {
-    title: `${heading}, page ${data.page.toString()} – Ferrybox`,
-    alternates: { canonical: pageHref(BLOG_PATH, data.page) },
-  }
+  return buildMetadata({
+    title: `${heading} – Page ${data.page.toString()}`,
+    description: data.blog.copy?.intro,
+    path: pageHref(BLOG_PATH, data.page),
+  })
 }
 
 export default async function BlogPaginatedPage({ params }: PageProps<'/blog/page/[page]'>) {

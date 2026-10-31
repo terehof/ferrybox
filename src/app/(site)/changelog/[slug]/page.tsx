@@ -8,6 +8,9 @@ import { notFoundMetadata } from '@/components/layout/NotFoundMessage'
 import { Section } from '@/components/ui/Section'
 import { ChangelogEntry } from '@/features/changelog/ChangelogEntry'
 import { CHANGELOG_PATH, RSS_PATH } from '@/features/changelog/types'
+import { buildMetadata } from '@/features/seo/metadata'
+import { JsonLd } from '@/features/seo/JsonLd'
+import { changelogPostingJsonLd } from '@/features/seo/schema'
 import { getChangelogEntry, getChangelogSlugs } from '@/sanity/fetch'
 import { ROUTES } from '@/sanity/links'
 
@@ -25,15 +28,14 @@ export async function generateMetadata({
   const { slug } = await params
   const entry = await getChangelogEntry(slug)
   if (!entry) return notFoundMetadata
-  return {
-    title: `${entry.title} – Ferrybox changelog`,
+  return buildMetadata({
+    title: `${entry.title} – Changelog`,
     description: entry.summary,
-    alternates: {
-      canonical: ROUTES.changelogEntry(slug),
-      types: { 'application/rss+xml': [{ url: RSS_PATH, title: 'Ferrybox changelog' }] },
-    },
-    openGraph: { type: 'article', publishedTime: entry.date },
-  }
+    path: ROUTES.changelogEntry(slug),
+    types: { 'application/rss+xml': [{ url: RSS_PATH, title: 'Ferrybox changelog' }] },
+    article: { publishedTime: entry.date, modifiedTime: entry._updatedAt },
+    ownImage: true,
+  })
 }
 
 const NAV_LINK =
@@ -47,6 +49,7 @@ export default async function ChangelogEntryPage({ params }: PageProps<'/changel
 
   return (
     <Section className="pt-8 lg:pt-12">
+      <JsonLd data={changelogPostingJsonLd(entry, ROUTES.changelogEntry(slug))} />
       <Link
         href={CHANGELOG_PATH}
         className="mb-10 inline-flex items-center gap-2 text-small font-medium text-fg-muted hover:text-fg"

@@ -5,6 +5,7 @@ import { notFoundMetadata } from '@/components/layout/NotFoundMessage'
 
 import { BlogListing } from '@/features/blog/BlogListing'
 import { extraPages, pageHref, parsePage } from '@/features/blog/pagination'
+import { buildMetadata } from '@/features/seo/metadata'
 import { getBlogCategory, getBlogCategorySlugs } from '@/sanity/fetch'
 import { ROUTES } from '@/sanity/links'
 
@@ -33,11 +34,11 @@ export async function generateMetadata({
 }: PageProps<'/blog/category/[category]/page/[page]'>): Promise<Metadata> {
   const data = await load(params)
   if (!data) return notFoundMetadata
-  return {
-    title: `${data.category.title}, page ${data.page.toString()} – Ferrybox blog`,
+  return buildMetadata({
+    title: `${data.category.title} – Blog – Page ${data.page.toString()}`,
     description: data.category.description,
-    alternates: { canonical: pageHref(ROUTES.category(data.slug), data.page) },
-  }
+    path: pageHref(ROUTES.category(data.slug), data.page),
+  })
 }
 
 export default async function BlogCategoryPaginatedPage({

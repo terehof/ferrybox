@@ -13,7 +13,11 @@ import { Section } from '@/components/ui/Section'
 import { IntegrationBadges, IntegrationCard } from '@/features/integrations/IntegrationCard'
 import { BrandLogo, luminance } from '@/features/integrations/IntegrationLogo'
 import { filterHref } from '@/features/integrations/filter'
+import { buildMetadata } from '@/features/seo/metadata'
+import { JsonLd } from '@/features/seo/JsonLd'
+import { breadcrumbJsonLd } from '@/features/seo/schema'
 import { getIntegration, getIntegrationSlugs } from '@/sanity/fetch'
+import { ROUTES } from '@/sanity/links'
 
 // Blocks on navigation for the same reason as /[...slug]: an unknown slug must resolve to a
 // real 404 before the response starts streaming.
@@ -34,10 +38,13 @@ export async function generateMetadata({
   const { slug } = await params
   const integration = await getIntegration(slug)
   if (!integration) return notFoundMetadata
-  return {
-    title: integration.seo?.title ?? `${integration.name} integration – Ferrybox`,
-    description: integration.seo?.description ?? integration.shortDescription,
-  }
+  return buildMetadata({
+    title: `${integration.name} integration`,
+    description: integration.shortDescription,
+    seo: integration.seo,
+    path: ROUTES.integration(slug),
+    ownImage: true,
+  })
 }
 
 export default async function IntegrationPage({ params }: PageProps<'/integrations/[slug]'>) {
@@ -59,6 +66,13 @@ export default async function IntegrationPage({ params }: PageProps<'/integratio
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: 'Integrations', path: LISTING },
+          { name: category.title, path: categoryHref },
+          { name: integration.name },
+        ])}
+      />
       <Section className="pt-8 lg:pt-12">
         <nav aria-label="Breadcrumb" className="mb-10 text-small text-fg-muted">
           <ol className="flex flex-wrap items-center gap-2">

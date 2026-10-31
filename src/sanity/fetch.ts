@@ -24,6 +24,7 @@ import {
   POST_SLUGS_QUERY,
   PRICING_QUERY,
   SETTINGS_QUERY,
+  SITEMAP_QUERY,
 } from './queries'
 
 // One cached function per data need. Each is tagged per the revalidation map in
@@ -199,4 +200,12 @@ export async function getChangelogSlugs() {
   cacheTag('changelog', 'sitemap')
   cacheLife('max')
   return (await sanity()).fetch(CHANGELOG_SLUGS_QUERY)
+}
+
+/** Every indexable URL's document and its last change. Each linkable type's publish emits `sitemap`. */
+export async function getSitemap() {
+  'use cache'
+  cacheTag('sitemap', 'listings')
+  cacheLife('max')
+  return (await sanity()).fetch(SITEMAP_QUERY)
 }

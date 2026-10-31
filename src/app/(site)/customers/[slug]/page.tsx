@@ -9,6 +9,9 @@ import { ButtonLink } from '@/components/ui/Button'
 import { SanityImage } from '@/components/ui/SanityImage'
 import { Section } from '@/components/ui/Section'
 import { StoryCard, StoryLogo } from '@/features/customers/StoryCard'
+import { buildMetadata } from '@/features/seo/metadata'
+import { JsonLd } from '@/features/seo/JsonLd'
+import { articleJsonLd, breadcrumbJsonLd } from '@/features/seo/schema'
 import { getCustomerStory, getCustomerStorySlugs } from '@/sanity/fetch'
 import { ROUTES } from '@/sanity/links'
 import type { CustomerStory } from '@/sanity/types'
@@ -41,12 +44,14 @@ export async function generateMetadata({
   const { slug } = await params
   const story = await getCustomerStory(slug)
   if (!story) return notFoundMetadata
-  return {
-    title: story.seo?.title ?? `${story.title} – Ferrybox`,
-    description:
-      story.seo?.description ??
-      `${story.companyName}, ${story.industry.toLowerCase()}: ${story.headlineStat.value} ${story.headlineStat.label} with Ferrybox.`,
-  }
+  return buildMetadata({
+    title: story.title,
+    description: `${story.companyName}, ${story.industry.toLowerCase()}: ${story.headlineStat.value} ${story.headlineStat.label} with Ferrybox.`,
+    seo: story.seo,
+    path: ROUTES.customerStory(slug),
+    article: { publishedTime: story._createdAt, modifiedTime: story._updatedAt },
+    ownImage: true,
+  })
 }
 
 export default async function CustomerStoryPage({ params }: PageProps<'/customers/[slug]'>) {
@@ -81,8 +86,19 @@ export default async function CustomerStoryPage({ params }: PageProps<'/customer
   ].filter((fact) => fact.detail)
   const integrations = story.integrations ?? []
 
+  const path = ROUTES.customerStory(slug)
+
   return (
     <>
+      <JsonLd
+        data={[
+          articleJsonLd(story, path),
+          breadcrumbJsonLd([
+            { name: 'Customer stories', path: LISTING },
+            { name: story.companyName },
+          ]),
+        ]}
+      />
       <Section className="pt-8 lg:pt-12">
         <nav aria-label="Breadcrumb" className="mb-10 text-small text-fg-muted">
           <ol className="flex flex-wrap items-center gap-2">

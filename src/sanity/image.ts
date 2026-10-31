@@ -19,6 +19,10 @@ const builder = createImageUrlBuilder({
 export const urlFor = (image: ImageValue & { asset: { _ref: string } }) =>
   builder.image(image).auto('format')
 
+/** A fixed PNG – for share images and OG cards, where the reader may not handle WebP/AVIF. */
+export const pngUrlFor = (image: ImageValue & { asset: { _ref: string } }) =>
+  builder.image(image).format('png')
+
 /** Asset refs carry the original size: image-<hash>-<width>x<height>-<ext>. */
 export function imageDimensions(ref: string): { width: number; height: number; svg: boolean } {
   const match = /^image-[a-f0-9]+-(\d+)x(\d+)-(\w+)$/.exec(ref)

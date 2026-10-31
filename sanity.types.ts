@@ -2201,7 +2201,7 @@ export type BOOK_DEMO_QUERY_RESULT = {
 
 // Source: src/sanity/queries.ts
 // Variable: CUSTOMER_STORY_QUERY
-// Query: *[_type == "customerStory" && slug.current == $slug][0]{  ...{  _id, title, companyName, "slug": slug.current, logo, industry, teamSize,  coverImage {asset, alt, decorative, caption, hotspot, crop}, headlineStat{value, label}},  location, customerSince, stats, seo,  "plan": plan->{name, "slug": slug.current},  "integrations": integrationsUsed[]->{_id, name, "slug": slug.current},  quote{text, personName, personRole, personAvatar {asset, alt, decorative, caption, hotspot, crop}},  body []{  ...,  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}},  "more": *[_type == "customerStory" && _id != ^._id] | order(featured desc, customerSince desc)[0...2] {  _id, title, companyName, "slug": slug.current, logo, industry, teamSize,  coverImage {asset, alt, decorative, caption, hotspot, crop}, headlineStat{value, label}}}
+// Query: *[_type == "customerStory" && slug.current == $slug][0]{  ...{  _id, title, companyName, "slug": slug.current, logo, industry, teamSize,  coverImage {asset, alt, decorative, caption, hotspot, crop}, headlineStat{value, label}},  _createdAt, _updatedAt, location, customerSince, stats, seo,  "plan": plan->{name, "slug": slug.current},  "integrations": integrationsUsed[]->{_id, name, "slug": slug.current},  quote{text, personName, personRole, personAvatar {asset, alt, decorative, caption, hotspot, crop}},  body []{  ...,  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}},  "more": *[_type == "customerStory" && _id != ^._id] | order(featured desc, customerSince desc)[0...2] {  _id, title, companyName, "slug": slug.current, logo, industry, teamSize,  coverImage {asset, alt, decorative, caption, hotspot, crop}, headlineStat{value, label}}}
 export type CUSTOMER_STORY_QUERY_RESULT = {
   _id: string
   title: string
@@ -2234,6 +2234,8 @@ export type CUSTOMER_STORY_QUERY_RESULT = {
     value: string
     label: string
   }
+  _createdAt: string
+  _updatedAt: string
   location: string | null
   customerSince: string | null
   stats: Array<
@@ -2549,7 +2551,7 @@ export type BLOG_CATEGORY_QUERY_RESULT = {
 
 // Source: src/sanity/queries.ts
 // Variable: POST_QUERY
-// Query: *[_type == "post" && slug.current == $slug][0]{  ...{  _id, title, "slug": slug.current, excerpt, publishedAt,  coverImage {asset, alt, decorative, caption, hotspot, crop},  "readingTime": round(length(pt::text(body)) / 5 / 220),  "author": author->{name, avatar {asset, alt, decorative, caption, hotspot, crop}},  "categories": categories[]->{title, "slug": slug.current}},  seo,  "author": author->{name, role, bio, avatar {asset, alt, decorative, caption, hotspot, crop}},  body []{  ...,  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}},  "picked": relatedPosts[]->{  _id, title, "slug": slug.current, excerpt, publishedAt,  coverImage {asset, alt, decorative, caption, hotspot, crop},  "readingTime": round(length(pt::text(body)) / 5 / 220),  "author": author->{name, avatar {asset, alt, decorative, caption, hotspot, crop}},  "categories": categories[]->{title, "slug": slug.current}},  "sameCategory": *[    _type == "post" && _id != ^._id && references(^.categories[]._ref)  ] | order(publishedAt desc)[0...3] {  _id, title, "slug": slug.current, excerpt, publishedAt,  coverImage {asset, alt, decorative, caption, hotspot, crop},  "readingTime": round(length(pt::text(body)) / 5 / 220),  "author": author->{name, avatar {asset, alt, decorative, caption, hotspot, crop}},  "categories": categories[]->{title, "slug": slug.current}},  "newest": *[_type == "post" && _id != ^._id] | order(publishedAt desc)[0...3] {  _id, title, "slug": slug.current, excerpt, publishedAt,  coverImage {asset, alt, decorative, caption, hotspot, crop},  "readingTime": round(length(pt::text(body)) / 5 / 220),  "author": author->{name, avatar {asset, alt, decorative, caption, hotspot, crop}},  "categories": categories[]->{title, "slug": slug.current}}}
+// Query: *[_type == "post" && slug.current == $slug][0]{  ...{  _id, title, "slug": slug.current, excerpt, publishedAt,  coverImage {asset, alt, decorative, caption, hotspot, crop},  "readingTime": round(length(pt::text(body)) / 5 / 220),  "author": author->{name, avatar {asset, alt, decorative, caption, hotspot, crop}},  "categories": categories[]->{title, "slug": slug.current}},  _updatedAt, seo,  "author": author->{name, role, bio, avatar {asset, alt, decorative, caption, hotspot, crop}},  body []{  ...,  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}},  "picked": relatedPosts[]->{  _id, title, "slug": slug.current, excerpt, publishedAt,  coverImage {asset, alt, decorative, caption, hotspot, crop},  "readingTime": round(length(pt::text(body)) / 5 / 220),  "author": author->{name, avatar {asset, alt, decorative, caption, hotspot, crop}},  "categories": categories[]->{title, "slug": slug.current}},  "sameCategory": *[    _type == "post" && _id != ^._id && references(^.categories[]._ref)  ] | order(publishedAt desc)[0...3] {  _id, title, "slug": slug.current, excerpt, publishedAt,  coverImage {asset, alt, decorative, caption, hotspot, crop},  "readingTime": round(length(pt::text(body)) / 5 / 220),  "author": author->{name, avatar {asset, alt, decorative, caption, hotspot, crop}},  "categories": categories[]->{title, "slug": slug.current}},  "newest": *[_type == "post" && _id != ^._id] | order(publishedAt desc)[0...3] {  _id, title, "slug": slug.current, excerpt, publishedAt,  coverImage {asset, alt, decorative, caption, hotspot, crop},  "readingTime": round(length(pt::text(body)) / 5 / 220),  "author": author->{name, avatar {asset, alt, decorative, caption, hotspot, crop}},  "categories": categories[]->{title, "slug": slug.current}}}
 export type POST_QUERY_RESULT = {
   _id: string
   title: string
@@ -2582,6 +2584,7 @@ export type POST_QUERY_RESULT = {
     title: string
     slug: string
   }>
+  _updatedAt: string
   seo: Seo | null
   body: Array<
     | {
@@ -2952,7 +2955,7 @@ export type CHANGELOG_QUERY_RESULT = {
 
 // Source: src/sanity/queries.ts
 // Variable: CHANGELOG_ENTRY_QUERY
-// Query: *[_type == "changelogEntry" && slug.current == $slug][0]{  ...{  _id, title, "slug": slug.current, date, types, summary,  image {asset, alt, decorative, caption, hotspot, crop},  body []{  ...,  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}}},  "newer": *[_type == "changelogEntry" && defined(slug.current) && date > ^.date]    | order(date asc)[0]{title, "slug": slug.current},  "older": *[_type == "changelogEntry" && defined(slug.current) && date < ^.date]    | order(date desc)[0]{title, "slug": slug.current}}
+// Query: *[_type == "changelogEntry" && slug.current == $slug][0]{  ...{  _id, title, "slug": slug.current, date, types, summary,  image {asset, alt, decorative, caption, hotspot, crop},  body []{  ...,  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}}},  _updatedAt,  "newer": *[_type == "changelogEntry" && defined(slug.current) && date > ^.date]    | order(date asc)[0]{title, "slug": slug.current},  "older": *[_type == "changelogEntry" && defined(slug.current) && date < ^.date]    | order(date desc)[0]{title, "slug": slug.current}}
 export type CHANGELOG_ENTRY_QUERY_RESULT = {
   _id: string
   title: string
@@ -3084,6 +3087,7 @@ export type CHANGELOG_ENTRY_QUERY_RESULT = {
         markDefs: null
       }
   >
+  _updatedAt: string
   newer: {
     title: string
     slug: string
@@ -3099,6 +3103,38 @@ export type CHANGELOG_ENTRY_QUERY_RESULT = {
 // Query: *[_type == "changelogEntry" && defined(slug.current)].slug.current
 export type CHANGELOG_SLUGS_QUERY_RESULT = Array<string>
 
+// Source: src/sanity/queries.ts
+// Variable: SITEMAP_QUERY
+// Query: {  "homeSlug": *[_type == "siteSettings"][0].homePage->slug.current,  "listingsUpdatedAt": *[_type == "listingSettings"][0]._updatedAt,  "pages": *[_type == "page" && defined(slug.current) && seo.noIndex != true] {"slug": slug.current, _updatedAt},  "posts": *[_type == "post" && defined(slug.current) && seo.noIndex != true] {"slug": slug.current, _updatedAt},  "categories": *[_type == "category" && defined(slug.current)] {"slug": slug.current, _updatedAt},  "stories": *[_type == "customerStory" && defined(slug.current) && seo.noIndex != true] {"slug": slug.current, _updatedAt},  "integrations": *[_type == "integration" && defined(slug.current) && seo.noIndex != true] {"slug": slug.current, _updatedAt},  "changelog": *[_type == "changelogEntry" && defined(slug.current)] {"slug": slug.current, _updatedAt}}
+export type SITEMAP_QUERY_RESULT = {
+  homeSlug: string | null
+  listingsUpdatedAt: string | null
+  pages: Array<{
+    slug: string
+    _updatedAt: string
+  }>
+  posts: Array<{
+    slug: string
+    _updatedAt: string
+  }>
+  categories: Array<{
+    slug: string
+    _updatedAt: string
+  }>
+  stories: Array<{
+    slug: string
+    _updatedAt: string
+  }>
+  integrations: Array<{
+    slug: string
+    _updatedAt: string
+  }>
+  changelog: Array<{
+    slug: string
+    _updatedAt: string
+  }>
+}
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
@@ -3111,16 +3147,17 @@ declare global {
     '*[_type == "integration" && defined(slug.current)].slug.current': INTEGRATION_SLUGS_QUERY_RESULT
     '{\n  "stories": *[_type == "customerStory"] | order(featured desc, customerSince desc) {\n  _id, title, companyName, "slug": slug.current, logo, industry, teamSize,\n  coverImage {asset, alt, decorative, caption, hotspot, crop}, headlineStat{value, label}\n},\n  "copy": *[_type == "listingSettings"][0].customers{heading, intro, seo}\n}': CUSTOMER_STORIES_QUERY_RESULT
     '*[_type == "listingSettings"][0].bookDemo{\n  heading, intro, bullets, successText, seo,\n  testimonial->{\n    quote, personName, personRole, avatar {asset, alt, decorative, caption, hotspot, crop},\n    company->{companyName, "slug": slug.current}\n  }\n}': BOOK_DEMO_QUERY_RESULT
-    '*[_type == "customerStory" && slug.current == $slug][0]{\n  ...{\n  _id, title, companyName, "slug": slug.current, logo, industry, teamSize,\n  coverImage {asset, alt, decorative, caption, hotspot, crop}, headlineStat{value, label}\n},\n  location, customerSince, stats, seo,\n  "plan": plan->{name, "slug": slug.current},\n  "integrations": integrationsUsed[]->{_id, name, "slug": slug.current},\n  quote{text, personName, personRole, personAvatar {asset, alt, decorative, caption, hotspot, crop}},\n  body []{\n  ...,\n  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},\n  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}\n},\n  "more": *[_type == "customerStory" && _id != ^._id] | order(featured desc, customerSince desc)[0...2] {\n  _id, title, companyName, "slug": slug.current, logo, industry, teamSize,\n  coverImage {asset, alt, decorative, caption, hotspot, crop}, headlineStat{value, label}\n}\n}': CUSTOMER_STORY_QUERY_RESULT
+    '*[_type == "customerStory" && slug.current == $slug][0]{\n  ...{\n  _id, title, companyName, "slug": slug.current, logo, industry, teamSize,\n  coverImage {asset, alt, decorative, caption, hotspot, crop}, headlineStat{value, label}\n},\n  _createdAt, _updatedAt, location, customerSince, stats, seo,\n  "plan": plan->{name, "slug": slug.current},\n  "integrations": integrationsUsed[]->{_id, name, "slug": slug.current},\n  quote{text, personName, personRole, personAvatar {asset, alt, decorative, caption, hotspot, crop}},\n  body []{\n  ...,\n  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},\n  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}\n},\n  "more": *[_type == "customerStory" && _id != ^._id] | order(featured desc, customerSince desc)[0...2] {\n  _id, title, companyName, "slug": slug.current, logo, industry, teamSize,\n  coverImage {asset, alt, decorative, caption, hotspot, crop}, headlineStat{value, label}\n}\n}': CUSTOMER_STORY_QUERY_RESULT
     '*[_type == "customerStory" && defined(slug.current)].slug.current': CUSTOMER_STORY_SLUGS_QUERY_RESULT
     '{\n  "categories": *[_type == "category"] | order(order asc){\n  _id, title, "slug": slug.current, description\n},\n  "featured": *[_type == "post" && featured] | order(publishedAt desc)[0] {\n  _id, title, "slug": slug.current, excerpt, publishedAt,\n  coverImage {asset, alt, decorative, caption, hotspot, crop},\n  "readingTime": round(length(pt::text(body)) / 5 / 220),\n  "author": author->{name, avatar {asset, alt, decorative, caption, hotspot, crop}},\n  "categories": categories[]->{title, "slug": slug.current}\n},\n  "posts": *[\n    _type == "post" && _id != *[_type == "post" && featured] | order(publishedAt desc)[0]._id\n  ] | order(publishedAt desc) {\n  _id, title, "slug": slug.current, excerpt, publishedAt,\n  coverImage {asset, alt, decorative, caption, hotspot, crop},\n  "readingTime": round(length(pt::text(body)) / 5 / 220),\n  "author": author->{name, avatar {asset, alt, decorative, caption, hotspot, crop}},\n  "categories": categories[]->{title, "slug": slug.current}\n},\n  "copy": *[_type == "listingSettings"][0].blog{heading, intro, seo}\n}': BLOG_INDEX_QUERY_RESULT
     '{\n  "categories": *[_type == "category"] | order(order asc){\n  _id, title, "slug": slug.current, description\n},\n  "category": *[_type == "category" && slug.current == $slug][0]{title, "slug": slug.current, description},\n  "posts": *[\n    _type == "post" && $slug in categories[]->slug.current\n  ] | order(publishedAt desc) {\n  _id, title, "slug": slug.current, excerpt, publishedAt,\n  coverImage {asset, alt, decorative, caption, hotspot, crop},\n  "readingTime": round(length(pt::text(body)) / 5 / 220),\n  "author": author->{name, avatar {asset, alt, decorative, caption, hotspot, crop}},\n  "categories": categories[]->{title, "slug": slug.current}\n}\n}': BLOG_CATEGORY_QUERY_RESULT
-    '*[_type == "post" && slug.current == $slug][0]{\n  ...{\n  _id, title, "slug": slug.current, excerpt, publishedAt,\n  coverImage {asset, alt, decorative, caption, hotspot, crop},\n  "readingTime": round(length(pt::text(body)) / 5 / 220),\n  "author": author->{name, avatar {asset, alt, decorative, caption, hotspot, crop}},\n  "categories": categories[]->{title, "slug": slug.current}\n},\n  seo,\n  "author": author->{name, role, bio, avatar {asset, alt, decorative, caption, hotspot, crop}},\n  body []{\n  ...,\n  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},\n  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}\n},\n  "picked": relatedPosts[]->{\n  _id, title, "slug": slug.current, excerpt, publishedAt,\n  coverImage {asset, alt, decorative, caption, hotspot, crop},\n  "readingTime": round(length(pt::text(body)) / 5 / 220),\n  "author": author->{name, avatar {asset, alt, decorative, caption, hotspot, crop}},\n  "categories": categories[]->{title, "slug": slug.current}\n},\n  "sameCategory": *[\n    _type == "post" && _id != ^._id && references(^.categories[]._ref)\n  ] | order(publishedAt desc)[0...3] {\n  _id, title, "slug": slug.current, excerpt, publishedAt,\n  coverImage {asset, alt, decorative, caption, hotspot, crop},\n  "readingTime": round(length(pt::text(body)) / 5 / 220),\n  "author": author->{name, avatar {asset, alt, decorative, caption, hotspot, crop}},\n  "categories": categories[]->{title, "slug": slug.current}\n},\n  "newest": *[_type == "post" && _id != ^._id] | order(publishedAt desc)[0...3] {\n  _id, title, "slug": slug.current, excerpt, publishedAt,\n  coverImage {asset, alt, decorative, caption, hotspot, crop},\n  "readingTime": round(length(pt::text(body)) / 5 / 220),\n  "author": author->{name, avatar {asset, alt, decorative, caption, hotspot, crop}},\n  "categories": categories[]->{title, "slug": slug.current}\n}\n}': POST_QUERY_RESULT
+    '*[_type == "post" && slug.current == $slug][0]{\n  ...{\n  _id, title, "slug": slug.current, excerpt, publishedAt,\n  coverImage {asset, alt, decorative, caption, hotspot, crop},\n  "readingTime": round(length(pt::text(body)) / 5 / 220),\n  "author": author->{name, avatar {asset, alt, decorative, caption, hotspot, crop}},\n  "categories": categories[]->{title, "slug": slug.current}\n},\n  _updatedAt, seo,\n  "author": author->{name, role, bio, avatar {asset, alt, decorative, caption, hotspot, crop}},\n  body []{\n  ...,\n  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},\n  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}\n},\n  "picked": relatedPosts[]->{\n  _id, title, "slug": slug.current, excerpt, publishedAt,\n  coverImage {asset, alt, decorative, caption, hotspot, crop},\n  "readingTime": round(length(pt::text(body)) / 5 / 220),\n  "author": author->{name, avatar {asset, alt, decorative, caption, hotspot, crop}},\n  "categories": categories[]->{title, "slug": slug.current}\n},\n  "sameCategory": *[\n    _type == "post" && _id != ^._id && references(^.categories[]._ref)\n  ] | order(publishedAt desc)[0...3] {\n  _id, title, "slug": slug.current, excerpt, publishedAt,\n  coverImage {asset, alt, decorative, caption, hotspot, crop},\n  "readingTime": round(length(pt::text(body)) / 5 / 220),\n  "author": author->{name, avatar {asset, alt, decorative, caption, hotspot, crop}},\n  "categories": categories[]->{title, "slug": slug.current}\n},\n  "newest": *[_type == "post" && _id != ^._id] | order(publishedAt desc)[0...3] {\n  _id, title, "slug": slug.current, excerpt, publishedAt,\n  coverImage {asset, alt, decorative, caption, hotspot, crop},\n  "readingTime": round(length(pt::text(body)) / 5 / 220),\n  "author": author->{name, avatar {asset, alt, decorative, caption, hotspot, crop}},\n  "categories": categories[]->{title, "slug": slug.current}\n}\n}': POST_QUERY_RESULT
     '*[_type == "post" && defined(slug.current)].slug.current': POST_SLUGS_QUERY_RESULT
     '*[_type == "category" && defined(slug.current)]{\n  "slug": slug.current,\n  "count": count(*[_type == "post" && references(^._id)])\n}': BLOG_CATEGORY_SLUGS_QUERY_RESULT
     '{\n  "entries": *[_type == "changelogEntry" && defined(slug.current)] | order(date desc, _createdAt desc) {\n  _id, title, "slug": slug.current, date, types, summary,\n  image {asset, alt, decorative, caption, hotspot, crop},\n  body []{\n  ...,\n  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},\n  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}\n}\n},\n  "copy": *[_type == "listingSettings"][0].changelog{heading, intro, seo}\n}': CHANGELOG_QUERY_RESULT
-    '*[_type == "changelogEntry" && slug.current == $slug][0]{\n  ...{\n  _id, title, "slug": slug.current, date, types, summary,\n  image {asset, alt, decorative, caption, hotspot, crop},\n  body []{\n  ...,\n  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},\n  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}\n}\n},\n  "newer": *[_type == "changelogEntry" && defined(slug.current) && date > ^.date]\n    | order(date asc)[0]{title, "slug": slug.current},\n  "older": *[_type == "changelogEntry" && defined(slug.current) && date < ^.date]\n    | order(date desc)[0]{title, "slug": slug.current}\n}': CHANGELOG_ENTRY_QUERY_RESULT
+    '*[_type == "changelogEntry" && slug.current == $slug][0]{\n  ...{\n  _id, title, "slug": slug.current, date, types, summary,\n  image {asset, alt, decorative, caption, hotspot, crop},\n  body []{\n  ...,\n  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},\n  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}\n}\n},\n  _updatedAt,\n  "newer": *[_type == "changelogEntry" && defined(slug.current) && date > ^.date]\n    | order(date asc)[0]{title, "slug": slug.current},\n  "older": *[_type == "changelogEntry" && defined(slug.current) && date < ^.date]\n    | order(date desc)[0]{title, "slug": slug.current}\n}': CHANGELOG_ENTRY_QUERY_RESULT
     '*[_type == "changelogEntry" && defined(slug.current)].slug.current': CHANGELOG_SLUGS_QUERY_RESULT
+    '{\n  "homeSlug": *[_type == "siteSettings"][0].homePage->slug.current,\n  "listingsUpdatedAt": *[_type == "listingSettings"][0]._updatedAt,\n  "pages": *[_type == "page" && defined(slug.current) && seo.noIndex != true] {"slug": slug.current, _updatedAt},\n  "posts": *[_type == "post" && defined(slug.current) && seo.noIndex != true] {"slug": slug.current, _updatedAt},\n  "categories": *[_type == "category" && defined(slug.current)] {"slug": slug.current, _updatedAt},\n  "stories": *[_type == "customerStory" && defined(slug.current) && seo.noIndex != true] {"slug": slug.current, _updatedAt},\n  "integrations": *[_type == "integration" && defined(slug.current) && seo.noIndex != true] {"slug": slug.current, _updatedAt},\n  "changelog": *[_type == "changelogEntry" && defined(slug.current)] {"slug": slug.current, _updatedAt}\n}': SITEMAP_QUERY_RESULT
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

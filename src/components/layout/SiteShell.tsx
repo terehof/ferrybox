@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react'
 
 import { DraftModeTools } from '@/features/draft-mode/DraftModeTools'
+import { JsonLd } from '@/features/seo/JsonLd'
+import { organizationJsonLd } from '@/features/seo/schema'
 import { getSettings } from '@/sanity/fetch'
 import { toNavLinks } from '@/sanity/navigation'
 
@@ -29,6 +31,7 @@ export async function SiteShell({ children }: { children: ReactNode }) {
         }))}
         disclaimer={settings.disclaimer}
       />
+      <JsonLd data={organizationJsonLd(settings)} />
       <DraftModeTools />
     </>
   )

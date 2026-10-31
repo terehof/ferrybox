@@ -93,6 +93,8 @@ export type ListingSettings = {
     heading: string
     intro?: string
     emptyStateText?: string
+    bottomHeading?: string
+    bottomText?: string
     bottomCta?: Cta
     seo?: Seo
   }
@@ -1212,7 +1214,7 @@ export type SETTINGS_QUERY_RESULT = {
 
 // Source: src/sanity/queries.ts
 // Variable: PAGE_QUERY
-// Query: *[_type == "page" && slug.current == $slug][0]{  _id,  title,  "slug": slug.current,  seo,  pageBuilder[]{  ...,  _type == "hero" => {..., ctas[]{_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}, media{..., image {asset, alt, decorative, caption, hotspot, crop}}},  _type == "featureSplit" => {..., cta {_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}, media{..., image {asset, alt, decorative, caption, hotspot, crop}}},  _type == "ctaBanner" => {..., ctas[]{_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}},  _type == "integrationsShowcase" => {..., link {_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}},  _type == "logoCloud" => {    ...,    "stories": select(      source == "manual" => logos[]->{_id, companyName, "slug": slug.current, logo},      *[_type == "customerStory"] | order(customerSince asc) {_id, companyName, "slug": slug.current, logo}    )  },  _type == "testimonialBlock" => {    ...,    testimonial->{      quote, personName, personRole, avatar {asset, alt, decorative, caption, hotspot, crop},      company->{companyName, "slug": slug.current, logo}    }  },  _type == "faq" => {..., items[]{..., answer []{  ...,  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}}}},  _type == "richText" => {..., body []{  ...,  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}}}}}
+// Query: *[_type == "page" && slug.current == $slug][0]{  _id,  title,  "slug": slug.current,  seo,  pageBuilder[]{  ...,  _type == "hero" => {..., ctas[]{_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}, media{..., image {asset, alt, decorative, caption, hotspot, crop}}},  _type == "featureSplit" => {..., cta {_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}, media{..., image {asset, alt, decorative, caption, hotspot, crop}}},  _type == "ctaBanner" => {..., ctas[]{_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}},  _type == "integrationsShowcase" => {    ...,    link {_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}},    "integrations": *[_type == "integration" && featured] | order(category->order asc, name asc) {  _id, name, "slug": slug.current, shortDescription, status, logo,  "category": category->{title, "slug": slug.current},  "plan": minPlan->{name, "slug": slug.current}}  },  _type == "logoCloud" => {    ...,    "stories": select(      source == "manual" => logos[]->{_id, companyName, "slug": slug.current, logo},      *[_type == "customerStory"] | order(customerSince asc) {_id, companyName, "slug": slug.current, logo}    )  },  _type == "testimonialBlock" => {    ...,    testimonial->{      quote, personName, personRole, avatar {asset, alt, decorative, caption, hotspot, crop},      company->{companyName, "slug": slug.current, logo}    }  },  _type == "faq" => {..., items[]{..., answer []{  ...,  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}}}},  _type == "richText" => {..., body []{  ...,  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}}}}}
 export type PAGE_QUERY_RESULT = {
   _id: string
   title: string
@@ -1525,6 +1527,28 @@ export type PAGE_QUERY_RESULT = {
         limit?: number
         anchorId?: string
         theme?: 'dark' | 'default' | 'muted'
+        integrations: Array<{
+          _id: string
+          name: string
+          slug: string
+          shortDescription: string
+          status: 'available' | 'beta' | 'comingSoon'
+          logo: {
+            asset?: SanityImageAssetReference
+            media?: unknown
+            hotspot?: SanityImageHotspot
+            crop?: SanityImageCrop
+            _type: 'image'
+          }
+          category: {
+            title: string
+            slug: string
+          }
+          plan: {
+            name: string
+            slug: string
+          } | null
+        }>
       }
     | {
         _key: string
@@ -1826,13 +1850,265 @@ export type PRICING_QUERY_RESULT = {
   }>
 }
 
+// Source: src/sanity/queries.ts
+// Variable: INTEGRATIONS_QUERY
+// Query: {  "categories": *[_type == "integrationCategory"] | order(order asc){    _id, title, "slug": slug.current  },  "integrations": *[_type == "integration"] | order(category->order asc, name asc) {  _id, name, "slug": slug.current, shortDescription, status, logo,  "category": category->{title, "slug": slug.current},  "plan": minPlan->{name, "slug": slug.current}},  "copy": *[_type == "listingSettings"][0].integrations{    heading, intro, emptyStateText, bottomHeading, bottomText, bottomCta {_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}, seo  }}
+export type INTEGRATIONS_QUERY_RESULT = {
+  categories: Array<{
+    _id: string
+    title: string
+    slug: string
+  }>
+  integrations: Array<{
+    _id: string
+    name: string
+    slug: string
+    shortDescription: string
+    status: 'available' | 'beta' | 'comingSoon'
+    logo: {
+      asset?: SanityImageAssetReference
+      media?: unknown
+      hotspot?: SanityImageHotspot
+      crop?: SanityImageCrop
+      _type: 'image'
+    }
+    category: {
+      title: string
+      slug: string
+    }
+    plan: {
+      name: string
+      slug: string
+    } | null
+  }>
+  copy: {
+    heading: string
+    intro: string | null
+    emptyStateText: string | null
+    bottomHeading: string | null
+    bottomText: string | null
+    bottomCta: {
+      _key: null
+      label: string
+      style: 'ghost' | 'primary' | 'secondary' | null
+      link: {
+        type: 'anchor' | 'external' | 'internal' | 'path'
+        path: string | null
+        external: string | null
+        anchor: string | null
+        openInNewTab: boolean | null
+        internal:
+          | {
+              _type: 'changelogEntry'
+              slug: string
+            }
+          | {
+              _type: 'customerStory'
+              slug: string
+            }
+          | {
+              _type: 'integration'
+              slug: string
+            }
+          | {
+              _type: 'page'
+              slug: string
+            }
+          | {
+              _type: 'post'
+              slug: string
+            }
+          | null
+      }
+    } | null
+    seo: Seo | null
+  } | null
+}
+
+// Source: src/sanity/queries.ts
+// Variable: INTEGRATION_QUERY
+// Query: *[_type == "integration" && slug.current == $slug][0]{  ...{  _id, name, "slug": slug.current, shortDescription, status, logo,  "category": category->{title, "slug": slug.current},  "plan": minPlan->{name, "slug": slug.current}},  brandColor, setupType, capabilities, setupSteps, seo,  overview []{  ...,  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}},  "related": *[    _type == "integration" && category._ref == ^.category._ref && _id != ^._id  ] | order(featured desc, name asc)[0...3] {  _id, name, "slug": slug.current, shortDescription, status, logo,  "category": category->{title, "slug": slug.current},  "plan": minPlan->{name, "slug": slug.current}}}
+export type INTEGRATION_QUERY_RESULT = {
+  _id: string
+  name: string
+  slug: string
+  shortDescription: string
+  status: 'available' | 'beta' | 'comingSoon'
+  logo: {
+    asset?: SanityImageAssetReference
+    media?: unknown
+    hotspot?: SanityImageHotspot
+    crop?: SanityImageCrop
+    _type: 'image'
+  }
+  category: {
+    title: string
+    slug: string
+  }
+  plan: {
+    name: string
+    slug: string
+  } | null
+  brandColor: string | null
+  setupType: 'api' | 'native' | 'zapier'
+  capabilities: Array<string> | null
+  setupSteps: Array<string> | null
+  seo: Seo | null
+  overview: Array<
+    | {
+        _key: string
+        _type: 'accessibleImage'
+        asset?: SanityImageAssetReference
+        media?: unknown
+        hotspot?: SanityImageHotspot
+        crop?: SanityImageCrop
+        alt?: string
+        decorative?: boolean
+        caption?: string
+        markDefs: null
+      }
+    | {
+        children?: Array<{
+          marks?: Array<string>
+          text?: string
+          _type: 'span'
+          _key: string
+        }>
+        style?: 'blockquote' | 'h2' | 'h3' | 'h4' | 'normal'
+        listItem?: 'bullet' | 'number'
+        markDefs: Array<{
+          _key: string
+          _type: 'link'
+          type: 'anchor' | 'external' | 'internal' | 'path'
+          internal:
+            | {
+                _type: 'changelogEntry'
+                slug: string
+              }
+            | {
+                _type: 'customerStory'
+                slug: string
+              }
+            | {
+                _type: 'integration'
+                slug: string
+              }
+            | {
+                _type: 'page'
+                slug: string
+              }
+            | {
+                _type: 'post'
+                slug: string
+              }
+            | null
+          path?: string
+          external?: string
+          anchor?: string
+          openInNewTab?: boolean
+        }> | null
+        level?: number
+        _type: 'block'
+        _key: string
+      }
+    | {
+        _key: string
+        _type: 'callout'
+        tone: 'note' | 'tip' | 'warning'
+        body: Array<{
+          children?: Array<{
+            marks?: Array<string>
+            text?: string
+            _type: 'span'
+            _key: string
+          }>
+          style?: 'normal'
+          listItem?: 'bullet' | 'number'
+          markDefs: Array<{
+            _key: string
+            _type: 'link'
+            type: 'anchor' | 'external' | 'internal' | 'path'
+            internal:
+              | {
+                  _type: 'changelogEntry'
+                  slug: string
+                }
+              | {
+                  _type: 'customerStory'
+                  slug: string
+                }
+              | {
+                  _type: 'integration'
+                  slug: string
+                }
+              | {
+                  _type: 'page'
+                  slug: string
+                }
+              | {
+                  _type: 'post'
+                  slug: string
+                }
+              | null
+            path?: string
+            external?: string
+            anchor?: string
+            openInNewTab?: boolean
+          }> | null
+          level?: number
+          _type: 'block'
+          _key: string
+        }>
+        markDefs: null
+      }
+    | {
+        _key: string
+        _type: 'codeBlock'
+        language?: 'bash' | 'css' | 'groq' | 'html' | 'js' | 'json' | 'ts' | 'tsx'
+        filename?: string
+        code: string
+        markDefs: null
+      }
+  > | null
+  related: Array<{
+    _id: string
+    name: string
+    slug: string
+    shortDescription: string
+    status: 'available' | 'beta' | 'comingSoon'
+    logo: {
+      asset?: SanityImageAssetReference
+      media?: unknown
+      hotspot?: SanityImageHotspot
+      crop?: SanityImageCrop
+      _type: 'image'
+    }
+    category: {
+      title: string
+      slug: string
+    }
+    plan: {
+      name: string
+      slug: string
+    } | null
+  }>
+} | null
+
+// Source: src/sanity/queries.ts
+// Variable: INTEGRATION_SLUGS_QUERY
+// Query: *[_type == "integration" && defined(slug.current)].slug.current
+export type INTEGRATION_SLUGS_QUERY_RESULT = Array<string>
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
     '*[_type == "siteSettings"][0]{\n  title,\n  description,\n  "homeSlug": homePage->slug.current,\n  announcement{enabled, text, link {_key, label, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}},\n  headerNav[]{_key, label, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}},\n  headerCta {_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}},\n  footerColumns[]{_key, title, links[]{_key, label, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}},\n  disclaimer []{\n  ...,\n  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},\n  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}\n},\n  notFound{heading, text, links[]{_key, label, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}},\n  defaultSeo,\n  organization\n}': SETTINGS_QUERY_RESULT
-    '*[_type == "page" && slug.current == $slug][0]{\n  _id,\n  title,\n  "slug": slug.current,\n  seo,\n  pageBuilder[]{\n  ...,\n  _type == "hero" => {..., ctas[]{_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}, media{..., image {asset, alt, decorative, caption, hotspot, crop}}},\n  _type == "featureSplit" => {..., cta {_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}, media{..., image {asset, alt, decorative, caption, hotspot, crop}}},\n  _type == "ctaBanner" => {..., ctas[]{_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}},\n  _type == "integrationsShowcase" => {..., link {_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}},\n  _type == "logoCloud" => {\n    ...,\n    "stories": select(\n      source == "manual" => logos[]->{_id, companyName, "slug": slug.current, logo},\n      *[_type == "customerStory"] | order(customerSince asc) {_id, companyName, "slug": slug.current, logo}\n    )\n  },\n  _type == "testimonialBlock" => {\n    ...,\n    testimonial->{\n      quote, personName, personRole, avatar {asset, alt, decorative, caption, hotspot, crop},\n      company->{companyName, "slug": slug.current, logo}\n    }\n  },\n  _type == "faq" => {..., items[]{..., answer []{\n  ...,\n  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},\n  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}\n}}},\n  _type == "richText" => {..., body []{\n  ...,\n  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},\n  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}\n}}\n}\n}': PAGE_QUERY_RESULT
+    '*[_type == "page" && slug.current == $slug][0]{\n  _id,\n  title,\n  "slug": slug.current,\n  seo,\n  pageBuilder[]{\n  ...,\n  _type == "hero" => {..., ctas[]{_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}, media{..., image {asset, alt, decorative, caption, hotspot, crop}}},\n  _type == "featureSplit" => {..., cta {_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}, media{..., image {asset, alt, decorative, caption, hotspot, crop}}},\n  _type == "ctaBanner" => {..., ctas[]{_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}},\n  _type == "integrationsShowcase" => {\n    ...,\n    link {_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}},\n    "integrations": *[_type == "integration" && featured] | order(category->order asc, name asc) {\n  _id, name, "slug": slug.current, shortDescription, status, logo,\n  "category": category->{title, "slug": slug.current},\n  "plan": minPlan->{name, "slug": slug.current}\n}\n  },\n  _type == "logoCloud" => {\n    ...,\n    "stories": select(\n      source == "manual" => logos[]->{_id, companyName, "slug": slug.current, logo},\n      *[_type == "customerStory"] | order(customerSince asc) {_id, companyName, "slug": slug.current, logo}\n    )\n  },\n  _type == "testimonialBlock" => {\n    ...,\n    testimonial->{\n      quote, personName, personRole, avatar {asset, alt, decorative, caption, hotspot, crop},\n      company->{companyName, "slug": slug.current, logo}\n    }\n  },\n  _type == "faq" => {..., items[]{..., answer []{\n  ...,\n  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},\n  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}\n}}},\n  _type == "richText" => {..., body []{\n  ...,\n  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},\n  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}\n}}\n}\n}': PAGE_QUERY_RESULT
     '*[\n  _type == "page" && defined(slug.current) && _id != *[_type == "siteSettings"][0].homePage._ref\n].slug.current': PAGE_SLUGS_QUERY_RESULT
     '{\n  "plans": *[_type == "pricingPlan"] | order(order asc){\n    _id, name, "slug": slug.current, tagline, isCustom, priceMonthly, priceAnnual,\n    minSeats, maxSeats, highlights, badge, cta {_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}\n  },\n  "features": *[_type == "pricingFeature"] | order(order asc){\n    _id, group, label, tooltip,\n    values[]{_key, "plan": plan._ref, included, text}\n  }\n}': PRICING_QUERY_RESULT
+    '{\n  "categories": *[_type == "integrationCategory"] | order(order asc){\n    _id, title, "slug": slug.current\n  },\n  "integrations": *[_type == "integration"] | order(category->order asc, name asc) {\n  _id, name, "slug": slug.current, shortDescription, status, logo,\n  "category": category->{title, "slug": slug.current},\n  "plan": minPlan->{name, "slug": slug.current}\n},\n  "copy": *[_type == "listingSettings"][0].integrations{\n    heading, intro, emptyStateText, bottomHeading, bottomText, bottomCta {_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}, seo\n  }\n}': INTEGRATIONS_QUERY_RESULT
+    '*[_type == "integration" && slug.current == $slug][0]{\n  ...{\n  _id, name, "slug": slug.current, shortDescription, status, logo,\n  "category": category->{title, "slug": slug.current},\n  "plan": minPlan->{name, "slug": slug.current}\n},\n  brandColor, setupType, capabilities, setupSteps, seo,\n  overview []{\n  ...,\n  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},\n  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}\n},\n  "related": *[\n    _type == "integration" && category._ref == ^.category._ref && _id != ^._id\n  ] | order(featured desc, name asc)[0...3] {\n  _id, name, "slug": slug.current, shortDescription, status, logo,\n  "category": category->{title, "slug": slug.current},\n  "plan": minPlan->{name, "slug": slug.current}\n}\n}': INTEGRATION_QUERY_RESULT
+    '*[_type == "integration" && defined(slug.current)].slug.current': INTEGRATION_SLUGS_QUERY_RESULT
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

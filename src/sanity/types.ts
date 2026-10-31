@@ -1,4 +1,6 @@
 import type {
+  INTEGRATION_QUERY_RESULT,
+  INTEGRATIONS_QUERY_RESULT,
   PAGE_QUERY_RESULT,
   PRICING_QUERY_RESULT,
   SETTINGS_QUERY_RESULT,
@@ -10,3 +12,6 @@ export type PageBlock = NonNullable<Page['pageBuilder']>[number]
 export type BlockOf<T extends PageBlock['_type']> = Extract<PageBlock, { _type: T }>
 export type PricingPlan = PRICING_QUERY_RESULT['plans'][number]
 export type PricingFeature = PRICING_QUERY_RESULT['features'][number]
+export type IntegrationCard = INTEGRATIONS_QUERY_RESULT['integrations'][number]
+export type IntegrationCategory = INTEGRATIONS_QUERY_RESULT['categories'][number]
+export type Integration = NonNullable<INTEGRATION_QUERY_RESULT>

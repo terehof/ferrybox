@@ -3,7 +3,15 @@ import 'server-only'
 import { cacheLife, cacheTag } from 'next/cache'
 
 import { client } from './client'
-import { PAGE_QUERY, PAGE_SLUGS_QUERY, PRICING_QUERY, SETTINGS_QUERY } from './queries'
+import {
+  INTEGRATION_QUERY,
+  INTEGRATION_SLUGS_QUERY,
+  INTEGRATIONS_QUERY,
+  PAGE_QUERY,
+  PAGE_SLUGS_QUERY,
+  PRICING_QUERY,
+  SETTINGS_QUERY,
+} from './queries'
 
 // One cached function per data need. Each is tagged per the revalidation map in
 // docs/02-sitemap-and-rendering.md and kept until a publish revalidates its tags.
@@ -53,4 +61,27 @@ export async function getPricing() {
   cacheTag('pricing')
   cacheLife('max')
   return client.fetch(PRICING_QUERY)
+}
+
+/** The directory: every integration, the categories for the chips and the listing copy. */
+export async function getIntegrations() {
+  'use cache'
+  cacheTag('integrations', 'listings')
+  cacheLife('max')
+  return client.fetch(INTEGRATIONS_QUERY)
+}
+
+/** One integration plus related ones from its category, so it also listens to `integrations`. */
+export async function getIntegration(slug: string) {
+  'use cache'
+  cacheTag(`integration:${slug}`, 'integrations')
+  cacheLife('max')
+  return client.fetch(INTEGRATION_QUERY, { slug })
+}
+
+export async function getIntegrationSlugs() {
+  'use cache'
+  cacheTag('integrations', 'sitemap')
+  cacheLife('max')
+  return client.fetch(INTEGRATION_SLUGS_QUERY)
 }

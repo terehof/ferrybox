@@ -8,6 +8,7 @@ import { Faq } from './Faq'
 import { FeatureGrid } from './FeatureGrid'
 import { FeatureSplit } from './FeatureSplit'
 import { Hero } from './Hero'
+import { IntegrationsShowcase } from './IntegrationsShowcase'
 import { LogoCloud } from './LogoCloud'
 import { PricingCalculator } from './PricingCalculator'
 import { PricingTable } from './PricingTable'
@@ -18,7 +19,7 @@ import { Testimonial } from './Testimonial'
 
 type Renderers = { [T in PageBlock['_type']]?: ComponentType<{ block: BlockOf<T> }> }
 
-// Blocks not listed yet (integrations, customer stories) arrive with their features.
+// Blocks not listed yet (customer stories) arrive with their features.
 const BLOCKS: Renderers = {
   hero: Hero,
   logoCloud: LogoCloud,
@@ -26,6 +27,7 @@ const BLOCKS: Renderers = {
   featureGrid: FeatureGrid,
   stats: Stats,
   testimonialBlock: Testimonial,
+  integrationsShowcase: IntegrationsShowcase,
   ctaBanner: CtaBanner,
   richText: RichTextBlock,
   faq: Faq,

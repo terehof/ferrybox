@@ -86,6 +86,8 @@ export const listingSettings: SeedDocument = {
     intro:
       'Ferrybox connects to 28 tools agencies already use – so files, approvals and invoices go where your team works.',
     emptyStateText: 'No integrations match "{q}". Try a different word, or ask us about it.',
+    bottomHeading: "Don't see your tool?",
+    bottomText: 'Connect anything with Zapier, Make or our REST API.',
     bottomCta: cta('Book a demo', '/book-a-demo'),
   },
   customers: {

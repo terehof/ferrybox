@@ -31,7 +31,13 @@ export const listingSettings = defineType({
   ],
   fields: [
     listing('integrations', 'Integrations', [
-      defineField({ name: 'emptyStateText', type: 'string' }),
+      defineField({
+        name: 'emptyStateText',
+        type: 'string',
+        description: '{q} is replaced with the search term; "ask us about it" links to the CTA',
+      }),
+      defineField({ name: 'bottomHeading', type: 'string' }),
+      defineField({ name: 'bottomText', type: 'text', rows: 2 }),
       defineField({ name: 'bottomCta', type: 'cta' }),
     ]),
     listing('customers', 'Customer stories'),

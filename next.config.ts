@@ -12,6 +12,16 @@ const nextConfig: NextConfig = {
         ? []
         : [{ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }],
     ),
+  // Page 1 of a paginated listing lives at the listing's own URL (308).
+  redirects: () =>
+    Promise.resolve([
+      { source: '/blog/page/1', destination: '/blog', permanent: true },
+      {
+        source: '/blog/category/:category/page/1',
+        destination: '/blog/category/:category',
+        permanent: true,
+      },
+    ]),
   turbopack: {
     rules: {
       '*.css': {

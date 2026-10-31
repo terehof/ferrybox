@@ -2,6 +2,8 @@ import type { Metadata, Route } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
+import { notFoundMetadata } from '@/components/layout/NotFoundMessage'
+
 import { RichText } from '@/components/portable-text/RichText'
 import { ButtonLink } from '@/components/ui/Button'
 import { SanityImage } from '@/components/ui/SanityImage'
@@ -28,7 +30,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<'/blog/[slug]'>): Promise<Metadata> {
   const { slug } = await params
   const post = await getPost(slug)
-  if (!post) return {}
+  if (!post) return notFoundMetadata
   return {
     title: post.seo?.title ?? `${post.title} – Ferrybox`,
     description: post.seo?.description ?? post.excerpt,

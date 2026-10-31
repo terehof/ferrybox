@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
+import { notFoundMetadata } from '@/components/layout/NotFoundMessage'
+
 import { BlockRenderer } from '@/components/blocks/BlockRenderer'
 import { getPage, getPageSlugs, getSettings } from '@/sanity/fetch'
 
@@ -28,7 +30,7 @@ async function loadPage(params: PageProps<'/[...slug]'>['params']) {
 
 export async function generateMetadata({ params }: PageProps<'/[...slug]'>): Promise<Metadata> {
   const page = await loadPage(params)
-  if (!page) return {}
+  if (!page) return notFoundMetadata
   return {
     title: page.seo?.title ?? `${page.title} – Ferrybox`,
     ...(page.seo?.description && { description: page.seo.description }),

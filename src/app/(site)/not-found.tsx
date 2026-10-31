@@ -1,8 +1,6 @@
-import type { Metadata } from 'next'
+import { NotFoundMessage, notFoundMetadata } from '@/components/layout/NotFoundMessage'
 
-import { NOT_FOUND_TITLE, NotFoundMessage } from '@/components/layout/NotFoundMessage'
-
-export const metadata: Metadata = { title: NOT_FOUND_TITLE }
+export const metadata = notFoundMetadata
 
 // notFound() from a (site) route: rendered inside the site layout.
 export default function NotFound() {

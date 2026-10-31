@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
+import { notFoundMetadata } from '@/components/layout/NotFoundMessage'
+
 import { BlogListing } from '@/features/blog/BlogListing'
 import { getBlogCategory, getBlogCategorySlugs } from '@/sanity/fetch'
 import { ROUTES } from '@/sanity/links'
@@ -18,7 +20,7 @@ export async function generateMetadata({
 }: PageProps<'/blog/category/[category]'>): Promise<Metadata> {
   const { category: slug } = await params
   const { category } = await getBlogCategory(slug)
-  if (!category) return {}
+  if (!category) return notFoundMetadata
   return {
     title: `${category.title} – Ferrybox blog`,
     description: category.description,

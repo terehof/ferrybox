@@ -1,6 +1,8 @@
 import type { Metadata, Route } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+
+import { notFoundMetadata } from '@/components/layout/NotFoundMessage'
 import type { CSSProperties } from 'react'
 
 import { RichText } from '@/components/portable-text/RichText'
@@ -31,7 +33,7 @@ export async function generateMetadata({
 }: PageProps<'/integrations/[slug]'>): Promise<Metadata> {
   const { slug } = await params
   const integration = await getIntegration(slug)
-  if (!integration) return {}
+  if (!integration) return notFoundMetadata
   return {
     title: integration.seo?.title ?? `${integration.name} integration – Ferrybox`,
     description: integration.seo?.description ?? integration.shortDescription,

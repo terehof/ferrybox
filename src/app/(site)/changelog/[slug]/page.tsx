@@ -3,6 +3,8 @@ import type { Metadata, Route } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
+import { notFoundMetadata } from '@/components/layout/NotFoundMessage'
+
 import { Section } from '@/components/ui/Section'
 import { ChangelogEntry } from '@/features/changelog/ChangelogEntry'
 import { CHANGELOG_PATH, RSS_PATH } from '@/features/changelog/types'
@@ -22,7 +24,7 @@ export async function generateMetadata({
 }: PageProps<'/changelog/[slug]'>): Promise<Metadata> {
   const { slug } = await params
   const entry = await getChangelogEntry(slug)
-  if (!entry) return {}
+  if (!entry) return notFoundMetadata
   return {
     title: `${entry.title} – Ferrybox changelog`,
     description: entry.summary,

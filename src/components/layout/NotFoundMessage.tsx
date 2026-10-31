@@ -1,10 +1,14 @@
+import type { Metadata } from 'next'
+
 import { ButtonLink } from '@/components/ui/Button'
 import { getSettings } from '@/sanity/fetch'
 import { toNavLinks } from '@/sanity/navigation'
 
 import { StatusMessage } from './StatusMessage'
 
-export const NOT_FOUND_TITLE = 'Page not found – Ferrybox'
+// Not-found pages export this, and so do the slug routes' generateMetadata for a missing
+// document: the 404 can be served from a render whose metadata came from the page.
+export const notFoundMetadata: Metadata = { title: 'Page not found – Ferrybox' }
 
 /** 404 copy and links from siteSettings.notFound. */
 export async function NotFoundMessage() {

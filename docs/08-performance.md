@@ -29,7 +29,7 @@ No hard budgets. The site should feel fast and pass Core Web Vitals; the practic
 
 **Caching and delivery**
 - Every public page is prerendered and served from Vercel's CDN (see 02).
-- Sanity CDN (`useCdn: true`) for published reads; the API without CDN only in draft mode.
+- Published reads use the live API (`useCdn: false`): pages are cached by Next, so Sanity is queried only at build and on revalidation, and the API CDN could hand a just-revalidated page the previous version. Images still come from the Sanity image CDN.
 
 ## Third parties
 

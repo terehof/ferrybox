@@ -155,6 +155,6 @@ ALLOW_INDEXING=false             # true on Vercel Production only
 | Service | Limit that matters | Mitigation |
 |---|---|---|
 | Vercel Hobby | Non-commercial use only; image-optimization quota; function duration | Portfolio = non-commercial; Sanity CDN loader for images |
-| Sanity Free | 20 seats, 2 datasets, API/CDN request quotas, 100 GB bandwidth | CDN for published reads, full static caching |
+| Sanity Free | 20 seats, 2 datasets, API/CDN request quotas, 100 GB bandwidth | Full static caching: Sanity is queried only at build and on revalidation |
 | Resend Free | 3,000 emails/month, 100/day, 1 domain | Enough for a demo |
 | Turnstile | Free, unlimited | – |

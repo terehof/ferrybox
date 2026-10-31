@@ -7,12 +7,16 @@ import { serverEnv } from '@/lib/env.server'
 
 import { stegaFilter } from './stega'
 
-/** Published content through the CDN. Caching is ours (`'use cache'` in fetch.ts), not the client's. */
+/**
+ * Published content from the live API. Caching is ours (`'use cache'` in fetch.ts), so Sanity is
+ * only queried at build and when a publish revalidates a tag – and then the API CDN can still
+ * serve the previous version for a while, which would be cached until the next publish.
+ */
 export const client = createClient({
   projectId: env.NEXT_PUBLIC_SANITY_PROJECT_ID,
   dataset: env.NEXT_PUBLIC_SANITY_DATASET,
   apiVersion: env.NEXT_PUBLIC_SANITY_API_VERSION,
-  useCdn: true,
+  useCdn: false,
   perspective: 'published',
   stega: { enabled: false, studioUrl: env.NEXT_PUBLIC_SANITY_STUDIO_URL, filter: stegaFilter },
 })

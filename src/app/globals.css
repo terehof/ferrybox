@@ -82,6 +82,11 @@
   }
 }
 
+/* Blog posts: TOC and heading links glide to their section. Reduced motion resets it below. */
+html:has([data-smooth-scroll]) {
+  scroll-behavior: smooth;
+}
+
 /* Mobile nav sheet */
 .mobile-nav-overlay[data-state='open'] {
   animation: fade-in 200ms var(--ease-out);

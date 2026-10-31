@@ -16,7 +16,7 @@
 | 3 – Your projects | `tools` | checkbox chips | array of enum (Slack, Asana, Figma, Google Drive, Dropbox, HubSpot, QuickBooks, Xero, Other), max 9 |
 | | `painPoint` | radio | enum: Approvals take too long / Files are everywhere / Clients ask for status updates / Invoices get paid late / Something else |
 | | `message` | textarea | optional, ≤ 1000 chars, character counter |
-| | `plan` | hidden | from `?plan=` (`studio` \| `agency` \| `enterprise`), optional |
+| | `plan` | hidden | from `?plan=` (`free` \| `studio` \| `agency` \| `enterprise` – the Free plan's CTA links here too), optional; an unknown value is dropped |
 | | `cf-turnstile-response` | Turnstile widget | required, verified server-side |
 | | `company_url` | **honeypot**, visually hidden, `tabindex="-1"`, `autocomplete="off"` | must be empty |
 | | `startedAt` | hidden timestamp | submission < 3s after render → treated as bot |
@@ -41,7 +41,8 @@ One zod schema `demoRequestSchema` lives in `src/features/demo-form/schema.ts` a
 3. Send two emails via **Resend** (React Email templates in `src/emails/`):
    - To the site owner (`DEMO_INBOX`): "New demo request – {company} ({teamSize})" with all fields, `reply_to` = the lead's email.
    - To the lead: "Thanks, {firstName} – about your Ferrybox demo" (plain, branded, includes the "this is a portfolio demo" note).
-   - Sent with `Promise.all`; if the owner email fails, return an error; if only the confirmation fails, still succeed (log it).
+   - Sent together (`Promise.allSettled`); if the owner email fails, return an error; if only the confirmation fails, still succeed (log it). The confirmation's `reply_to` is `DEMO_INBOX`.
+   - Locally (no `VERCEL_ENV`) without `RESEND_API_KEY` the emails are printed to the server console instead, so the form works end to end.
 4. Return `{ status: 'success', firstName, email }`.
 5. No database. Nothing is stored except what Resend keeps in its logs.
 

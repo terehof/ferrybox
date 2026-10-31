@@ -2,9 +2,11 @@
 
 import { visionTool } from '@sanity/vision'
 import { defineConfig } from 'sanity'
+import { presentationTool } from 'sanity/presentation'
 import { structureTool } from 'sanity/structure'
 
 import { env } from './src/lib/env'
+import { resolve } from './src/sanity/presentation'
 import { schemaTypes, SINGLETON_TYPES } from './src/sanity/schemaTypes'
 import { structure } from './src/sanity/structure'
 
@@ -18,6 +20,14 @@ export default defineConfig({
   dataset: env.NEXT_PUBLIC_SANITY_DATASET,
   plugins: [
     structureTool({ structure }),
+    // The Studio and the site share an origin, so the preview URLs are plain paths.
+    presentationTool({
+      resolve,
+      previewUrl: {
+        initial: '/',
+        previewMode: { enable: '/api/draft-mode/enable', disable: '/api/draft-mode/disable' },
+      },
+    }),
     ...(process.env.NODE_ENV === 'development'
       ? [visionTool({ defaultApiVersion: env.NEXT_PUBLIC_SANITY_API_VERSION })]
       : []),

@@ -80,14 +80,17 @@ Tokens: `SANITY_API_READ_TOKEN` (Viewer) server-only, never prefixed `NEXT_PUBLI
 
 ## Sanity webhook → on-demand revalidation
 
-- Sanity project → API → Webhooks: URL `https://<site>/api/revalidate`, trigger on create/update/delete, dataset `production`, filter `_type in [...]` (all routable and shared types), projection:
+- Sanity project → API → Webhooks: URL `https://<site>/api/revalidate`, trigger on create/update/delete, dataset `production`, drafts and versions off, HTTP POST, API version `v2025-02-19`, secret = `SANITY_REVALIDATE_SECRET`. Filter – every document type in the schema:
+  ```groq
+  _type in ["siteSettings", "listingSettings", "page", "post", "author", "category", "customerStory", "integration", "integrationCategory", "changelogEntry", "pricingPlan", "pricingFeature", "testimonial", "redirect"]
+  ```
+  Projection:
   ```groq
   { _type, _id, "slug": slug.current, "oldSlug": before().slug.current }
   ```
-  HTTP POST, secret = `SANITY_REVALIDATE_SECRET`.
-- Route handler: `parseBody(req, secret)` from `next-sanity/webhook` (verifies the signature, waits briefly for the CDN to catch up) → 401 on bad signature → map to tags with the revalidation map from 02 (a pure function `tagsForDocument(body)`, unit-tested) → `revalidateTag(tag, 'max')` for each → respond `{ revalidated: tags }`.
+- Route handler: `parseBody(req, secret)` from `next-sanity/webhook` (verifies the signature, waits briefly for the CDN to catch up) → 401 on a missing or bad signature, 400 on a body that isn't JSON or lacks `_type`/`_id` → map to tags with the revalidation map from 02 (a pure function `tagsForDocument(body)`, unit-tested) → `revalidateTag(tag, 'max')` for each (`updateTag` only works in Server Actions; `'max'` serves the cached page while the new one renders) → respond `{ revalidated: tags }`.
 - For `_type == 'redirect'` it calls the Vercel Deploy Hook URL (`VERCEL_DEPLOY_HOOK_URL`) instead.
-- Logged with a short structured line (`console.info({ event: 'revalidate', tags })`) so it's visible in Vercel logs during the Loom recording.
+- Logged as one JSON line (`{"event":"revalidate","type":"page","id":"…","tags":["page:pricing","sitemap"]}`) so it's visible in Vercel logs during the Loom recording.
 
 ## Third-party data (phase 2) – mock ATS
 

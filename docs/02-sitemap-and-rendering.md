@@ -63,20 +63,25 @@ The webhook handler receives `{ _type, slug, _id }` (GROQ projection configured 
 
 | Document type | Tags revalidated |
 |---|---|
-| `page` | `page:<slug>`, `sitemap` (+ `page:home` if it's the home page) |
+| `page` | `page:<slug>`, `sitemap` (the home page's slug is `home`, so its own edit hits `page:home`) |
 | `siteSettings` | `settings` (header, footer and 404 on every page) |
 | `listingSettings` | `listings` |
 | `post` | `post:<slug>`, `posts`, `sitemap` |
-| `author`, `category` | `posts` (author/category data is denormalised into post lists and pages) |
-| `integration`, `integrationCategory` | `integration:<slug>`, `integrations`, `sitemap` |
+| `author` | `posts` (author data is denormalised into post lists and pages) |
+| `category` | `category:<slug>`, `posts`, `sitemap` (category pages are routes) |
+| `integration` | `integration:<slug>`, `integrations`, `customers` (story pages list the integrations used), `sitemap` |
+| `integrationCategory` | `integrations` (no route of its own; the directory filters by `?category=`) |
 | `customerStory` | `customer:<slug>`, `customers`, `page:home` (logo cloud / featured story), `sitemap` |
 | `changelogEntry` | `changelog`, `sitemap` |
-| `pricingPlan`, `pricingFeature` | `pricing` |
+| `pricingPlan` | `pricing`, `integrations`, `customers` (integration cards and story pages show the plan name) |
+| `pricingFeature` | `pricing` |
 | `testimonial` | `testimonials` |
 | `redirect` | triggers a Vercel **Deploy Hook** (redirects are compiled into `next.config.ts` at build – see 07) |
 
-Slug changes: the webhook projection includes the previous slug (`before().slug.current`) so both old and new tags are revalidated.
+The map lives in `src/sanity/revalidation.ts` (`tagsForDocument`). Its test fails if a schema document type has no entry, or if the tags it emits and the `cacheTag()` calls in `src/sanity/fetch.ts` drift apart.
 
-Page-builder pages also carry the tags of the documents their blocks read (`getPage` adds `customers` for a logo cloud, `testimonials` for a testimonial, `integrations`, `pricing`), so a changed quote or plan updates every page that shows it.
+Slug changes: the webhook projection includes the previous slug (`before().slug.current`) so both old and new tags are revalidated. Internal links are dereferenced to the target's slug wherever they appear, so renaming a link target (`page`, `post`, `customerStory`, `integration`, `changelogEntry`) also revalidates `settings`, `pages` (every page-builder page), `pricing`, `posts`, `customers`, `integrations`, `changelog` and `listings`. Rare, and revalidation is lazy, so it's cheap.
+
+Page-builder pages also carry the tags of the documents their blocks read (`getPage` adds `customers` for a logo cloud, `testimonials` and `customers` for a testimonial (its company is a story), `integrations`, `pricing`), so a changed quote or plan updates every page that shows it.
 
 Rule of thumb for adding a new query: every cached data function must call `cacheTag()` with at least one tag from this table. A unit test asserts that every document type in the schema has an entry in the revalidation map.

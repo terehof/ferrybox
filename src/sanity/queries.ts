@@ -19,6 +19,12 @@ const INTEGRATION_CARD = `{
   "plan": minPlan->{name, "slug": slug.current}
 }`
 const BY_CATEGORY = `order(category->order asc, name asc)`
+const STORY_CARD = `{
+  _id, title, companyName, "slug": slug.current, logo, industry, teamSize,
+  coverImage ${IMAGE}, headlineStat{value, label}
+}`
+// Featured first, then the newest customers.
+const STORY_ORDER = `order(featured desc, customerSince desc)`
 
 const PAGE_BUILDER = `pageBuilder[]{
   ...,
@@ -35,6 +41,13 @@ const PAGE_BUILDER = `pageBuilder[]{
     "stories": select(
       source == "manual" => logos[]->${STORY_LOGO},
       *[_type == "customerStory"] | order(customerSince asc) ${STORY_LOGO}
+    )
+  },
+  _type == "customerStoriesGrid" => {
+    ...,
+    "stories": select(
+      mode == "manual" => stories[]->${STORY_CARD},
+      *[_type == "customerStory"] | ${STORY_ORDER}[0...3] ${STORY_CARD}
     )
   },
   _type == "testimonialBlock" => {
@@ -107,4 +120,24 @@ export const INTEGRATION_QUERY = defineQuery(`*[_type == "integration" && slug.c
 
 export const INTEGRATION_SLUGS_QUERY = defineQuery(
   `*[_type == "integration" && defined(slug.current)].slug.current`,
+)
+
+export const CUSTOMER_STORIES_QUERY = defineQuery(`{
+  "stories": *[_type == "customerStory"] | ${STORY_ORDER} ${STORY_CARD},
+  "copy": *[_type == "listingSettings"][0].customers{heading, intro, seo}
+}`)
+
+export const CUSTOMER_STORY_QUERY =
+  defineQuery(`*[_type == "customerStory" && slug.current == $slug][0]{
+  ...${STORY_CARD},
+  location, customerSince, stats, seo,
+  "plan": plan->{name, "slug": slug.current},
+  "integrations": integrationsUsed[]->{_id, name, "slug": slug.current},
+  quote{text, personName, personRole, personAvatar ${IMAGE}},
+  body ${PORTABLE_TEXT},
+  "more": *[_type == "customerStory" && _id != ^._id] | ${STORY_ORDER}[0...2] ${STORY_CARD}
+}`)
+
+export const CUSTOMER_STORY_SLUGS_QUERY = defineQuery(
+  `*[_type == "customerStory" && defined(slug.current)].slug.current`,
 )

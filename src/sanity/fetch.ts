@@ -4,6 +4,9 @@ import { cacheLife, cacheTag } from 'next/cache'
 
 import { client } from './client'
 import {
+  CUSTOMER_STORIES_QUERY,
+  CUSTOMER_STORY_QUERY,
+  CUSTOMER_STORY_SLUGS_QUERY,
   INTEGRATION_QUERY,
   INTEGRATION_SLUGS_QUERY,
   INTEGRATIONS_QUERY,
@@ -84,4 +87,27 @@ export async function getIntegrationSlugs() {
   cacheTag('integrations', 'sitemap')
   cacheLife('max')
   return client.fetch(INTEGRATION_SLUGS_QUERY)
+}
+
+/** Every story for the index (featured first, newest next) and the listing copy. */
+export async function getCustomerStories() {
+  'use cache'
+  cacheTag('customers', 'listings')
+  cacheLife('max')
+  return client.fetch(CUSTOMER_STORIES_QUERY)
+}
+
+/** One story plus two others for "More stories", so it also listens to `customers`. */
+export async function getCustomerStory(slug: string) {
+  'use cache'
+  cacheTag(`customer:${slug}`, 'customers')
+  cacheLife('max')
+  return client.fetch(CUSTOMER_STORY_QUERY, { slug })
+}
+
+export async function getCustomerStorySlugs() {
+  'use cache'
+  cacheTag('customers', 'sitemap')
+  cacheLife('max')
+  return client.fetch(CUSTOMER_STORY_SLUGS_QUERY)
 }

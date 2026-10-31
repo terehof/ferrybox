@@ -1,4 +1,6 @@
 import type {
+  CUSTOMER_STORIES_QUERY_RESULT,
+  CUSTOMER_STORY_QUERY_RESULT,
   INTEGRATION_QUERY_RESULT,
   INTEGRATIONS_QUERY_RESULT,
   PAGE_QUERY_RESULT,
@@ -15,3 +17,5 @@ export type PricingFeature = PRICING_QUERY_RESULT['features'][number]
 export type IntegrationCard = INTEGRATIONS_QUERY_RESULT['integrations'][number]
 export type IntegrationCategory = INTEGRATIONS_QUERY_RESULT['categories'][number]
 export type Integration = NonNullable<INTEGRATION_QUERY_RESULT>
+export type StoryCard = CUSTOMER_STORIES_QUERY_RESULT['stories'][number]
+export type CustomerStory = NonNullable<CUSTOMER_STORY_QUERY_RESULT>

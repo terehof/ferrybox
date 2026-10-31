@@ -1214,7 +1214,7 @@ export type SETTINGS_QUERY_RESULT = {
 
 // Source: src/sanity/queries.ts
 // Variable: PAGE_QUERY
-// Query: *[_type == "page" && slug.current == $slug][0]{  _id,  title,  "slug": slug.current,  seo,  pageBuilder[]{  ...,  _type == "hero" => {..., ctas[]{_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}, media{..., image {asset, alt, decorative, caption, hotspot, crop}}},  _type == "featureSplit" => {..., cta {_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}, media{..., image {asset, alt, decorative, caption, hotspot, crop}}},  _type == "ctaBanner" => {..., ctas[]{_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}},  _type == "integrationsShowcase" => {    ...,    link {_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}},    "integrations": *[_type == "integration" && featured] | order(category->order asc, name asc) {  _id, name, "slug": slug.current, shortDescription, status, logo,  "category": category->{title, "slug": slug.current},  "plan": minPlan->{name, "slug": slug.current}}  },  _type == "logoCloud" => {    ...,    "stories": select(      source == "manual" => logos[]->{_id, companyName, "slug": slug.current, logo},      *[_type == "customerStory"] | order(customerSince asc) {_id, companyName, "slug": slug.current, logo}    )  },  _type == "testimonialBlock" => {    ...,    testimonial->{      quote, personName, personRole, avatar {asset, alt, decorative, caption, hotspot, crop},      company->{companyName, "slug": slug.current, logo}    }  },  _type == "faq" => {..., items[]{..., answer []{  ...,  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}}}},  _type == "richText" => {..., body []{  ...,  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}}}}}
+// Query: *[_type == "page" && slug.current == $slug][0]{  _id,  title,  "slug": slug.current,  seo,  pageBuilder[]{  ...,  _type == "hero" => {..., ctas[]{_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}, media{..., image {asset, alt, decorative, caption, hotspot, crop}}},  _type == "featureSplit" => {..., cta {_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}, media{..., image {asset, alt, decorative, caption, hotspot, crop}}},  _type == "ctaBanner" => {..., ctas[]{_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}},  _type == "integrationsShowcase" => {    ...,    link {_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}},    "integrations": *[_type == "integration" && featured] | order(category->order asc, name asc) {  _id, name, "slug": slug.current, shortDescription, status, logo,  "category": category->{title, "slug": slug.current},  "plan": minPlan->{name, "slug": slug.current}}  },  _type == "logoCloud" => {    ...,    "stories": select(      source == "manual" => logos[]->{_id, companyName, "slug": slug.current, logo},      *[_type == "customerStory"] | order(customerSince asc) {_id, companyName, "slug": slug.current, logo}    )  },  _type == "customerStoriesGrid" => {    ...,    "stories": select(      mode == "manual" => stories[]->{  _id, title, companyName, "slug": slug.current, logo, industry, teamSize,  coverImage {asset, alt, decorative, caption, hotspot, crop}, headlineStat{value, label}},      *[_type == "customerStory"] | order(featured desc, customerSince desc)[0...3] {  _id, title, companyName, "slug": slug.current, logo, industry, teamSize,  coverImage {asset, alt, decorative, caption, hotspot, crop}, headlineStat{value, label}}    )  },  _type == "testimonialBlock" => {    ...,    testimonial->{      quote, personName, personRole, avatar {asset, alt, decorative, caption, hotspot, crop},      company->{companyName, "slug": slug.current, logo}    }  },  _type == "faq" => {..., items[]{..., answer []{  ...,  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}}}},  _type == "richText" => {..., body []{  ...,  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}}}}}
 export type PAGE_QUERY_RESULT = {
   _id: string
   title: string
@@ -1275,11 +1275,39 @@ export type PAGE_QUERY_RESULT = {
         _type: 'customerStoriesGrid'
         heading?: string
         mode?: 'featured' | 'manual'
-        stories?: Array<
-          {
-            _key: string
-          } & CustomerStoryReference
-        >
+        stories: Array<{
+          _id: string
+          title: string
+          companyName: string
+          slug: string
+          logo: {
+            asset?: SanityImageAssetReference
+            media?: unknown
+            hotspot?: SanityImageHotspot
+            crop?: SanityImageCrop
+            _type: 'image'
+          }
+          industry:
+            | 'Branding agency'
+            | 'Design studio'
+            | 'Marketing agency'
+            | 'Product consultancy'
+            | 'Video production'
+            | 'Web development'
+          teamSize: string | null
+          coverImage: {
+            asset: SanityImageAssetReference | null
+            alt: string | null
+            decorative: boolean | null
+            caption: string | null
+            hotspot: SanityImageHotspot | null
+            crop: SanityImageCrop | null
+          }
+          headlineStat: {
+            value: string
+            label: string
+          }
+        }> | null
         anchorId?: string
         theme?: 'dark' | 'default' | 'muted'
       }
@@ -2099,16 +2127,284 @@ export type INTEGRATION_QUERY_RESULT = {
 // Query: *[_type == "integration" && defined(slug.current)].slug.current
 export type INTEGRATION_SLUGS_QUERY_RESULT = Array<string>
 
+// Source: src/sanity/queries.ts
+// Variable: CUSTOMER_STORIES_QUERY
+// Query: {  "stories": *[_type == "customerStory"] | order(featured desc, customerSince desc) {  _id, title, companyName, "slug": slug.current, logo, industry, teamSize,  coverImage {asset, alt, decorative, caption, hotspot, crop}, headlineStat{value, label}},  "copy": *[_type == "listingSettings"][0].customers{heading, intro, seo}}
+export type CUSTOMER_STORIES_QUERY_RESULT = {
+  stories: Array<{
+    _id: string
+    title: string
+    companyName: string
+    slug: string
+    logo: {
+      asset?: SanityImageAssetReference
+      media?: unknown
+      hotspot?: SanityImageHotspot
+      crop?: SanityImageCrop
+      _type: 'image'
+    }
+    industry:
+      | 'Branding agency'
+      | 'Design studio'
+      | 'Marketing agency'
+      | 'Product consultancy'
+      | 'Video production'
+      | 'Web development'
+    teamSize: string | null
+    coverImage: {
+      asset: SanityImageAssetReference | null
+      alt: string | null
+      decorative: boolean | null
+      caption: string | null
+      hotspot: SanityImageHotspot | null
+      crop: SanityImageCrop | null
+    }
+    headlineStat: {
+      value: string
+      label: string
+    }
+  }>
+  copy: {
+    heading: string
+    intro: string | null
+    seo: Seo | null
+  } | null
+}
+
+// Source: src/sanity/queries.ts
+// Variable: CUSTOMER_STORY_QUERY
+// Query: *[_type == "customerStory" && slug.current == $slug][0]{  ...{  _id, title, companyName, "slug": slug.current, logo, industry, teamSize,  coverImage {asset, alt, decorative, caption, hotspot, crop}, headlineStat{value, label}},  location, customerSince, stats, seo,  "plan": plan->{name, "slug": slug.current},  "integrations": integrationsUsed[]->{_id, name, "slug": slug.current},  quote{text, personName, personRole, personAvatar {asset, alt, decorative, caption, hotspot, crop}},  body []{  ...,  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}},  "more": *[_type == "customerStory" && _id != ^._id] | order(featured desc, customerSince desc)[0...2] {  _id, title, companyName, "slug": slug.current, logo, industry, teamSize,  coverImage {asset, alt, decorative, caption, hotspot, crop}, headlineStat{value, label}}}
+export type CUSTOMER_STORY_QUERY_RESULT = {
+  _id: string
+  title: string
+  companyName: string
+  slug: string
+  logo: {
+    asset?: SanityImageAssetReference
+    media?: unknown
+    hotspot?: SanityImageHotspot
+    crop?: SanityImageCrop
+    _type: 'image'
+  }
+  industry:
+    | 'Branding agency'
+    | 'Design studio'
+    | 'Marketing agency'
+    | 'Product consultancy'
+    | 'Video production'
+    | 'Web development'
+  teamSize: string | null
+  coverImage: {
+    asset: SanityImageAssetReference | null
+    alt: string | null
+    decorative: boolean | null
+    caption: string | null
+    hotspot: SanityImageHotspot | null
+    crop: SanityImageCrop | null
+  }
+  headlineStat: {
+    value: string
+    label: string
+  }
+  location: string | null
+  customerSince: string | null
+  stats: Array<
+    {
+      _key: string
+    } & Stat
+  >
+  seo: Seo | null
+  plan: {
+    name: string
+    slug: string
+  } | null
+  integrations: Array<{
+    _id: string
+    name: string
+    slug: string
+  }> | null
+  quote: {
+    text: string
+    personName: string
+    personRole: string
+    personAvatar: {
+      asset: SanityImageAssetReference | null
+      alt: string | null
+      decorative: boolean | null
+      caption: string | null
+      hotspot: SanityImageHotspot | null
+      crop: SanityImageCrop | null
+    } | null
+  } | null
+  body: Array<
+    | {
+        _key: string
+        _type: 'accessibleImage'
+        asset?: SanityImageAssetReference
+        media?: unknown
+        hotspot?: SanityImageHotspot
+        crop?: SanityImageCrop
+        alt?: string
+        decorative?: boolean
+        caption?: string
+        markDefs: null
+      }
+    | {
+        children?: Array<{
+          marks?: Array<string>
+          text?: string
+          _type: 'span'
+          _key: string
+        }>
+        style?: 'blockquote' | 'h2' | 'h3' | 'h4' | 'normal'
+        listItem?: 'bullet' | 'number'
+        markDefs: Array<{
+          _key: string
+          _type: 'link'
+          type: 'anchor' | 'external' | 'internal' | 'path'
+          internal:
+            | {
+                _type: 'changelogEntry'
+                slug: string
+              }
+            | {
+                _type: 'customerStory'
+                slug: string
+              }
+            | {
+                _type: 'integration'
+                slug: string
+              }
+            | {
+                _type: 'page'
+                slug: string
+              }
+            | {
+                _type: 'post'
+                slug: string
+              }
+            | null
+          path?: string
+          external?: string
+          anchor?: string
+          openInNewTab?: boolean
+        }> | null
+        level?: number
+        _type: 'block'
+        _key: string
+      }
+    | {
+        _key: string
+        _type: 'callout'
+        tone: 'note' | 'tip' | 'warning'
+        body: Array<{
+          children?: Array<{
+            marks?: Array<string>
+            text?: string
+            _type: 'span'
+            _key: string
+          }>
+          style?: 'normal'
+          listItem?: 'bullet' | 'number'
+          markDefs: Array<{
+            _key: string
+            _type: 'link'
+            type: 'anchor' | 'external' | 'internal' | 'path'
+            internal:
+              | {
+                  _type: 'changelogEntry'
+                  slug: string
+                }
+              | {
+                  _type: 'customerStory'
+                  slug: string
+                }
+              | {
+                  _type: 'integration'
+                  slug: string
+                }
+              | {
+                  _type: 'page'
+                  slug: string
+                }
+              | {
+                  _type: 'post'
+                  slug: string
+                }
+              | null
+            path?: string
+            external?: string
+            anchor?: string
+            openInNewTab?: boolean
+          }> | null
+          level?: number
+          _type: 'block'
+          _key: string
+        }>
+        markDefs: null
+      }
+    | {
+        _key: string
+        _type: 'codeBlock'
+        language?: 'bash' | 'css' | 'groq' | 'html' | 'js' | 'json' | 'ts' | 'tsx'
+        filename?: string
+        code: string
+        markDefs: null
+      }
+  >
+  more: Array<{
+    _id: string
+    title: string
+    companyName: string
+    slug: string
+    logo: {
+      asset?: SanityImageAssetReference
+      media?: unknown
+      hotspot?: SanityImageHotspot
+      crop?: SanityImageCrop
+      _type: 'image'
+    }
+    industry:
+      | 'Branding agency'
+      | 'Design studio'
+      | 'Marketing agency'
+      | 'Product consultancy'
+      | 'Video production'
+      | 'Web development'
+    teamSize: string | null
+    coverImage: {
+      asset: SanityImageAssetReference | null
+      alt: string | null
+      decorative: boolean | null
+      caption: string | null
+      hotspot: SanityImageHotspot | null
+      crop: SanityImageCrop | null
+    }
+    headlineStat: {
+      value: string
+      label: string
+    }
+  }>
+} | null
+
+// Source: src/sanity/queries.ts
+// Variable: CUSTOMER_STORY_SLUGS_QUERY
+// Query: *[_type == "customerStory" && defined(slug.current)].slug.current
+export type CUSTOMER_STORY_SLUGS_QUERY_RESULT = Array<string>
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
     '*[_type == "siteSettings"][0]{\n  title,\n  description,\n  "homeSlug": homePage->slug.current,\n  announcement{enabled, text, link {_key, label, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}},\n  headerNav[]{_key, label, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}},\n  headerCta {_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}},\n  footerColumns[]{_key, title, links[]{_key, label, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}},\n  disclaimer []{\n  ...,\n  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},\n  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}\n},\n  notFound{heading, text, links[]{_key, label, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}},\n  defaultSeo,\n  organization\n}': SETTINGS_QUERY_RESULT
-    '*[_type == "page" && slug.current == $slug][0]{\n  _id,\n  title,\n  "slug": slug.current,\n  seo,\n  pageBuilder[]{\n  ...,\n  _type == "hero" => {..., ctas[]{_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}, media{..., image {asset, alt, decorative, caption, hotspot, crop}}},\n  _type == "featureSplit" => {..., cta {_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}, media{..., image {asset, alt, decorative, caption, hotspot, crop}}},\n  _type == "ctaBanner" => {..., ctas[]{_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}},\n  _type == "integrationsShowcase" => {\n    ...,\n    link {_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}},\n    "integrations": *[_type == "integration" && featured] | order(category->order asc, name asc) {\n  _id, name, "slug": slug.current, shortDescription, status, logo,\n  "category": category->{title, "slug": slug.current},\n  "plan": minPlan->{name, "slug": slug.current}\n}\n  },\n  _type == "logoCloud" => {\n    ...,\n    "stories": select(\n      source == "manual" => logos[]->{_id, companyName, "slug": slug.current, logo},\n      *[_type == "customerStory"] | order(customerSince asc) {_id, companyName, "slug": slug.current, logo}\n    )\n  },\n  _type == "testimonialBlock" => {\n    ...,\n    testimonial->{\n      quote, personName, personRole, avatar {asset, alt, decorative, caption, hotspot, crop},\n      company->{companyName, "slug": slug.current, logo}\n    }\n  },\n  _type == "faq" => {..., items[]{..., answer []{\n  ...,\n  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},\n  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}\n}}},\n  _type == "richText" => {..., body []{\n  ...,\n  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},\n  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}\n}}\n}\n}': PAGE_QUERY_RESULT
+    '*[_type == "page" && slug.current == $slug][0]{\n  _id,\n  title,\n  "slug": slug.current,\n  seo,\n  pageBuilder[]{\n  ...,\n  _type == "hero" => {..., ctas[]{_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}, media{..., image {asset, alt, decorative, caption, hotspot, crop}}},\n  _type == "featureSplit" => {..., cta {_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}, media{..., image {asset, alt, decorative, caption, hotspot, crop}}},\n  _type == "ctaBanner" => {..., ctas[]{_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}},\n  _type == "integrationsShowcase" => {\n    ...,\n    link {_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}},\n    "integrations": *[_type == "integration" && featured] | order(category->order asc, name asc) {\n  _id, name, "slug": slug.current, shortDescription, status, logo,\n  "category": category->{title, "slug": slug.current},\n  "plan": minPlan->{name, "slug": slug.current}\n}\n  },\n  _type == "logoCloud" => {\n    ...,\n    "stories": select(\n      source == "manual" => logos[]->{_id, companyName, "slug": slug.current, logo},\n      *[_type == "customerStory"] | order(customerSince asc) {_id, companyName, "slug": slug.current, logo}\n    )\n  },\n  _type == "customerStoriesGrid" => {\n    ...,\n    "stories": select(\n      mode == "manual" => stories[]->{\n  _id, title, companyName, "slug": slug.current, logo, industry, teamSize,\n  coverImage {asset, alt, decorative, caption, hotspot, crop}, headlineStat{value, label}\n},\n      *[_type == "customerStory"] | order(featured desc, customerSince desc)[0...3] {\n  _id, title, companyName, "slug": slug.current, logo, industry, teamSize,\n  coverImage {asset, alt, decorative, caption, hotspot, crop}, headlineStat{value, label}\n}\n    )\n  },\n  _type == "testimonialBlock" => {\n    ...,\n    testimonial->{\n      quote, personName, personRole, avatar {asset, alt, decorative, caption, hotspot, crop},\n      company->{companyName, "slug": slug.current, logo}\n    }\n  },\n  _type == "faq" => {..., items[]{..., answer []{\n  ...,\n  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},\n  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}\n}}},\n  _type == "richText" => {..., body []{\n  ...,\n  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},\n  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}\n}}\n}\n}': PAGE_QUERY_RESULT
     '*[\n  _type == "page" && defined(slug.current) && _id != *[_type == "siteSettings"][0].homePage._ref\n].slug.current': PAGE_SLUGS_QUERY_RESULT
     '{\n  "plans": *[_type == "pricingPlan"] | order(order asc){\n    _id, name, "slug": slug.current, tagline, isCustom, priceMonthly, priceAnnual,\n    minSeats, maxSeats, highlights, badge, cta {_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}\n  },\n  "features": *[_type == "pricingFeature"] | order(order asc){\n    _id, group, label, tooltip,\n    values[]{_key, "plan": plan._ref, included, text}\n  }\n}': PRICING_QUERY_RESULT
     '{\n  "categories": *[_type == "integrationCategory"] | order(order asc){\n    _id, title, "slug": slug.current\n  },\n  "integrations": *[_type == "integration"] | order(category->order asc, name asc) {\n  _id, name, "slug": slug.current, shortDescription, status, logo,\n  "category": category->{title, "slug": slug.current},\n  "plan": minPlan->{name, "slug": slug.current}\n},\n  "copy": *[_type == "listingSettings"][0].integrations{\n    heading, intro, emptyStateText, bottomHeading, bottomText, bottomCta {_key, label, style, link {type, path, external, anchor, openInNewTab, "internal": internal->{_type, "slug": slug.current}}}, seo\n  }\n}': INTEGRATIONS_QUERY_RESULT
     '*[_type == "integration" && slug.current == $slug][0]{\n  ...{\n  _id, name, "slug": slug.current, shortDescription, status, logo,\n  "category": category->{title, "slug": slug.current},\n  "plan": minPlan->{name, "slug": slug.current}\n},\n  brandColor, setupType, capabilities, setupSteps, seo,\n  overview []{\n  ...,\n  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},\n  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}\n},\n  "related": *[\n    _type == "integration" && category._ref == ^.category._ref && _id != ^._id\n  ] | order(featured desc, name asc)[0...3] {\n  _id, name, "slug": slug.current, shortDescription, status, logo,\n  "category": category->{title, "slug": slug.current},\n  "plan": minPlan->{name, "slug": slug.current}\n}\n}': INTEGRATION_QUERY_RESULT
     '*[_type == "integration" && defined(slug.current)].slug.current': INTEGRATION_SLUGS_QUERY_RESULT
+    '{\n  "stories": *[_type == "customerStory"] | order(featured desc, customerSince desc) {\n  _id, title, companyName, "slug": slug.current, logo, industry, teamSize,\n  coverImage {asset, alt, decorative, caption, hotspot, crop}, headlineStat{value, label}\n},\n  "copy": *[_type == "listingSettings"][0].customers{heading, intro, seo}\n}': CUSTOMER_STORIES_QUERY_RESULT
+    '*[_type == "customerStory" && slug.current == $slug][0]{\n  ...{\n  _id, title, companyName, "slug": slug.current, logo, industry, teamSize,\n  coverImage {asset, alt, decorative, caption, hotspot, crop}, headlineStat{value, label}\n},\n  location, customerSince, stats, seo,\n  "plan": plan->{name, "slug": slug.current},\n  "integrations": integrationsUsed[]->{_id, name, "slug": slug.current},\n  quote{text, personName, personRole, personAvatar {asset, alt, decorative, caption, hotspot, crop}},\n  body []{\n  ...,\n  markDefs[]{..., "internal": internal->{_type, "slug": slug.current}},\n  _type == "callout" => {..., body[]{..., markDefs[]{..., "internal": internal->{_type, "slug": slug.current}}}}\n},\n  "more": *[_type == "customerStory" && _id != ^._id] | order(featured desc, customerSince desc)[0...2] {\n  _id, title, companyName, "slug": slug.current, logo, industry, teamSize,\n  coverImage {asset, alt, decorative, caption, hotspot, crop}, headlineStat{value, label}\n}\n}': CUSTOMER_STORY_QUERY_RESULT
+    '*[_type == "customerStory" && defined(slug.current)].slug.current': CUSTOMER_STORY_SLUGS_QUERY_RESULT
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

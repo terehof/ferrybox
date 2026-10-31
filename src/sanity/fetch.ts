@@ -1,8 +1,9 @@
 import 'server-only'
 
 import { cacheLife, cacheTag } from 'next/cache'
+import { draftMode } from 'next/headers'
 
-import { client } from './client'
+import { client, getDraftClient } from './client'
 import {
   BLOG_CATEGORY_QUERY,
   CHANGELOG_ENTRY_QUERY,
@@ -26,13 +27,22 @@ import {
 
 // One cached function per data need. Each is tagged per the revalidation map in
 // docs/02-sitemap-and-rendering.md and kept until a publish revalidates its tags.
-// Draft mode (task 16) will branch before these and fetch uncached drafts instead.
+//
+// Draft mode branches inside them: `draftMode()` is the one request API allowed in
+// `'use cache'`. While prerendering it reads false, so visitors keep static pages; for an
+// editor with the draft cookie Next re-runs the function on every request and stores
+// nothing, and `sanity()` swaps in the drafts client (token, no CDN, stega).
+
+async function sanity() {
+  const { isEnabled } = await draftMode()
+  return isEnabled ? getDraftClient() : client
+}
 
 export async function getSettings() {
   'use cache'
   cacheTag('settings')
   cacheLife('max')
-  const settings = await client.fetch(SETTINGS_QUERY)
+  const settings = await (await sanity()).fetch(SETTINGS_QUERY)
   if (!settings) throw new Error('siteSettings is missing – run `pnpm seed`')
   return settings
 }
@@ -52,7 +62,7 @@ export async function getPage(slug: string) {
   'use cache'
   cacheTag(`page:${slug}`)
   cacheLife('max')
-  const page = await client.fetch(PAGE_QUERY, { slug })
+  const page = await (await sanity()).fetch(PAGE_QUERY, { slug })
   const tags = new Set(page?.pageBuilder.map((block) => BLOCK_TAGS[block._type]))
   tags.delete(undefined)
   if (tags.size) cacheTag(...(tags as Set<string>))
@@ -63,7 +73,7 @@ export async function getPageSlugs() {
   'use cache'
   cacheTag('sitemap')
   cacheLife('max')
-  return client.fetch(PAGE_SLUGS_QUERY)
+  return (await sanity()).fetch(PAGE_SLUGS_QUERY)
 }
 
 /** Plans and comparison rows, shared by the three pricing blocks. */
@@ -71,7 +81,7 @@ export async function getPricing() {
   'use cache'
   cacheTag('pricing')
   cacheLife('max')
-  return client.fetch(PRICING_QUERY)
+  return (await sanity()).fetch(PRICING_QUERY)
 }
 
 /** The directory: every integration, the categories for the chips and the listing copy. */
@@ -79,7 +89,7 @@ export async function getIntegrations() {
   'use cache'
   cacheTag('integrations', 'listings')
   cacheLife('max')
-  return client.fetch(INTEGRATIONS_QUERY)
+  return (await sanity()).fetch(INTEGRATIONS_QUERY)
 }
 
 /** One integration plus related ones from its category, so it also listens to `integrations`. */
@@ -87,14 +97,14 @@ export async function getIntegration(slug: string) {
   'use cache'
   cacheTag(`integration:${slug}`, 'integrations')
   cacheLife('max')
-  return client.fetch(INTEGRATION_QUERY, { slug })
+  return (await sanity()).fetch(INTEGRATION_QUERY, { slug })
 }
 
 export async function getIntegrationSlugs() {
   'use cache'
   cacheTag('integrations', 'sitemap')
   cacheLife('max')
-  return client.fetch(INTEGRATION_SLUGS_QUERY)
+  return (await sanity()).fetch(INTEGRATION_SLUGS_QUERY)
 }
 
 /** Every story for the index (featured first, newest next) and the listing copy. */
@@ -102,7 +112,7 @@ export async function getCustomerStories() {
   'use cache'
   cacheTag('customers', 'listings')
   cacheLife('max')
-  return client.fetch(CUSTOMER_STORIES_QUERY)
+  return (await sanity()).fetch(CUSTOMER_STORIES_QUERY)
 }
 
 /** One story plus two others for "More stories", so it also listens to `customers`. */
@@ -110,14 +120,14 @@ export async function getCustomerStory(slug: string) {
   'use cache'
   cacheTag(`customer:${slug}`, 'customers')
   cacheLife('max')
-  return client.fetch(CUSTOMER_STORY_QUERY, { slug })
+  return (await sanity()).fetch(CUSTOMER_STORY_QUERY, { slug })
 }
 
 export async function getCustomerStorySlugs() {
   'use cache'
   cacheTag('customers', 'sitemap')
   cacheLife('max')
-  return client.fetch(CUSTOMER_STORY_SLUGS_QUERY)
+  return (await sanity()).fetch(CUSTOMER_STORY_SLUGS_QUERY)
 }
 
 /** The blog index: categories for the chips, the featured post and every other post as cards. */
@@ -125,7 +135,7 @@ export async function getBlogIndex() {
   'use cache'
   cacheTag('posts', 'listings')
   cacheLife('max')
-  return client.fetch(BLOG_INDEX_QUERY)
+  return (await sanity()).fetch(BLOG_INDEX_QUERY)
 }
 
 /** One category's posts. Category edits revalidate `posts` too, per the revalidation map. */
@@ -133,14 +143,14 @@ export async function getBlogCategory(slug: string) {
   'use cache'
   cacheTag('posts', `category:${slug}`)
   cacheLife('max')
-  return client.fetch(BLOG_CATEGORY_QUERY, { slug })
+  return (await sanity()).fetch(BLOG_CATEGORY_QUERY, { slug })
 }
 
 export async function getBlogCategorySlugs() {
   'use cache'
   cacheTag('posts', 'sitemap')
   cacheLife('max')
-  return client.fetch(BLOG_CATEGORY_SLUGS_QUERY)
+  return (await sanity()).fetch(BLOG_CATEGORY_SLUGS_QUERY)
 }
 
 /** One post plus related-post candidates, so it also listens to `posts`. */
@@ -148,14 +158,14 @@ export async function getPost(slug: string) {
   'use cache'
   cacheTag(`post:${slug}`, 'posts')
   cacheLife('max')
-  return client.fetch(POST_QUERY, { slug })
+  return (await sanity()).fetch(POST_QUERY, { slug })
 }
 
 export async function getPostSlugs() {
   'use cache'
   cacheTag('posts', 'sitemap')
   cacheLife('max')
-  return client.fetch(POST_SLUGS_QUERY)
+  return (await sanity()).fetch(POST_SLUGS_QUERY)
 }
 
 /** Every changelog entry with its body, newest first, plus the listing copy. Also feeds the RSS. */
@@ -163,7 +173,7 @@ export async function getChangelog() {
   'use cache'
   cacheTag('changelog', 'listings')
   cacheLife('max')
-  return client.fetch(CHANGELOG_QUERY)
+  return (await sanity()).fetch(CHANGELOG_QUERY)
 }
 
 /** One entry plus its neighbours. Any entry change can move the neighbours, so one tag covers it. */
@@ -171,12 +181,12 @@ export async function getChangelogEntry(slug: string) {
   'use cache'
   cacheTag('changelog')
   cacheLife('max')
-  return client.fetch(CHANGELOG_ENTRY_QUERY, { slug })
+  return (await sanity()).fetch(CHANGELOG_ENTRY_QUERY, { slug })
 }
 
 export async function getChangelogSlugs() {
   'use cache'
   cacheTag('changelog', 'sitemap')
   cacheLife('max')
-  return client.fetch(CHANGELOG_SLUGS_QUERY)
+  return (await sanity()).fetch(CHANGELOG_SLUGS_QUERY)
 }

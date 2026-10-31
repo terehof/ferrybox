@@ -2,7 +2,7 @@ import { Body, Container, Head, Hr, Html, Preview, Section, Text } from '@react-
 import type { CSSProperties, ReactNode } from 'react'
 
 // Shared frame for the demo emails: brand colours from tokens.css, inline styles only
-// (email clients ignore stylesheets), system fonts.
+// (email clients ignore stylesheets), system fonts. `footnote` adds a muted line under a rule.
 
 export const colors = {
   paper: '#f7f5f0',
@@ -28,7 +28,15 @@ export const muted: CSSProperties = {
   color: colors.muted,
 }
 
-export function EmailLayout({ preview, children }: { preview: string; children: ReactNode }) {
+export function EmailLayout({
+  preview,
+  footnote,
+  children,
+}: {
+  preview: string
+  footnote?: ReactNode
+  children: ReactNode
+}) {
   return (
     <Html lang="en">
       <Head />
@@ -55,13 +63,14 @@ export function EmailLayout({ preview, children }: { preview: string; children: 
             <span style={{ color: colors.signal }}>■</span> Ferrybox
           </Text>
           {children}
-          <Hr style={{ borderColor: colors.border, margin: '24px 0 16px' }} />
-          <Section>
-            <Text style={{ ...muted, margin: 0 }}>
-              Ferrybox is a fictional company. This email comes from a portfolio project by Sergey
-              Terehov.
-            </Text>
-          </Section>
+          {footnote && (
+            <>
+              <Hr style={{ borderColor: colors.border, margin: '24px 0 16px' }} />
+              <Section>
+                <Text style={{ ...muted, margin: 0 }}>{footnote}</Text>
+              </Section>
+            </>
+          )}
         </Container>
       </Body>
     </Html>

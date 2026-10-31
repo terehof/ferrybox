@@ -2,7 +2,7 @@ import { Heading, Link, Text } from '@react-email/components'
 
 import { env } from '@/lib/env'
 
-import { colors, EmailLayout, muted, text } from './EmailLayout'
+import { colors, EmailLayout, text } from './EmailLayout'
 
 interface Props {
   firstName: string
@@ -20,16 +20,12 @@ export function DemoConfirmationEmail({ firstName }: Props) {
         We&apos;ll reply within one business day with a few times for a 30-minute call. Bring a real
         project – we&apos;ll set up a portal for it while we talk.
       </Text>
-      <Text style={text}>
+      <Text style={{ ...text, margin: 0 }}>
         In the meantime, here&apos;s how{' '}
         <Link href={story} style={{ color: colors.accent }}>
           Northfold cut approvals from 9 days to 3
         </Link>
         .
-      </Text>
-      <Text style={{ ...muted, margin: 0 }}>
-        This is a portfolio demo: your message went to the site&apos;s developer, not a sales team.
-        Reply to this email if you&apos;d like to talk about the build.
       </Text>
     </EmailLayout>
   )

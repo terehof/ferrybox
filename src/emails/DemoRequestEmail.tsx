@@ -39,7 +39,10 @@ export function DemoRequestEmail({ request }: Props) {
   ]
 
   return (
-    <EmailLayout preview={`${name} from ${request.company} wants a demo.`}>
+    <EmailLayout
+      preview={`${name} from ${request.company} wants a demo.`}
+      footnote="Ferrybox is a fictional company. This email comes from a portfolio project by Sergey Terehov."
+    >
       <Heading as="h1" style={{ ...text, fontSize: '22px', lineHeight: '30px', fontWeight: 700 }}>
         New demo request from {request.company}
       </Heading>

@@ -40,7 +40,7 @@ One zod schema `demoRequestSchema` lives in `src/features/demo-form/schema.ts` a
 2. Bot checks: honeypot empty, `startedAt` ≥ 3s ago, then **Turnstile siteverify** (`POST https://challenges.cloudflare.com/turnstile/v0/siteverify` with secret, token and the client IP from `headers()`). Failure → generic error, no detail.
 3. Send two emails via **Resend** (React Email templates in `src/emails/`):
    - To the site owner (`DEMO_INBOX`): "New demo request – {company} ({teamSize})" with all fields, `reply_to` = the lead's email.
-   - To the lead: "Thanks, {firstName} – about your Ferrybox demo" (plain, branded, includes the "this is a portfolio demo" note).
+   - To the lead: "Thanks, {firstName} – about your Ferrybox demo" (plain, branded, no portfolio-demo note: the site already says it).
    - Sent together (`Promise.allSettled`); if the owner email fails, return an error; if only the confirmation fails, still succeed (log it). The confirmation's `reply_to` is `DEMO_INBOX`.
    - Locally (no `VERCEL_ENV`) without `RESEND_API_KEY` the emails are printed to the server console instead, so the form works end to end.
 4. Return `{ status: 'success', firstName, email }`.

@@ -1,24 +1,8 @@
 import { defineField } from 'sanity'
 
-const MAX_LENGTH = 96
+import { SLUG_MAX_LENGTH as MAX_LENGTH, slugify } from '../../lib/slugify'
 
-/** Lowercase, dashes, and – for nested page paths – `/` kept as a separator. */
-export function slugify(input: string, { nested = false } = {}): string {
-  const segments = nested ? input.split('/') : [input]
-  return segments
-    .map((segment) =>
-      segment
-        .toLowerCase()
-        .normalize('NFKD')
-        .replace(/[̀-ͯ]/g, '')
-        .replace(/&/g, ' and ')
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-+|-+$/g, ''),
-    )
-    .filter(Boolean)
-    .join('/')
-    .slice(0, MAX_LENGTH)
-}
+export { slugify }
 
 /** Returns an error message, or true when the slug is valid. */
 export function checkSlug(current: string | undefined, { nested = false } = {}): string | true {

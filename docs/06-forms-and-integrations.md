@@ -91,7 +91,7 @@ Tokens: `SANITY_API_READ_TOKEN` (Viewer) server-only, never prefixed `NEXT_PUBLI
   ```
 - Route handler: `parseBody(req, secret)` from `next-sanity/webhook` (verifies the signature, waits 3 s for Content Lake consistency; the site client reads the live API, not the CDN, so a re-render right after a publish never caches the previous version) → 401 on a missing or bad signature, 400 on a body that isn't JSON or lacks `_type`/`_id` → map to tags with the revalidation map from 02 (a pure function `tagsForDocument(body)`, unit-tested) → `revalidateTag(tag, 'max')` for each (`updateTag` only works in Server Actions; `'max'` serves the cached page while the new one renders) → respond `{ revalidated: tags }`.
 - For `_type == 'redirect'` it calls the Vercel Deploy Hook URL (`VERCEL_DEPLOY_HOOK_URL`) instead.
-- Logged as one JSON line (`{"event":"revalidate","type":"page","id":"…","tags":["page:pricing","sitemap"]}`) so it's visible in Vercel logs during the Loom recording.
+- Logged as one JSON line (`{"event":"revalidate","type":"page","id":"…","tags":["page:pricing","sitemap"]}`) so it's easy to find in Vercel logs.
 
 ## Third-party data (phase 2) – mock ATS
 

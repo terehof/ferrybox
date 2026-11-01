@@ -45,13 +45,13 @@ Three working days for the MVP, one feature per PR where it's meaningful. Each d
 | 19 | SEO: `buildMetadata`, OG images per template, JSON-LD, sitemap, robots, redirects from Sanity, noindex on previews | SEO launch checklist in 07 |
 | 20 | Performance pass: image loader, font preloads, PSI on the main templates; fix anything that's clearly slow | Core Web Vitals good, PSI numbers in README |
 | 21 | Playwright smoke tests: home renders, pricing calculator math, 404 status (integrations filter and demo form cut: the site is frozen after launch, unit tests cover their logic) | Green locally and in CI |
-| 22 | README for reviewers + record the Loom | See below |
+| 22 | README for reviewers | See below |
 
 **Cut order if a day overruns** (cut from the top, never cut draft mode, revalidation, the form or performance): announcement bar → comparison table mobile switcher (keep scroll) → changelog permalinks (anchors instead) → Security page → category pagination (category pages show all) → Playwright (keep unit tests).
 
 ## README for reviewers (repo root)
 
-1. One-paragraph pitch + live URL + Loom link + "Ferrybox is fictional" note.
+1. One-paragraph pitch + live URL + "Ferrybox is fictional" note.
 2. Screenshot strip (home, pricing, Studio with Presentation tool).
 3. **Architecture at a glance:** a diagram (Mermaid) of Sanity → webhook → `revalidateTag` → CDN; draft mode path.
 4. **Rendering strategy table** (short version of 02).
@@ -60,15 +60,6 @@ Three working days for the MVP, one feature per PR where it's meaningful. Each d
 7. Running locally: env vars, `pnpm i`, `pnpm seed`, `pnpm dev`.
 8. Link to `docs/`.
 
-## Loom script (4–5 minutes)
-
-1. **0:00** Live site on a phone-sized window: scroll home, open pricing, change seats and billing (URL updates), filter integrations, open a post with the TOC.
-2. **1:00** PSI result for the home page and a blog post (pre-run, show the report).
-3. **1:30** Studio → Presentation tool: open the pricing page, click the hero heading on the preview, edit it, watch it update; change a plan price, watch the table and calculator update in the draft.
-4. **2:30** Add a new block (FAQ item) by dragging in the page builder; show validation (description too long warning, missing alt error).
-5. **3:00** Publish → switch to the production tab → refresh: updated. Show the Vercel log line `{ event: 'revalidate', tags: ['page:pricing'] }`.
-6. **3:45** Code tour: `fetch.ts` (cache tags), `revalidation.ts`, the Server Action. Close with the repo README.
-
 ## Definition of done (MVP)
 
 - [ ] Every route in 02 (MVP section) is live and renders seed content – no placeholders, no Lorem Ipsum
@@ -76,7 +67,7 @@ Three working days for the MVP, one feature per PR where it's meaningful. Each d
 - [ ] SEO launch checklist in 07 complete
 - [ ] Core Web Vitals good on the main templates, PSI numbers in README
 - [ ] CI green; commit history shows the build in small, meaningful commits
-- [ ] README and Loom done
+- [ ] README done
 
 ## Phase 2 backlog (in rough priority order)
 

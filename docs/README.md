@@ -15,7 +15,7 @@ The specs below are the single source of truth for the build. A dev session shou
 | 07 | [SEO](07-seo.md) | Metadata, OG images, structured data, sitemap, redirects, indexing |
 | 08 | [Performance](08-performance.md) | Goals, images, fonts, caching, third parties |
 | 09 | [Tech stack and repo](09-tech-stack-and-repo.md) | Libraries, versions, folder structure, conventions, env vars |
-| 10 | [Build plan](10-build-plan.md) | 3-day MVP schedule, phase 2, Loom script, definition of done |
+| 10 | [Build plan](10-build-plan.md) | 3-day MVP schedule, phase 2, definition of done |
 | – | [Seed content](seed-content.md) | Integrations, customers, plans, changelog, blog posts, authors |
 
 ## Fixed decisions

@@ -15,18 +15,21 @@ type SectionProps = ComponentProps<'section'> & {
   tone?: keyof typeof tones
   /** Render children without the page container (full-bleed media, custom grids). */
   bleed?: boolean
+  /** Fade the content in as it scrolls into view (globals.css `.reveal`). Off for the hero. */
+  reveal?: boolean
 }
 
 export function Section({
   tone = 'default',
   bleed = false,
+  reveal = true,
   className,
   children,
   ...props
 }: SectionProps) {
   return (
     <section className={cn('py-(--section-y)', tones[tone], className)} {...props}>
-      {bleed ? children : <Container>{children}</Container>}
+      {bleed ? children : <Container className={cn(reveal && 'reveal')}>{children}</Container>}
     </section>
   )
 }

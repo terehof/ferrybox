@@ -31,7 +31,7 @@ export function NavLinks({ links, className, linkClassName, onNavigate }: NavLin
               aria-current={active ? 'page' : undefined}
               {...(onNavigate && { onClick: onNavigate })}
               className={cn(
-                'text-fg-muted transition-colors duration-150 hover:text-fg aria-[current=page]:text-fg',
+                'text-fg-muted transition-colors duration-200 hover:text-fg aria-[current=page]:text-fg',
                 linkClassName,
               )}
             >

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { type ReactNode, ViewTransition } from 'react'
 
 import { DraftModeTools } from '@/features/draft-mode/DraftModeTools'
 import { JsonLd } from '@/features/seo/JsonLd'
@@ -21,9 +21,12 @@ export async function SiteShell({ children }: { children: ReactNode }) {
         nav={toNavLinks(settings.headerNav)}
         cta={cta ?? { label: 'Book a demo', href: '/book-a-demo' }}
       />
-      <main id="main" tabIndex={-1} className="flex-1 outline-none">
-        {children}
-      </main>
+      {/* Crossfades the page content on client-side navigation (see globals.css). */}
+      <ViewTransition>
+        <main id="main" tabIndex={-1} className="flex-1 outline-none">
+          {children}
+        </main>
+      </ViewTransition>
       <Footer
         columns={(settings.footerColumns ?? []).map((column) => ({
           title: column.title,

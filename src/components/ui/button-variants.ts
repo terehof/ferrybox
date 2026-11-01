@@ -21,7 +21,7 @@ export interface ButtonStyleProps {
 
 export function buttonVariants({ variant = 'primary', size = 'md' }: ButtonStyleProps = {}) {
   return cn(
-    'rounded-control inline-flex shrink-0 items-center justify-center gap-2 font-medium whitespace-nowrap transition-colors duration-150 disabled:pointer-events-none disabled:opacity-50',
+    'rounded-control inline-flex shrink-0 items-center justify-center gap-2 font-medium whitespace-nowrap transition-colors duration-200 disabled:pointer-events-none disabled:opacity-50',
     variants[variant],
     sizes[size],
   )

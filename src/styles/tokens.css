@@ -53,6 +53,9 @@
   --shadow-float: 0 8px 24px -8px rgb(14 27 44 / 0.18);
 
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Hover and state changes: `transition-*` utilities without a duration-* use this. */
+  --default-transition-duration: 200ms;
 }
 
 :root {

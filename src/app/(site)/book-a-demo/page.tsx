@@ -30,7 +30,7 @@ export default async function BookDemoPage() {
   const quote = copy?.testimonial
 
   return (
-    <Section className="pt-12 lg:pt-20">
+    <Section reveal={false} className="pt-12 lg:pt-20">
       <div className="grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
         <div>
           <h1 className="text-h1">{copy?.heading ?? 'See Ferrybox with your own projects'}</h1>

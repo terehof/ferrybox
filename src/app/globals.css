@@ -61,6 +61,76 @@
     background-color: var(--color-signal-500);
     color: var(--color-ink-900);
   }
+
+  /* Every control eases its hover/focus colours, so no hover snaps. A transition-* utility on
+     the element replaces this. Theme switches stay instant (next-themes disableTransitionOnChange). */
+  a,
+  button,
+  summary,
+  label,
+  input,
+  select,
+  textarea {
+    transition-property: color, background-color, border-color, text-decoration-color, opacity;
+    transition-duration: var(--default-transition-duration);
+    transition-timing-function: var(--default-transition-timing-function);
+  }
+}
+
+/*
+ * Client-side navigation: <main> crossfades (React <ViewTransition> in SiteShell). Kept short so
+ * it never reads as loading time. Browsers without the View Transitions API swap instantly.
+ */
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 180ms;
+  animation-timing-function: var(--ease-out);
+}
+
+/*
+ * Accordions (native <details>): the panel eases open and shut. Needs ::details-content and
+ * interpolate-size; elsewhere <details> opens instantly as before.
+ */
+@supports (interpolate-size: allow-keywords) and selector(::details-content) {
+  details {
+    interpolate-size: allow-keywords;
+  }
+  details::details-content {
+    block-size: 0;
+    overflow: clip;
+    opacity: 0;
+    transition:
+      block-size 250ms var(--ease-out),
+      opacity 250ms var(--ease-out),
+      content-visibility 250ms allow-discrete;
+  }
+  details[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+}
+
+/*
+ * Scroll reveal: block content rises 12px and fades in over its first ~120px on screen.
+ * Pure CSS on the scroll timeline – no JS, nothing hidden while loading, and anything already
+ * on screen (the hero, LCP) starts fully visible. Without support it is simply static.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal > * {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0 entry 120px;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
 }
 
 /* Sticky header: transparent at the top, solid after 8px of scroll. Without scroll-driven

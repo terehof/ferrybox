@@ -21,7 +21,7 @@ export default async function CustomersPage() {
   const [lead, ...rest] = stories
 
   return (
-    <Section className="pt-12 lg:pt-20">
+    <Section reveal={false} className="pt-12 lg:pt-20">
       <header className="mb-12 max-w-2xl">
         <h1 className="text-h1">{copy?.heading ?? 'Customer stories'}</h1>
         {copy?.intro && <p className="mt-6 text-lg text-fg-muted">{copy.intro}</p>}

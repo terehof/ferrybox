@@ -27,7 +27,7 @@ export default async function ChangelogPage() {
   const months = groupByMonth(entries)
 
   return (
-    <Section className="pt-12 lg:pt-20">
+    <Section reveal={false} className="pt-12 lg:pt-20">
       <header className="mb-14 flex flex-col items-start gap-6 border-b border-border pb-10 md:flex-row md:items-end md:justify-between">
         <div className="max-w-2xl">
           <h1 className="text-h1">{copy?.heading ?? FALLBACK_HEADING}</h1>

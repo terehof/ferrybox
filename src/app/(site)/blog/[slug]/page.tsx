@@ -73,7 +73,7 @@ export default async function PostPage({ params }: PageProps<'/blog/[slug]'>) {
           ]),
         ]}
       />
-      <Section className="pt-8 lg:pt-12" data-smooth-scroll>
+      <Section reveal={false} className="pt-8 lg:pt-12" data-smooth-scroll>
         <header className="flex max-w-4xl flex-col gap-6">
           {category && (
             <Link

@@ -99,7 +99,7 @@ export default async function CustomerStoryPage({ params }: PageProps<'/customer
           ]),
         ]}
       />
-      <Section className="pt-8 lg:pt-12">
+      <Section reveal={false} className="pt-8 lg:pt-12">
         <nav aria-label="Breadcrumb" className="mb-10 text-small text-fg-muted">
           <ol className="flex flex-wrap items-center gap-2">
             <li>

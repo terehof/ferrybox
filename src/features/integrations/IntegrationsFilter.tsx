@@ -147,7 +147,7 @@ export function IntegrationsFilter({ categories, total, emptyText, askHref, chil
                   onClick={(event) => {
                     onChip(event, chip.slug)
                   }}
-                  className="inline-flex h-9 items-center rounded-full border border-border px-4 text-small font-medium text-fg-muted transition-colors duration-150 hover:border-fg-muted hover:text-fg aria-[current=true]:border-fg aria-[current=true]:bg-fg aria-[current=true]:text-bg"
+                  className="inline-flex h-9 items-center rounded-full border border-border px-4 text-small font-medium text-fg-muted transition-colors duration-200 hover:border-fg-muted hover:text-fg aria-[current=true]:border-fg aria-[current=true]:bg-fg aria-[current=true]:text-bg"
                 >
                   {chip.title}
                 </a>

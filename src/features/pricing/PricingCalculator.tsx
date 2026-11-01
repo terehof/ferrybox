@@ -248,7 +248,7 @@ export function PricingCalculator({ prices, planNames, defaultBilling, salesHref
                     update({ plan })
                   }}
                   className={cn(
-                    'h-10 rounded-[6px] text-small font-medium transition-colors duration-150',
+                    'h-10 rounded-[6px] text-small font-medium transition-colors duration-200',
                     checked ? 'bg-fg text-bg' : 'text-fg-muted hover:text-fg',
                   )}
                 >
@@ -275,13 +275,13 @@ export function PricingCalculator({ prices, planNames, defaultBilling, salesHref
               update({ sso: !state.sso })
             }}
             className={cn(
-              'relative h-7 w-12 shrink-0 rounded-full transition-colors duration-150',
+              'relative h-7 w-12 shrink-0 rounded-full transition-colors duration-200',
               state.sso ? 'bg-accent' : 'bg-fg/20',
             )}
           >
             <span
               className={cn(
-                'absolute top-1 left-1 size-5 rounded-full bg-white shadow-sm transition-transform duration-150',
+                'absolute top-1 left-1 size-5 rounded-full bg-white shadow-sm transition-transform duration-200',
                 state.sso && 'translate-x-5',
               )}
             />

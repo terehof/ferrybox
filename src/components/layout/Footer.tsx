@@ -35,7 +35,7 @@ export function Footer({ columns, disclaimer }: FooterProps) {
                   <li key={link.href}>
                     <Link
                       href={link.href as Route}
-                      className="text-small text-fg-muted transition-colors duration-150 hover:text-fg"
+                      className="text-small text-fg-muted transition-colors duration-200 hover:text-fg"
                     >
                       {link.label}
                     </Link>

@@ -39,7 +39,7 @@ export async function generateMetadata({
 }
 
 const NAV_LINK =
-  'group flex flex-col gap-1 rounded-card border border-border p-5 transition-colors duration-150 hover:border-fg-muted'
+  'group flex flex-col gap-1 rounded-card border border-border p-5 transition-colors duration-200 hover:border-fg-muted'
 
 export default async function ChangelogEntryPage({ params }: PageProps<'/changelog/[slug]'>) {
   const { slug } = await params
@@ -48,7 +48,7 @@ export default async function ChangelogEntryPage({ params }: PageProps<'/changel
   const { newer, older } = entry
 
   return (
-    <Section className="pt-8 lg:pt-12">
+    <Section reveal={false} className="pt-8 lg:pt-12">
       <JsonLd data={changelogPostingJsonLd(entry, ROUTES.changelogEntry(slug))} />
       <Link
         href={CHANGELOG_PATH}

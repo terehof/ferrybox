@@ -12,7 +12,7 @@ export function Card({ interactive = false, className, ...props }: CardProps) {
     <div
       className={cn(
         'relative rounded-card border border-border bg-surface p-6',
-        interactive && 'transition-colors duration-150 hover:border-fg-muted',
+        interactive && 'transition-colors duration-200 hover:border-fg-muted',
         className,
       )}
       {...props}

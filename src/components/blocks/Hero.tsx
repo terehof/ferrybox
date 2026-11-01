@@ -8,7 +8,7 @@ import { BlockSection } from './BlockSection'
 export function Hero({ block }: { block: BlockOf<'hero'> }) {
   const split = block.variant !== 'centered' && Boolean(block.media)
   return (
-    <BlockSection block={block} className="pt-12 lg:pt-20">
+    <BlockSection block={block} reveal={false} className="pt-12 lg:pt-20">
       <div
         className={cn(
           'grid grid-cols-1 items-center gap-12',

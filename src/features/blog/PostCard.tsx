@@ -26,7 +26,7 @@ export function PostCard({
   return (
     <article
       className={cn(
-        'group relative flex h-full flex-col overflow-hidden rounded-card border border-border bg-surface transition-colors duration-150 hover:border-fg-muted',
+        'group relative flex h-full flex-col overflow-hidden rounded-card border border-border bg-surface transition-colors duration-200 hover:border-fg-muted',
         featured && 'lg:grid lg:grid-cols-[1.2fr_1fr]',
       )}
     >

@@ -26,11 +26,11 @@ export function IntegrationsShowcase({ block }: { block: BlockOf<'integrationsSh
             <li key={integration._id}>
               <Link
                 href={ROUTES.integration(integration.slug) as Route}
-                className="group flex aspect-square flex-col items-center justify-center gap-3 rounded-card border border-border bg-surface p-3 text-fg-muted transition-colors duration-150 hover:border-fg-muted hover:text-fg"
+                className="group flex aspect-square flex-col items-center justify-center gap-3 rounded-card border border-border bg-surface p-3 text-fg-muted transition-colors duration-200 hover:border-fg-muted hover:text-fg"
               >
                 <IntegrationLogo
                   logo={integration.logo}
-                  className="size-8 opacity-70 transition-opacity duration-150 group-hover:opacity-100"
+                  className="size-8 opacity-70 transition-opacity duration-200 group-hover:opacity-100"
                 />
                 <span className="text-center text-small leading-tight">{integration.name}</span>
               </Link>

@@ -72,7 +72,7 @@ export function BillingToggle({
               setBilling(option.value)
             }}
             className={cn(
-              'inline-flex h-9 items-center gap-2 rounded-full px-4 text-small font-medium transition-colors duration-150',
+              'inline-flex h-9 items-center gap-2 rounded-full px-4 text-small font-medium transition-colors duration-200',
               checked ? 'bg-fg text-bg' : 'text-fg-muted hover:text-fg',
             )}
           >

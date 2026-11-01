@@ -123,7 +123,7 @@ function anchoredHeadings(ids: Map<string, string>): Record<string, PortableText
             href={`#${id}`}
             data-copy-link
             aria-label={`Copy link to section: ${toPlainText(value)}`}
-            className="ml-2 font-sans font-normal text-fg-muted no-underline opacity-0 transition-opacity duration-150 group-hover:opacity-100 hover:text-accent focus-visible:opacity-100"
+            className="ml-2 font-sans font-normal text-fg-muted no-underline opacity-0 transition-opacity duration-200 group-hover:opacity-100 hover:text-accent focus-visible:opacity-100"
           >
             #
           </a>

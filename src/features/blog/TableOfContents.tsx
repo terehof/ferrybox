@@ -12,7 +12,7 @@ function TocList({ entries }: { entries: TocEntry[] }) {
           <a
             href={`#${entry.id}`}
             className={cn(
-              '-ml-px block border-l-2 border-transparent py-1 pr-2 text-fg-muted transition-colors duration-150 hover:text-fg aria-[current=true]:border-accent aria-[current=true]:font-medium aria-[current=true]:text-fg',
+              '-ml-px block border-l-2 border-transparent py-1 pr-2 text-fg-muted transition-colors duration-200 hover:text-fg aria-[current=true]:border-accent aria-[current=true]:font-medium aria-[current=true]:text-fg',
               entry.level === 2 ? 'pl-4' : 'pl-8',
             )}
           >
@@ -33,7 +33,7 @@ export function Toc({ entries, variant }: { entries: TocEntry[]; variant: 'sideb
           On this page
           <ChevronDown
             aria-hidden
-            className="size-4 text-fg-muted transition-transform duration-150 group-open:rotate-180"
+            className="size-4 text-fg-muted transition-transform duration-200 group-open:rotate-180"
           />
         </summary>
         <nav aria-label="On this page" data-toc className="px-5 pb-5">

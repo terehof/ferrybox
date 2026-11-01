@@ -70,7 +70,7 @@ export function DemoButton({
         id={id}
         role="tooltip"
         className={cn(
-          'absolute top-full z-50 mt-1.5 rounded-control bg-fg px-3 py-1.5 text-small whitespace-nowrap text-bg shadow-float transition-opacity duration-150',
+          'absolute top-full z-50 mt-1.5 rounded-control bg-fg px-3 py-1.5 text-small whitespace-nowrap text-bg shadow-float transition-opacity duration-200',
           align === 'right' ? 'right-0' : 'left-0',
           open ? 'visible opacity-100' : 'invisible opacity-0',
         )}

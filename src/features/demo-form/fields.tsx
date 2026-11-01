@@ -155,7 +155,7 @@ export function ChoiceGroup({
           <label
             key={option}
             className={cn(
-              'flex min-h-11 cursor-pointer items-center gap-2 rounded-control border border-border bg-surface px-3.5 py-2 transition-colors duration-150 select-none hover:border-fg-muted',
+              'flex min-h-11 cursor-pointer items-center gap-2 rounded-control border border-border bg-surface px-3.5 py-2 transition-colors duration-200 select-none hover:border-fg-muted',
               'has-checked:border-fg has-checked:bg-fg/5 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus',
               error && 'border-danger',
               layout === 'cards' && 'justify-center text-center',

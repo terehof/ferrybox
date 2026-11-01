@@ -38,7 +38,7 @@ export function IntegrationCard({
 }) {
   const Heading = headingLevel
   return (
-    <article className="relative flex h-full flex-col gap-4 rounded-card border border-border bg-surface p-6 transition-colors duration-150 hover:border-fg-muted">
+    <article className="relative flex h-full flex-col gap-4 rounded-card border border-border bg-surface p-6 transition-colors duration-200 hover:border-fg-muted">
       <span className="flex size-11 items-center justify-center rounded-control border border-border bg-bg text-fg">
         <IntegrationLogo logo={integration.logo} className="size-6" />
       </span>

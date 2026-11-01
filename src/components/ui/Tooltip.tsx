@@ -32,7 +32,7 @@ export function Tooltip({ label, children }: { label: string; children: string }
         id={id}
         role="tooltip"
         className={cn(
-          'pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 w-60 -translate-x-1/2 rounded-control bg-fg px-3 py-2 text-left text-small font-normal text-bg opacity-0 shadow-float transition-opacity duration-150',
+          'pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 w-60 -translate-x-1/2 rounded-control bg-fg px-3 py-2 text-left text-small font-normal text-bg opacity-0 shadow-float transition-opacity duration-200',
           !dismissed && 'group-focus-within/tip:opacity-100 group-hover/tip:opacity-100',
         )}
       >

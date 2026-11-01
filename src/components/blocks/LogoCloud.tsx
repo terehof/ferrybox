@@ -27,7 +27,7 @@ export function LogoCloud({ block }: { block: BlockOf<'logoCloud'> }) {
           <li key={story._id}>
             <Link
               href={`/customers/${story.slug}` as Route}
-              className="block rounded-control p-1 text-fg-muted opacity-80 grayscale transition duration-150 hover:opacity-100 hover:grayscale-0"
+              className="block rounded-control p-1 text-fg-muted opacity-80 grayscale transition duration-200 hover:opacity-100 hover:grayscale-0"
             >
               <SanityImage
                 image={{ ...story.logo, alt: `${story.companyName} customer story` }}

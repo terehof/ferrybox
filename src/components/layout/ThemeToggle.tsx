@@ -50,7 +50,7 @@ export function ThemeToggle({ className }: { className?: string }) {
               setTheme(value)
             }}
             className={cn(
-              'inline-flex size-7 items-center justify-center rounded-full text-fg-muted transition-colors duration-150 hover:text-fg',
+              'inline-flex size-7 items-center justify-center rounded-full text-fg-muted transition-colors duration-200 hover:text-fg',
               checked && 'bg-surface text-fg',
             )}
           >

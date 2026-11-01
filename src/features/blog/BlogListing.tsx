@@ -27,7 +27,7 @@ function CategoryChips({
             <Link
               href={(chip.slug ? ROUTES.category(chip.slug) : BLOG_PATH) as Route}
               aria-current={(current ?? '') === chip.slug ? 'page' : undefined}
-              className="inline-flex h-9 items-center rounded-full border border-border px-4 text-small font-medium text-fg-muted transition-colors duration-150 hover:border-fg-muted hover:text-fg aria-[current=page]:border-fg aria-[current=page]:bg-fg aria-[current=page]:text-bg"
+              className="inline-flex h-9 items-center rounded-full border border-border px-4 text-small font-medium text-fg-muted transition-colors duration-200 hover:border-fg-muted hover:text-fg aria-[current=page]:border-fg aria-[current=page]:bg-fg aria-[current=page]:text-bg"
             >
               {chip.title}
             </Link>
@@ -66,7 +66,7 @@ export function BlogListing({
   const visible = pageSlice(posts, page)
   const showFeatured = page === 1 && featured
   return (
-    <Section className="pt-12 lg:pt-20">
+    <Section reveal={false} className="pt-12 lg:pt-20">
       <header className="mb-10 max-w-2xl">
         <h1 className="text-h1">{heading}</h1>
         {intro && <p className="mt-6 text-lg text-fg-muted">{intro}</p>}

@@ -12,7 +12,7 @@ interface StatusMessageProps {
 /** The body of the 404 and error pages. Plain markup, so client error boundaries can use it too. */
 export function StatusMessage({ eyebrow, heading, text, children }: StatusMessageProps) {
   return (
-    <Section className="pt-16 lg:pt-28">
+    <Section reveal={false} className="pt-16 lg:pt-28">
       <div className="max-w-2xl">
         <p className="font-mono text-small text-fg-muted">{eyebrow}</p>
         <h1 className="mt-4 text-h1">{heading}</h1>

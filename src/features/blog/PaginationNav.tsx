@@ -6,7 +6,7 @@ import { cn } from '@/lib/cn'
 import { pageHref } from './pagination'
 
 const ITEM =
-  'inline-flex h-10 min-w-10 items-center justify-center rounded-control border px-3 text-small font-medium transition-colors duration-150'
+  'inline-flex h-10 min-w-10 items-center justify-center rounded-control border px-3 text-small font-medium transition-colors duration-200'
 const IDLE = 'border-border text-fg-muted hover:border-fg-muted hover:text-fg'
 
 export function Pagination({ base, page, total }: { base: string; page: number; total: number }) {

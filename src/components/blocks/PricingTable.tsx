@@ -55,6 +55,8 @@ function Price({ plan }: { plan: PricingPlan }) {
 export async function PricingTable({ block }: { block: BlockOf<'pricingTable'> }) {
   const { plans } = await getPricing()
   const defaultBilling = isBilling(block.defaultBilling) ? block.defaultBilling : 'annual'
+  // Plan names sit under the block heading, or straight under the page's h1 when there is none.
+  const PlanHeading = block.heading ? 'h3' : 'h2'
 
   return (
     <BlockSection block={block} className="pt-0">
@@ -77,7 +79,7 @@ export async function PricingTable({ block }: { block: BlockOf<'pricingTable'> }
               )}
             >
               <div className="flex items-center justify-between gap-3">
-                <h3 className="text-h3">{plan.name}</h3>
+                <PlanHeading className="text-h3">{plan.name}</PlanHeading>
                 {plan.badge && (
                   <span className="rounded-full bg-accent px-2.5 py-0.5 text-[0.75rem] font-semibold text-cta-fg">
                     {plan.badge}

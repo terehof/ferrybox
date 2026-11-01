@@ -44,7 +44,7 @@ Three working days for the MVP, one feature per PR where it's meaningful. Each d
 | 18 | Book a demo: schema + tests, multi-step UI, Server Action, Turnstile, Resend templates | Form ACs in 06; real email received |
 | 19 | SEO: `buildMetadata`, OG images per template, JSON-LD, sitemap, robots, redirects from Sanity, noindex on previews | SEO launch checklist in 07 |
 | 20 | Performance pass: image loader, font preloads, PSI on the main templates; fix anything that's clearly slow | Core Web Vitals good, PSI numbers in README |
-| 21 | Playwright smoke tests: home renders, pricing calculator math, integrations filter via URL, demo form validation, 404 status | Green locally and in CI |
+| 21 | Playwright smoke tests: home renders, pricing calculator math, 404 status (integrations filter and demo form cut: the site is frozen after launch, unit tests cover their logic) | Green locally and in CI |
 | 22 | README for reviewers + record the Loom | See below |
 
 **Cut order if a day overruns** (cut from the top, never cut draft mode, revalidation, the form or performance): announcement bar → comparison table mobile switcher (keep scroll) → changelog permalinks (anchors instead) → Security page → category pagination (category pages show all) → Playwright (keep unit tests).

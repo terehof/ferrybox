@@ -20,11 +20,11 @@
 | OG images | `next/og` | |
 | Structured data | `schema-dts` (types only) | |
 | Analytics | `@vercel/analytics`, `@vercel/speed-insights` | |
-| Testing | **Vitest** (unit), **Playwright** (smoke e2e: 5 tests in MVP) | |
+| Testing | **Vitest** (unit), **Playwright** (smoke e2e: 3 tests against `next start`) | |
 | Lint/format | ESLint (flat config, `next/core-web-vitals`, `typescript-eslint` strict-type-checked), Prettier + `prettier-plugin-tailwindcss` | |
 | Package manager | **pnpm** | Node 24 LTS (`.nvmrc`, `engines`) |
 | Hosting | **Vercel Hobby** | Preview deployments per PR |
-| CI | GitHub Actions | typecheck, lint, unit tests, build; Playwright against preview (phase 2) |
+| CI | GitHub Actions | typecheck, lint, unit tests, build, Playwright smoke tests against the build |
 
 **Why one app, not a monorepo:** embedding the Studio in the Next.js app keeps one deploy, one domain (Presentation tool works without CORS gymnastics) and a repo a reviewer can understand in five minutes. The Studio route is isolated so its bundle never reaches site pages.
 
@@ -148,7 +148,7 @@ ALLOW_INDEXING=false             # true on Vercel Production only
 - **Branches:** `main` deploys to production; feature branches → PR → preview deployment → merge. Even solo, use PRs for the bigger features (pricing, form, draft mode) so the repo shows reviewable PRs with descriptions.
 - **Naming:** components PascalCase files; non-component modules kebab or camel per Next defaults; one component per file in `blocks/`.
 - **Tests next to code** (`*.test.ts`), e2e in `tests/e2e`.
-- **CI must pass** before merge: `pnpm typecheck && pnpm lint && pnpm test && pnpm build`.
+- **CI must pass** before merge: `pnpm typecheck && pnpm lint && pnpm test && pnpm build && pnpm test:e2e`.
 
 ## Free-tier limits to keep in mind
 

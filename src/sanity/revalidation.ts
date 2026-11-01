@@ -1,9 +1,9 @@
 import { z } from 'zod'
 
-// The revalidation map from docs/02-sitemap-and-rendering.md: which cache tags a published
+// The revalidation map: which cache tags a published
 // document invalidates. Pure, so the webhook route stays thin and this stays unit-tested.
 
-/** What the Sanity webhook sends, per the projection in docs/06-forms-and-integrations.md. */
+/** What the Sanity webhook sends, per the projection in README.md. */
 export const webhookDocumentSchema = z.object({
   _type: z.string().min(1),
   _id: z.string().min(1),

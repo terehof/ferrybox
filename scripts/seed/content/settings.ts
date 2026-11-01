@@ -42,7 +42,6 @@ export const siteSettings: SeedDocument = {
     {
       _type: 'footerColumn',
       title: 'Company',
-      // Careers comes back in phase 2.
       links: [nav('About', 'ref:page-about'), nav('Blog', '/blog')],
     },
     {

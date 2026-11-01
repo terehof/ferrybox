@@ -23,7 +23,7 @@ import type {
 
 import { SITE_NAME } from './metadata'
 
-// JSON-LD per docs/07-seo.md § Structured data. No Review or AggregateRating: the customers
+// JSON-LD for every template. No Review or AggregateRating: the customers
 // are fictional, and fictional ratings in rich results would be misleading.
 
 export const absoluteUrl = (path: string) =>

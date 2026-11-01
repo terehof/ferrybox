@@ -5,7 +5,7 @@ import { parseBody } from 'next-sanity/webhook'
 import { serverEnv } from '@/lib/env.server'
 import { tagsForDocument, webhookDocumentSchema } from '@/sanity/revalidation'
 
-// The Sanity webhook (setup in docs/06-forms-and-integrations.md) posts
+// The Sanity webhook (setup in README.md) posts
 // `{ _type, _id, slug, oldSlug }` on every publish, unpublish and delete.
 //
 // `revalidateTag(tag, 'max')`, not `updateTag`: `updateTag` only works in Server Actions

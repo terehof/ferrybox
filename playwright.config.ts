@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test'
 
 /*
- * Smoke tests against a production build (docs/10-build-plan.md, task 21).
+ * Smoke tests against a production build.
  * PLAYWRIGHT_BASE_URL points them at a deployed site instead; then no server is started.
  * CI has already run `pnpm build`, so there the server only starts.
  */

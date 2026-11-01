@@ -28,7 +28,7 @@ import {
 } from './queries'
 
 // One cached function per data need. Each is tagged per the revalidation map in
-// docs/02-sitemap-and-rendering.md and kept until a publish revalidates its tags.
+// revalidation.ts and kept until a publish revalidates its tags.
 //
 // Draft mode branches inside them: `draftMode()` is the one request API allowed in
 // `'use cache'`. While prerendering it reads false, so visitors keep static pages; for an

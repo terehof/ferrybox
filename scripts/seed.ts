@@ -1,5 +1,5 @@
 /*
- * Fills the Sanity dataset with the seed content from docs/seed-content.md.
+ * Fills the Sanity dataset with the seed content in scripts/seed/content.
  *
  *   pnpm seed            write everything (needs SANITY_API_WRITE_TOKEN, Editor)
  *   pnpm seed --dry-run  build the documents and report, without uploading or writing

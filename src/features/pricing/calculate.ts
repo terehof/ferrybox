@@ -3,7 +3,7 @@ import { formatUsd } from '@/lib/format'
 /*
  * Seat pricing, as a pure function so the rules can be tested without the UI.
  * Prices come from Sanity (converted to cents by the caller); the rules live here.
- * All money is integer cents. See docs/05-interactive-features.md § 2.
+ * All money is integer cents.
  */
 
 export type Billing = 'monthly' | 'annual'

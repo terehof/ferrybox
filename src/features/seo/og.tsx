@@ -11,7 +11,7 @@ import { pngUrlFor, urlFor, type ImageValue } from '@/sanity/image'
 
 import { OG_SIZE } from './metadata'
 
-// Shared frame for the opengraph-image routes (docs/07-seo.md § Open Graph images): ink
+// Shared frame for the opengraph-image routes: ink
 // background with the wave lines, the logo top left, the template's content below.
 
 export const size = OG_SIZE

@@ -34,7 +34,7 @@ describe('seed content', () => {
     expect(collectRefs(docs).filter((ref) => !ids.has(ref))).toEqual([])
   })
 
-  it('matches the counts in seed-content.md', () => {
+  it('has the expected number of documents per type', () => {
     expect(ofType('pricingPlan')).toHaveLength(4)
     expect(ofType('pricingFeature')).toHaveLength(25)
     expect(ofType('integration')).toHaveLength(28)

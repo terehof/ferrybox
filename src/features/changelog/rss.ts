@@ -1,6 +1,6 @@
 import { CHANGE_TYPES, sortTypes } from './types'
 
-// RSS 2.0 for the changelog (docs/05-interactive-features.md §11). Pure functions, so the
+// RSS 2.0 for the changelog. Pure functions, so the
 // route handler only fetches and wraps the string in a Response.
 
 export interface FeedItem {

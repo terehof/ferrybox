@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import { env } from '@/lib/env'
 import { pngUrlFor, type ImageValue } from '@/sanity/image'
 
-// Every route's metadata goes through buildMetadata, so the rules in docs/07-seo.md live in
+// Every route's metadata goes through buildMetadata, so the SEO rules live in
 // one place: title and description fallbacks, the canonical, robots and the share image.
 
 export const SITE_NAME = 'Ferrybox'

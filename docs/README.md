@@ -23,7 +23,7 @@ The specs below are the single source of truth for the build. A dev session shou
 - **Fictional brand**, realistic copy, no Lorem Ipsum anywhere (including seed data and alt text).
 - **English only.** No i18n.
 - **Stack:** Next.js (App Router, latest stable) + TypeScript strict + Sanity (embedded Studio at `/studio`) + Tailwind CSS.
-- **Hosting:** Vercel Hobby, on a subdomain of the author's domain (`NEXT_PUBLIC_SITE_URL`).
+- **Hosting:** Vercel Hobby at https://ferrybox.demo.sergeyterehov.com (`NEXT_PUBLIC_SITE_URL`).
 - **Budget is zero:** only free tiers – Vercel Hobby, Sanity Free, Resend Free, Cloudflare Turnstile.
 - **Honesty:** every page footer states that Ferrybox is a fictional company and links to the author.
 - **Out of scope for MVP** (see phase 2 in the build plan): careers + mock ATS, blog author pages, blog search, newsletter, Lighthouse CI.

@@ -15,7 +15,7 @@ export interface FeedItem {
 export interface Feed {
   title: string
   description: string
-  /** Absolute site origin without a trailing slash, e.g. https://ferrybox.vercel.app. */
+  /** Absolute site origin without a trailing slash, e.g. https://ferrybox.demo.sergeyterehov.com. */
   siteUrl: string
   items: readonly FeedItem[]
 }

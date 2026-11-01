@@ -2,7 +2,7 @@
 // powers click-to-edit). Fetches one URL per template and fails on any stega run.
 //
 //   pnpm check:stega                              # http://localhost:3000
-//   pnpm check:stega https://ferrybox.vercel.app
+//   pnpm check:stega https://ferrybox.demo.sergeyterehov.com
 
 /** The characters @vercel/stega encodes with; a real payload is a run of at least four. */
 export const STEGA_RUN = /[​‌‍⁠⁡⁢⁣⁤﻿\u{1D173}-\u{1D17A}]{4,}/gu

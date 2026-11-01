@@ -23,7 +23,8 @@ Practices and goals: [docs/08-performance.md](docs/08-performance.md).
 | CMS page         | `/about`                 | 100    | 0.8 s | 0   | 10 ms | 100     | 0.2 s | 0   | 40 ms |
 | 404              | any unknown URL          | 100    | 0.8 s | 0   | 50 ms | 100     | 0.2 s | 0   | 50 ms |
 
-Accessibility, Best Practices and SEO are 100 on every template (Lighthouse, mobile).
+Accessibility, Best Practices and SEO are 100 on every template (Lighthouse, mobile; the 404
+page is skipped, as Lighthouse refuses a 404 status).
 
 The four templates with a cover photo as the LCP element score lower on mobile. In the lab
 run the photo itself loads in a few milliseconds; the simulated slow-4G throttling splits
